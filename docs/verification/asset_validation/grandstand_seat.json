@@ -1,6 +1,6 @@
 {
- "triangles": 4854,
- "vertices": 4571,
+ "triangles": 7488,
+ "vertices": 6711,
  "has_uv": true,
  "has_tangents": true,
  "has_normal_map": true,
@@ -90,6 +90,6 @@
   0.6602
  ],
  "lod1_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/props/grandstand_seat/grandstand_seat_lod1.glb",
- "triangles_lod1": 1383,
+ "triangles_lod1": 2131,
  "saved_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/props/grandstand_seat/grandstand_seat.glb"
 }

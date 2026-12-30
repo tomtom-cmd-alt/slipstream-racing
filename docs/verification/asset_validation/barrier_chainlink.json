@@ -37,7 +37,7 @@
    "has_metallic_map": true,
    "metallic": null,
    "roughness": null,
-   "alpha_mode": "BLEND",
+   "alpha_mode": "MASK",
    "images": [
     "modular_chainlink_fence_wire_diff-modular_chainlink_fence_wire_",
     "modular_chainlink_fence_wire_metal-modular_chainlink_fence_wire",

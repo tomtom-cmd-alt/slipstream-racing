@@ -3,7 +3,7 @@ render_mode blend_mix, depth_draw_opaque, cull_disabled, unshaded, shadows_disab
 // Textured billboard sprite for GPU particles (smoke, dust, spray, rain, sparks, confetti).
 // The visible content is a real photograph/vector asset bound to `albedo_tex`; this shader
 // only billboards the quad and fades it over the particle's lifetime using INSTANCE_CUSTOM.w
-// (the particle phase written by ParticleProcessMaterial) so no GradientTexture is needed.
+// (the particle phase written by ParticleProcessMaterial), so no gradient texture resource is needed.
 
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_disable;
 uniform vec4 tint : source_color = vec4(1.0, 1.0, 1.0, 1.0);

@@ -71,6 +71,8 @@ def parse_args():
     p.add_argument("--wheel-names", default=None, help="FL,FR,RL,RR")
     p.add_argument("--max-tris", type=int, default=None)
     p.add_argument("--lod1-ratio", type=float, default=LOD1_RATIO_DEFAULT)
+    p.add_argument("--lod1-weld", type=float, default=0.0,
+                   help="merge coincident vertices on the LOD1 copy (distance in metres) before decimating")
     p.add_argument("--lod1-min-lod0", type=int, default=2000,
                    help="if LOD0 has fewer triangles than this, LOD1 is written as a copy of LOD0")
     p.add_argument("--alpha-clip", default=None)
@@ -103,18 +105,27 @@ def log(*a):
 
 def mesh_objects(objs=None):
     objs = objs if objs is not None else list(bpy.data.objects)
-    return [o for o in objs if o.type == "MESH"]
+    return [o for o in objs if o.type == "MESH" and not o.hide_get()]
 
 
 def world_bbox(objs):
-    lo = Vector((1e9, 1e9, 1e9))
-    hi = Vector((-1e9, -1e9, -1e9))
+    """Exact world-space bounds computed from the mesh vertices (an object's local bounding-box
+    corners overestimate the bounds when the object is rotated, e.g. steered wheels)."""
+    import numpy as np
+    lo = np.array((1e9, 1e9, 1e9))
+    hi = np.array((-1e9, -1e9, -1e9))
     for o in mesh_objects(objs):
-        for c in o.bound_box:
-            w = o.matrix_world @ Vector(c)
-            lo.x, lo.y, lo.z = min(lo.x, w.x), min(lo.y, w.y), min(lo.z, w.z)
-            hi.x, hi.y, hi.z = max(hi.x, w.x), max(hi.y, w.y), max(hi.z, w.z)
-    return lo, hi
+        n = len(o.data.vertices)
+        if n == 0:
+            continue
+        co = np.empty(n * 3, dtype=np.float64)
+        o.data.vertices.foreach_get("co", co)
+        co = co.reshape(n, 3)
+        mw = np.array(o.matrix_world, dtype=np.float64)
+        w = co @ mw[:3, :3].T + mw[:3, 3]
+        lo = np.minimum(lo, w.min(axis=0))
+        hi = np.maximum(hi, w.max(axis=0))
+    return Vector(lo), Vector(hi)
 
 
 def tri_count(o):
@@ -181,11 +192,10 @@ def join_all(objs, name):
     # clear parents keeping world transforms so that the join is in world space
     bpy.ops.object.parent_clear(type="CLEAR_KEEP_TRANSFORM")
     bpy.context.view_layer.update()
-    # bake every object's world matrix into its mesh so the join is exact and the
-    # joined object ends up with an identity transform
-    for o in meshes:
-        o.data.transform(o.matrix_world)
-        o.matrix_world = Matrix.Identity(4)
+    # bake every object's world matrix into its mesh (operator: correct for parented
+    # objects) so the join is exact and the result has an identity transform
+    select_only(meshes)
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     bpy.context.view_layer.update()
     select_only(meshes)
     bpy.context.view_layer.objects.active = meshes[0]
@@ -200,6 +210,20 @@ def join_all(objs, name):
         select_only(empties)
         bpy.ops.object.delete()
     return obj
+
+
+def weld(objs, dist):
+    """Merge coincident vertices (glTF splits vertices at UV seams, which leaves open boundary
+    edges that block collapse decimation). UVs of the merged vertex come from one of its sources."""
+    for o in mesh_objects(objs):
+        bm = bmesh.new()
+        bm.from_mesh(o.data)
+        before = len(bm.verts)
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=dist)
+        bm.to_mesh(o.data)
+        o.data.update()
+        bm.free()
+        log(f"weld {o.name}: {before} -> {len(o.data.vertices)} verts (dist {dist})")
 
 
 def clean_loose(objs):
@@ -257,7 +281,8 @@ def decimate_mesh(obj, ratio):
     obj.data = new_me
     obj.modifiers.clear()
     new_me.name = old.name
-    bpy.data.meshes.remove(old)
+    if old.users == 0:  # linked duplicates (array copies) may still share the old datablock
+        bpy.data.meshes.remove(old)
     obj.data.update()
     return before, tri_count(obj)
 
@@ -743,6 +768,18 @@ def main():
                 n += 1
         log(f"AO channel wired to glTF occlusion on {n} materials")
 
+    lod1_objs = None
+    lod1_src_tris = 0
+    if args.lod1:
+        # duplicate the pristine meshes now (before any LOD0 budget decimation) so the
+        # LOD1 is produced by a single decimation pass
+        select_only(mesh_objects(imported))
+        bpy.ops.object.duplicate()
+        lod1_objs = [o for o in bpy.context.selected_objects if o.type == "MESH"]
+        lod1_src_tris = total_tris(lod1_objs)
+        for o in lod1_objs:
+            o.hide_set(True)
+        log(f"LOD1: duplicated {len(lod1_objs)} meshes ({lod1_src_tris} tris)")
     if args.max_tris:
         decimate_to(imported, args.max_tris, " LOD0")
 
@@ -806,9 +843,8 @@ def main():
             w.data.name = nm
             # move origin to the wheel's geometric centre (axle) keeping the mesh in place:
             # bake the world matrix into the mesh first (local == world), then shift
-            mw = w.matrix_world.copy()
-            w.data.transform(mw)
-            w.matrix_world = Matrix.Identity(4)
+            select_only([w])
+            bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
             bpy.context.view_layer.update()
             lo, hi = world_bbox([w])
             c = (lo + hi) / 2.0
@@ -854,16 +890,17 @@ def main():
         bpy.ops.object.delete()
     if args.lod1:
         lod1_path = stem + "_lod1.glb"
-        # duplicate scene meshes
-        meshes = mesh_objects(imported)
-        select_only(meshes)
-        bpy.ops.object.duplicate()
-        dups = [o for o in bpy.context.selected_objects if o.type == "MESH"]
+        dups = lod1_objs
+        for o in dups:
+            o.hide_set(False)
         if tris_lod0 < args.lod1_min_lod0:
             # small meshes: reusing LOD0 as LOD1 is allowed by the asset rules
             extra["lod1_note"] = f"LOD0 has {tris_lod0} < {args.lod1_min_lod0} triangles; LOD1 is a copy of LOD0"
+            got = total_tris(dups)
         else:
-            ratio = min(1.0, args.lod1_ratio * 0.95)
+            if args.lod1_weld > 0:
+                weld(dups, args.lod1_weld)
+            ratio = min(1.0, args.lod1_ratio * 0.95 * tris_lod0 / max(1, lod1_src_tris))
             for o in dups:
                 decimate_mesh(o, ratio)
             clean_loose(dups)
@@ -880,6 +917,7 @@ def main():
         extra["triangles_lod1"] = got
         select_only(dups)
         bpy.ops.object.delete()
+        imported = list(bpy.data.objects)
     if args.save:
         export_glb(args.save, imported, tangents=not args.no_tangents)
         extra["saved_file"] = os.path.abspath(args.save)

@@ -117,14 +117,6 @@ def _is_oneway(w) -> bool:
     return w["tags"].get("oneway") in ("yes", "true", "1")
 
 
-def ways_all_tags(data: dict, wid: int) -> str:
-    """name tag of way `wid` inside an Overpass/OSM-API element list ('' when absent)."""
-    for e in data["elements"]:
-        if e["type"] == "way" and e["id"] == wid:
-            return e.get("tags", {}).get("name", "")
-    return ""
-
-
 def _next_candidates(ways, order, used, end, nodes, lat0, lon0):
     """Ways that can follow node `end`: exact end-point matches in relation order, else the
     nearest unvisited end points within GAP_TOL_M (tolerated mapping gaps)."""
@@ -402,8 +394,10 @@ def process(t: dict, force: bool = False) -> dict:
         member_ways = [(m["ref"], m.get("role", "")) for m in rel["members"] if m["type"] == "way"]
         pit_ids = [ref for ref, role in member_ways if PIT_RE.search(role)]
         loop_ids = [ref for ref, role in member_ways if not PIT_RE.search(role)]
-        pit_named_ids = [ref for ref in loop_ids if PIT_RE.search(ways_all_tags(data, ref))]
-        start_roles = {m["ref"]: m.get("role", "") for m in rel["members"] if m["type"] == "node"}
+    start_roles = {}
+    for m in rel["members"]:
+        if m["type"] == "node":
+            start_roles.setdefault(m["ref"], []).append(m.get("role", ""))
     else:
         data = fetch_discover(bbox, rdir / "overpass.json")
         loop_ids = None
@@ -414,6 +408,8 @@ def process(t: dict, force: bool = False) -> dict:
     ways = {e["id"]: e for e in data["elements"] if e["type"] == "way"}
     for w in ways.values():
         w.setdefault("tags", {})
+    if rel is not None:
+        pit_named_ids = [ref for ref in loop_ids if PIT_RE.search(ways[ref]["tags"].get("name", ""))]
 
     if loop_ids is None:
         # pit-lane-named ways and karting tracks never belong to the racing loop
@@ -471,12 +467,10 @@ def process(t: dict, force: bool = False) -> dict:
     # start / finish node
     start_method = None
     start_node = None
-    for role in ("start", "finish"):
-        for ref, r in start_roles.items():
-            if r == role and ref in node_ids:
-                start_node, start_method = ref, f"osm_relation_role_{role}"
-                break
-        if start_node is not None:
+    for ref, roles in start_roles.items():
+        if any(r in ("start", "finish") for r in roles) and ref in node_ids:
+            start_node = ref
+            start_method = "osm_relation_role_" + "_".join(r for r in ("start", "finish") if r in roles)
             break
     pit_coords = None
     pit_chain = None

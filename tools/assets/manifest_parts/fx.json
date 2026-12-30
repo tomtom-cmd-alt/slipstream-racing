@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "fx_smoke",
+      "type": "texture",
+      "file": "assets/fx/smoke.png",
+      "name": "Particle Pack — smoke_08 (tyre smoke sprite)",
+      "author": "Kenney Vleugels (Kenney.nl); filter templates by Indigo Ray, Craig Nisbet, Zoltan Erdokovy, Heliagon, ThreeDee, Killst4r, Tim2501",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_particlePack.zip",
+      "license": "CC0-1.0",
+      "license_file": "licenses/Kenney-ParticlePack-License.txt",
+      "downloaded_at": "2026-12-30T09:55:00Z",
+      "sha256": "92626d94181ca1cc46cf14530367d1795c75a2b147cdd2ef640c6724c4eb6319",
+      "attribution_required": false,
+      "fetch": {
+        "method": "zip_member",
+        "member": "PNG/smoke_08.png"
+      },
+      "extra": {
+        "kind": "particle",
+        "page": "https://opengameart.org/content/particle-pack-80-sprites",
+        "license_evidence": "License.txt bundled in the zip (CC0) — stored as licenses/Kenney-ParticlePack-License.txt"
+      }
+    },
+    {
+      "id": "fx_exhaust",
+      "type": "texture",
+      "file": "assets/fx/exhaust.png",
+      "name": "Particle Pack — smoke_03 (exhaust puff sprite)",
+      "author": "Kenney Vleugels (Kenney.nl)",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_particlePack.zip",
+      "license": "CC0-1.0",
+      "license_file": "licenses/Kenney-ParticlePack-License.txt",
+      "downloaded_at": "2026-12-30T09:55:00Z",
+      "sha256": "588255cfa015d2fd44488cf9a03d15edd73b2f5777dbf0301f431835b49eacc4",
+      "attribution_required": false,
+      "fetch": {
+        "method": "zip_member",
+        "member": "PNG/smoke_03.png"
+      },
+      "extra": {
+        "kind": "particle",
+        "page": "https://opengameart.org/content/particle-pack-80-sprites"
+      }
+    },
+    {
+      "id": "fx_spray",
+      "type": "texture",
+      "file": "assets/fx/spray.png",
+      "name": "Smoke particle assets — whitePuff12 (water spray sprite)",
+      "author": "Kenney Vleugels (Kenney.nl)",
+      "source_url": "https://opengameart.org/sites/default/files/smokeParticleAssets.zip",
+      "license": "CC0-1.0",
+      "license_file": "licenses/Kenney-SmokeParticles-License.txt",
+      "downloaded_at": "2026-12-30T09:55:00Z",
+      "sha256": "f87ace669d6aff1060e2ca52e53b2c8d2a6655cd9525c4bd6caf338f4aa8350c",
+      "attribution_required": false,
+      "fetch": {
+        "method": "zip_member",
+        "member": "PNG/White puff/whitePuff12.png"
+      },
+      "extra": {
+        "kind": "particle",
+        "page": "https://opengameart.org/content/smoke-particle-assets",
+        "license_evidence": "license.txt bundled in the zip (CC0)"
+      }
+    },
+    {
+      "id": "fx_dust",
+      "type": "texture",
+      "file": "assets/fx/dust.png",
+      "name": "Smoke particle assets — whitePuff24 (dust sprite, tinted in-engine)",
+      "author": "Kenney Vleugels (Kenney.nl)",
+      "source_url": "https://opengameart.org/sites/default/files/smokeParticleAssets.zip",
+      "license": "CC0-1.0",
+      "license_file": "licenses/Kenney-SmokeParticles-License.txt",
+      "downloaded_at": "2026-12-30T09:55:00Z",
+      "sha256": "0224f11dd14a7d49c7f584ba37d5c86f230c949f89f66cce9eb03c6028c1be98",
+      "attribution_required": false,
+      "fetch": {
+        "method": "zip_member",
+        "member": "PNG/White puff/whitePuff24.png"
+      },
+      "extra": {
+        "kind": "particle",
+        "page": "https://opengameart.org/content/smoke-particle-assets"
+      }
+    },
+    {
+      "id": "fx_rain",
+      "type": "texture",
+      "file": "assets/fx/rain.png",
+      "name": "Particle Pack — trace_06 (rain streak sprite)",
+      "author": "Kenney Vleugels (Kenney.nl)",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_particlePack.zip",
+      "license": "CC0-1.0",
+      "license_file": "licenses/Kenney-ParticlePack-License.txt",
+      "downloaded_at": "2026-12-30T09:55:00Z",
+      "sha256": "b65687a581ee9f8f653378da7c98b97647fc5186661f6be69e6b1eee130e1705",
+      "attribution_required": false,
+      "fetch": {
+        "method": "zip_member",
+        "member": "PNG/trace_06.png"
+      },
+      "extra": {
+        "kind": "particle",
+        "page": "https://opengameart.org/content/particle-pack-80-sprites"
+      }
+    },
+    {
+      "id": "fx_light_cookie",
+      "type": "texture",
+      "file": "assets/fx/light_cookie.png",
+      "name": "Particle Pack — light_02 (light glare cookie for headlights/floodlights)",
+      "author": "Kenney Vleugels (Kenney.nl)",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_particlePack.zip",
+      "license": "CC0-1.0",
+      "license_file": "licenses/Kenney-ParticlePack-License.txt",
+      "downloaded_at": "2026-12-30T09:55:00Z",
+      "sha256": "9ec3befd7a9fa4ef78d503fbb90a633a52a504eee1d57c5859a93226e09e9ddc",
+      "attribution_required": false,
+      "fetch": {
+        "method": "zip_member",
+        "member": "PNG/light_02.png"
+      },
+      "extra": {
+        "kind": "particle",
+        "page": "https://opengameart.org/content/particle-pack-80-sprites"
+      }
+    },
+    {
+      "id": "fx_spark",
+      "type": "texture",
+      "file": "assets/fx/spark.jpg",
+      "name": "Spark particles set — Spark1 (impact sparks, additive blend)",
+      "author": "Keith333",
+      "source_url": "https://opengameart.org/sites/default/files/Spark1_I.jpg",
+      "license": "CC-BY-3.0",
+      "license_file": "licenses/CC-BY-3.0.txt",
+      "downloaded_at": "2026-12-30T09:54:00Z",
+      "sha256": "7a8a99c9e89428d1ace78ce44c7610c3a7e379aab7f61ecf7e0105500a21dd71",
+      "attribution_required": true,
+      "fetch": {
+        "method": "direct"
+      },
+      "extra": {
+        "kind": "particle",
+        "page": "https://opengameart.org/content/spark-particles-set-of-8",
+        "license_evidence": "page license field: CC-BY 3.0",
+        "blend": "additive (black background becomes transparent)"
+      }
+    },
+    {
+      "id": "fx_confetti",
+      "type": "texture",
+      "file": "assets/fx/confetti.png",
+      "name": "Confetti Particle spritesheet — single paper piece (cropped from the sheet, tinted per particle in-engine)",
+      "author": "davididev",
+      "source_url": "https://opengameart.org/content/confetti-particle",
+      "license": "CC-BY-3.0",
+      "license_file": "licenses/CC-BY-3.0.txt",
+      "downloaded_at": "2026-12-30T09:54:00Z",
+      "sha256": "7df2f01db5619cb449e8ce58e0bf9839b3250f14b06674cc93a473accc7921fa",
+      "attribution_required": true,
+      "fetch": {
+        "method": "convert",
+        "input_url": "https://opengameart.org/sites/default/files/confetti_spritesheet.png",
+        "tool": "ffmpeg",
+        "args": [
+          "-y",
+          "-v",
+          "error",
+          "-i",
+          "{in}",
+          "-vf",
+          "crop=96:96:144:145",
+          "{out}"
+        ]
+      },
+      "extra": {
+        "kind": "particle",
+        "license_evidence": "page license field: CC-BY 3.0 (Particle Forge terms: attribute)",
+        "note": "lossless crop of one 84x82 sprite cell; no pixels altered"
+      }
+    }
+  ]
+}

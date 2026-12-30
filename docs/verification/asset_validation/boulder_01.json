@@ -1,6 +1,6 @@
 {
- "triangles": 66122,
- "vertices": 67042,
+ "triangles": 29099,
+ "vertices": 31613,
  "has_uv": true,
  "has_tangents": true,
  "has_normal_map": true,
@@ -30,20 +30,20 @@
   }
  ],
  "bbox_size": [
-  1.2721,
-  1.8303,
-  1.0038
+  1.2752,
+  1.8377,
+  1.0058
  ],
- "bbox_min_y": 0.0,
+ "bbox_min_y": -0.0,
  "separate_wheel_nodes": [],
  "objects": 1,
  "source_file": "/tmp/ss/dl/ph/boulder_01/boulder_01_1k.gltf",
  "bbox_size_gltf": [
-  1.2721,
-  1.0038,
-  1.8303
+  1.2752,
+  1.0058,
+  1.8377
  ],
  "lod1_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/props/boulder_01/boulder_01_lod1.glb",
- "triangles_lod1": 23710,
+ "triangles_lod1": 8292,
  "saved_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/props/boulder_01/boulder_01.glb"
 }

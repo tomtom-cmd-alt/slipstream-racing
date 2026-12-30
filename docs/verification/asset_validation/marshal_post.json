@@ -1,12 +1,12 @@
 {
- "triangles": 100,
- "vertices": 44,
+ "triangles": 30,
+ "vertices": 16,
  "has_uv": true,
  "has_tangents": false,
  "has_normal_map": false,
  "materials": [
   {
-   "name": "grass",
+   "name": "_defaultMat",
    "has_normal_map": false,
    "has_orm": false,
    "has_ao_map": false,
@@ -16,6 +16,27 @@
    "roughness": 1.0,
    "alpha_mode": "OPAQUE",
    "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "checkers",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 1.0,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "checkers.png"
+   ],
    "orm_channels": {
     "ao": false,
     "roughness": false,
@@ -45,20 +66,21 @@
   }
  ],
  "bbox_size": [
-  10.0,
-  10.0,
-  7.0
+  0.57,
+  0.06,
+  3.66
  ],
  "bbox_min_y": 0.0,
  "separate_wheel_nodes": [],
  "objects": 1,
- "source_file": "/tmp/ss/dl/oga/x/kenney_racing-kit_1.2/Models/OBJ format/tentClosed.obj",
+ "source_file": "/tmp/ss/dl/oga/x/kenney_racing-kit_1.2/Models/OBJ format/flagCheckers.obj",
  "bbox_size_gltf": [
-  10.0,
-  7.0,
-  10.0
+  0.57,
+  3.66,
+  0.06
  ],
+ "lod1_note": "LOD0 has 30 < 2000 triangles; LOD1 is a copy of LOD0",
  "lod1_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/props/marshal_post/marshal_post_lod1.glb",
- "triangles_lod1": 82,
+ "triangles_lod1": 30,
  "saved_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/props/marshal_post/marshal_post.glb"
 }
