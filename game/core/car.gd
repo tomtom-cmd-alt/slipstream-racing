@@ -183,18 +183,39 @@ func _update_drivetrain(delta: float, inp: Dictionary) -> void:
 	engine_force_total = force
 
 	# traction control
+	# traction control, layer 1: never ask the driven tyres for more force than they can carry
+	# (Godot's raycast tyre allows ~2·μ·F_z forward per wheel before it slides)
 	tc_active = false
+	var v_now := linear_velocity.length()
+	var downforce_now := (
+		0.5
+		* 1.225
+		* float(cls.get("downforce_coeff", 1.6))
+		* float(spec.get("downforce", 1.0))
+		* v_now
+		* v_now
+	)
+	var fz := mass * 9.81 / 4.0 + downforce_now / 4.0
+	var mu := (
+		float(cls.get("friction_slip_road", 1.0))
+		* float(spec.get("grip", 1.0))
+		* (1.0 - 0.18 * wetness)
+	)
+	var grip_cap := mu * 2.0 * fz * 0.9 * float(driven.size())
+	if bool(cls.get("traction_control", true)) and force > 0.0:
+		force = minf(force, grip_cap)
+	# layer 2: proportional cut-back if a driven wheel is already sliding
 	var skid_min := 1.0
 	for i in driven:
 		if wheels[i].is_in_contact():
-			skid_min = minf(skid_min, wheels[i].get_skid_info())
+			skid_min = minf(skid_min, wheels[i].get_skidinfo())
 	if (
 		bool(cls.get("traction_control", true))
-		and skid_min < 0.86
+		and skid_min < 0.9
 		and absf(speed_ms) > 3.0
 		and force > 0.0
 	):
-		force *= 0.45
+		force *= clampf(skid_min / 0.9, 0.5, 1.0)
 		tc_active = true
 
 	# top-speed limiter
@@ -259,7 +280,7 @@ func _update_brakes(inp: Dictionary) -> void:
 	abs_active = false
 	if bool(cls.get("abs", true)) and brake_input > 0.3 and absf(speed_ms) > 4.0:
 		for i in 4:
-			if wheels[i].is_in_contact() and wheels[i].get_skid_info() < 0.9:
+			if wheels[i].is_in_contact() and wheels[i].get_skidinfo() < 0.9:
 				abs_active = true
 	if abs_active:
 		total *= 0.55
@@ -267,12 +288,12 @@ func _update_brakes(inp: Dictionary) -> void:
 	wheels[1].brake = total * bias * 0.5
 	wheels[2].brake = total * (1.0 - bias) * 0.5
 	wheels[3].brake = total * (1.0 - bias) * 0.5
-	var hb := float(cls.get("handbrake_force", 9000.0)) if handbrake else 0.0
-	wheels[2].handbrake = handbrake
-	wheels[3].handbrake = handbrake
+	# handbrake: lock the rear wheels (large brake torque) and let them slide by lowering their
+	# friction while locked — Godot 4.7's VehicleWheel3D has no dedicated handbrake property.
 	if handbrake:
-		wheels[2].brake = maxf(wheels[2].brake, hb * 0.5)
-		wheels[3].brake = maxf(wheels[3].brake, hb * 0.5)
+		var hb := float(cls.get("handbrake_force", 16000.0))
+		wheels[2].brake = maxf(wheels[2].brake, hb)
+		wheels[3].brake = maxf(wheels[3].brake, hb)
 
 
 func _update_aero() -> void:
@@ -334,6 +355,8 @@ func _update_surface(delta: float) -> void:
 		var g := float(SURFACE_GRIP.get(s2, 0.6))
 		if s2 == "road" or s2 == "pit":
 			g *= wet_grip
+		if handbrake and i >= 2:
+			g *= 0.6
 		wheels[i].wheel_friction_slip = base * g * float(spec.get("grip", 1.0))
 	var avg := grip / maxf(1.0, float(hits))
 	if avg >= 0.9:

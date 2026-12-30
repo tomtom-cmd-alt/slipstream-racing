@@ -1,0 +1,194 @@
+{
+ "barrier_chainlink": {
+  "prop_id": "barrier_chainlink",
+  "glb": "assets/models/props/barrier_chainlink/barrier_chainlink.glb",
+  "category": "barrier",
+  "lod1_file": "assets/models/props/barrier_chainlink/barrier_chainlink_lod1.glb",
+  "footprint_m": [
+   1.914,
+   0.049
+  ],
+  "height_m": 2.37,
+  "triangles_lod0": 3054
+ },
+ "barrier_concrete": {
+  "prop_id": "barrier_concrete",
+  "glb": "assets/models/props/barrier_concrete/barrier_concrete.glb",
+  "category": "barrier",
+  "lod1_file": "assets/models/props/barrier_concrete/barrier_concrete_lod1.glb",
+  "footprint_m": [
+   1.565,
+   0.442
+  ],
+  "height_m": 1.112,
+  "triangles_lod0": 23822
+ },
+ "boulder_01": {
+  "prop_id": "boulder_01",
+  "glb": "assets/models/props/boulder_01/boulder_01.glb",
+  "category": "rock",
+  "lod1_file": "assets/models/props/boulder_01/boulder_01_lod1.glb",
+  "footprint_m": [
+   1.275,
+   1.838
+  ],
+  "height_m": 1.006,
+  "triangles_lod0": 29099
+ },
+ "cone_traffic": {
+  "prop_id": "cone_traffic",
+  "glb": "assets/models/props/cone_traffic/cone_traffic.glb",
+  "category": "cone",
+  "lod1_file": "assets/models/props/cone_traffic/cone_traffic_lod1.glb",
+  "footprint_m": [
+   0.682,
+   0.682
+  ],
+  "height_m": 0.75,
+  "triangles_lod0": 320
+ },
+ "electricity_pole": {
+  "prop_id": "electricity_pole",
+  "glb": "assets/models/props/electricity_pole/electricity_pole.glb",
+  "category": "pole",
+  "lod1_file": "assets/models/props/electricity_pole/electricity_pole_lod1.glb",
+  "footprint_m": [
+   1.2,
+   1.957
+  ],
+  "height_m": 6.13,
+  "triangles_lod0": 31932
+ },
+ "flood_light": {
+  "prop_id": "flood_light",
+  "glb": "assets/models/props/flood_light/flood_light.glb",
+  "category": "light",
+  "lod1_file": "assets/models/props/flood_light/flood_light_lod1.glb",
+  "footprint_m": [
+   0.778,
+   1.282
+  ],
+  "height_m": 1.788,
+  "triangles_lod0": 11758
+ },
+ "grandstand_bleachers": {
+  "prop_id": "grandstand_bleachers",
+  "glb": "assets/models/props/grandstand_bleachers/grandstand_bleachers.glb",
+  "category": "seat",
+  "lod1_file": "assets/models/props/grandstand_bleachers/grandstand_bleachers_lod1.glb",
+  "footprint_m": [
+   1.01,
+   5.0
+  ],
+  "height_m": 1.505,
+  "triangles_lod0": 6060
+ },
+ "grandstand_seat": {
+  "prop_id": "grandstand_seat",
+  "glb": "assets/models/props/grandstand_seat/grandstand_seat.glb",
+  "category": "seat",
+  "lod1_file": "assets/models/props/grandstand_seat/grandstand_seat_lod1.glb",
+  "footprint_m": [
+   2.452,
+   0.66
+  ],
+  "height_m": 0.862,
+  "triangles_lod0": 7488
+ },
+ "grass_medium_01": {
+  "prop_id": "grass_medium_01",
+  "glb": "assets/models/props/grass_medium_01/grass_medium_01.glb",
+  "category": "grass",
+  "lod1_file": "assets/models/props/grass_medium_01/grass_medium_01_lod1.glb",
+  "footprint_m": [
+   0.216,
+   0.221
+  ],
+  "height_m": 0.218,
+  "triangles_lod0": 2287
+ },
+ "marshal_post": {
+  "prop_id": "marshal_post",
+  "glb": "assets/models/props/marshal_post/marshal_post.glb",
+  "category": "post",
+  "lod1_file": "assets/models/props/marshal_post/marshal_post_lod1.glb",
+  "footprint_m": [
+   0.57,
+   0.06
+  ],
+  "height_m": 3.66,
+  "triangles_lod0": 30
+ },
+ "sign_start": {
+  "prop_id": "sign_start",
+  "glb": "assets/models/props/sign_start/sign_start.glb",
+  "category": "sign",
+  "lod1_file": "assets/models/props/sign_start/sign_start_lod1.glb",
+  "footprint_m": [
+   3.558,
+   1.49
+  ],
+  "height_m": 4.788,
+  "triangles_lod0": 500
+ },
+ "tire_stack": {
+  "prop_id": "tire_stack",
+  "glb": "assets/models/props/tire_stack/tire_stack.glb",
+  "category": "tire",
+  "lod1_file": "assets/models/props/tire_stack/tire_stack_lod1.glb",
+  "footprint_m": [
+   0.6,
+   0.6
+  ],
+  "height_m": 0.66,
+  "triangles_lod0": 11520
+ },
+ "tree_fir_01": {
+  "prop_id": "tree_fir_01",
+  "glb": "assets/models/props/tree_fir_01/tree_fir_01.glb",
+  "category": "tree",
+  "lod1_file": "assets/models/props/tree_fir_01/tree_fir_01_lod1.glb",
+  "footprint_m": [
+   6.308,
+   6.186
+  ],
+  "height_m": 18.87,
+  "triangles_lod0": 145500
+ },
+ "tree_island_01": {
+  "prop_id": "tree_island_01",
+  "glb": "assets/models/props/tree_island_01/tree_island_01.glb",
+  "category": "tree",
+  "lod1_file": "assets/models/props/tree_island_01/tree_island_01_lod1.glb",
+  "footprint_m": [
+   4.755,
+   4.819
+  ],
+  "height_m": 5.027,
+  "triangles_lod0": 145500
+ },
+ "tree_island_02": {
+  "prop_id": "tree_island_02",
+  "glb": "assets/models/props/tree_island_02/tree_island_02.glb",
+  "category": "tree",
+  "lod1_file": "assets/models/props/tree_island_02/tree_island_02_lod1.glb",
+  "footprint_m": [
+   4.2,
+   4.071
+  ],
+  "height_m": 3.407,
+  "triangles_lod0": 145500
+ },
+ "tree_pine_01": {
+  "prop_id": "tree_pine_01",
+  "glb": "assets/models/props/tree_pine_01/tree_pine_01.glb",
+  "category": "tree",
+  "lod1_file": "assets/models/props/tree_pine_01/tree_pine_01_lod1.glb",
+  "footprint_m": [
+   7.198,
+   7.574
+  ],
+  "height_m": 14.851,
+  "triangles_lod0": 145500
+ }
+}

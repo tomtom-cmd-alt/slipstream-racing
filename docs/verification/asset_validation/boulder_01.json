@@ -37,7 +37,7 @@
  "bbox_min_y": -0.0,
  "separate_wheel_nodes": [],
  "objects": 1,
- "source_file": "/tmp/ss/dl/ph/boulder_01/boulder_01_1k.gltf",
+ "source_file": "/tmp/ss/build_in/boulder_01/00_boulder_01_1k.gltf",
  "bbox_size_gltf": [
   1.2752,
   1.0058,

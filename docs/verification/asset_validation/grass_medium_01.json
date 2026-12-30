@@ -37,7 +37,7 @@
  "bbox_min_y": 0.0,
  "separate_wheel_nodes": [],
  "objects": 1,
- "source_file": "/tmp/ss/dl/ph/grass_medium_01/grass_medium_01_1k.gltf",
+ "source_file": "/tmp/ss/build_in/grass_medium_01/00_grass_medium_01_1k.gltf",
  "bbox_size_gltf": [
   0.2156,
   0.2177,

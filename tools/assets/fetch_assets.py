@@ -137,6 +137,11 @@ def fetch_entry(entry: dict, rebuild: bool) -> None:
             tool = fetch.get("tool", "ffmpeg")
             cmd = ([tool] if shutil.which(tool) else ["python3", "-m", tool]) + args
             run_tool(cmd, ROOT)
+            # ffmpeg randomises the Ogg stream serial; normalise it so --rebuild reproduces the
+            # committed hash byte-for-byte (see tools/assets/convert_audio.py --fix-serial).
+            fixer = ROOT / "tools" / "assets" / "convert_audio.py"
+            if dest.suffix == ".ogg" and fixer.exists():
+                run_tool([sys.executable, str(fixer), "--fix-serial", str(dest)], ROOT)
 
     elif method == "repack":
         # Lossless channel repack of real downloaded textures (e.g. AO + Rough → ORM).

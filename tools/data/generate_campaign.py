@@ -22,7 +22,7 @@ RIVAL_NAMES = [
 ]
 FORMAT_CYCLE = [
     ("circuit", "clear"), ("sprint", "overcast"), ("circuit", "rain"), ("time_trial", "clear"),
-    ("elimination", "goldenhour"), ("circuit", "reverse_grid"), ("endurance", "storm"), ("circuit", "night"),
+    ("elimination", "goldenhour"), ("reverse_grid", "clear"), ("endurance", "storm"), ("circuit", "night"),
 ]
 WEATHER_BY_FORMAT = {"time_trial": ["clear", "overcast", "goldenhour"]}
 SPECIAL_LAPS = {"sprint": 0.45, "time_trial": 0, "endurance": 0}

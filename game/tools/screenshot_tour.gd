@@ -182,8 +182,7 @@ func _menus() -> void:
 			"total_time": 400.0,
 			"fastest_lap": false,
 			"stars": 2,
-			"objectives_met": [true, true, false],
-			"total_time": 400.0
+			"objectives_met": [true, true, false]
 		},
 		{
 			"position": 3,

@@ -62,7 +62,6 @@ static func create(car_id: String) -> Car:
 		var wheel := VehicleWheel3D.new()
 		wheel.name = "Wheel_" + key
 		wheel.wheel_radius = radius
-		wheel.wheel_mass = float(cls.get("wheel_mass_kg", 18.0))
 		wheel.wheel_rest_length = rest
 		wheel.suspension_travel = travel
 		wheel.suspension_stiffness = float(cls.get("suspension_stiffness", 40.0))
@@ -76,7 +75,10 @@ static func create(car_id: String) -> Car:
 			String(spec.get("drivetrain", "rwd")) == "awd" or not key.begins_with("f")
 		)
 		var pos: Vector3 = positions[key]
-		pos.y = radius + rest * 0.72 + height
+		# the spring settles g/(4k) below its rest length, so lift the hardpoint by that amount
+		# to keep the model's pivot (ground level) at y≈0 when the car is at rest
+		var settle := 9.81 / (4.0 * maxf(1.0, float(cls.get("suspension_stiffness", 80.0))))
+		pos.y = radius + rest - settle + height
 		wheel.position = pos
 		car.add_wheel(wheel)
 		if wheel_mesh_nodes.has(key):
@@ -129,7 +131,7 @@ static func create(car_id: String) -> Car:
 		if child is Node3D:
 			meshes.append(child)
 	car.set_body_visual(inst, meshes)
-	car.suspension_origin_y = radius + rest * 0.72 + height
+	car.suspension_origin_y = radius + rest + height
 
 	# --- audio + effects ------------------------------------------------------------
 	var engine_node := CarAudio.new()

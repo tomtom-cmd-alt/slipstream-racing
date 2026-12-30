@@ -126,9 +126,9 @@ func _play_event(t, ev: Dictionary) -> Dictionary:
 	var max_ticks := (
 		int(float(ev.get("time_limit_s", 0.0)) / dt) + 6000
 		if float(ev.get("time_limit_s", 0.0)) > 0.0
-		else 6000
+		else 24000
 	)
-	var step_samples := 2  # 2 samples (≈4 m) per 0.1 s tick for the player
+	var step_samples := 4  # 4 samples (≈8 m) per 0.1 s tick → 80 m/s kinematic
 	while got["res"].is_empty() and ticks < max_ticks:
 		for i in entrants.size():
 			var speed := 1.0 if entrants[i].is_player else 0.78 + 0.03 * float(i % 5)

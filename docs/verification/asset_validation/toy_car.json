@@ -59,7 +59,7 @@
  "bbox_min_y": 0.0,
  "separate_wheel_nodes": [],
  "objects": 1,
- "source_file": "/tmp/ss/dl/khronos/ToyCar.glb",
+ "source_file": "/tmp/ss/build_in/toy_car/00_ToyCar.glb",
  "bbox_size_gltf": [
   1.9643,
   1.2205,

@@ -61,7 +61,7 @@
  "bbox_min_y": 0.0,
  "separate_wheel_nodes": [],
  "objects": 1,
- "source_file": "/tmp/ss/dl/ph/flood_lights/flood_lights_1k.gltf",
+ "source_file": "/tmp/ss/build_in/flood_light/00_flood_lights_1k.gltf",
  "bbox_size_gltf": [
   0.7783,
   1.7881,

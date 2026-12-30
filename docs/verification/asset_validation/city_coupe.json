@@ -204,7 +204,7 @@
  "bbox_min_y": 0.0,
  "separate_wheel_nodes": [],
  "objects": 1,
- "source_file": "/tmp/ss/dl/gh/3dcity/coupe.glb",
+ "source_file": "/tmp/ss/build_in/city_coupe/00_coupe.glb",
  "bbox_size_gltf": [
   2.0773,
   1.3071,

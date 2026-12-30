@@ -1,0 +1,225 @@
+{
+ "crowd": [
+  {
+   "id": "ambience_crowd",
+   "file": "assets/audio/ambience/crowd.ogg",
+   "loop": true,
+   "name": "Large Crowd Ambience",
+   "author": "deleted_user_7146007 (freesound)"
+  }
+ ],
+ "rain": [
+  {
+   "id": "ambience_rain",
+   "file": "assets/audio/ambience/rain.ogg",
+   "loop": true,
+   "name": "Rain (loopable) - 1.ogg",
+   "author": "Ylmir (OpenGameArt)"
+  }
+ ],
+ "wind": [
+  {
+   "id": "ambience_wind",
+   "file": "assets/audio/ambience/wind.ogg",
+   "loop": true,
+   "name": "Wind Loop",
+   "author": "InspectorJ (original recording); looped by AntumDeluge (OpenGameArt)"
+  }
+ ],
+ "engine": [
+  {
+   "id": "engine_gt",
+   "file": "assets/audio/engine/engine_gt.ogg",
+   "loop": true,
+   "name": "Car Engine: Maserati GranTurismo Switch to Sport Mode and Launch",
+   "author": "myeclecticself (freesound)"
+  },
+  {
+   "id": "engine_open_wheel",
+   "file": "assets/audio/engine/engine_open_wheel.ogg",
+   "loop": true,
+   "name": "racing car engine sound loops (loop_5.wav)",
+   "author": "domasx2 (OpenGameArt)"
+  },
+  {
+   "id": "engine_rally",
+   "file": "assets/audio/engine/engine_rally.ogg",
+   "loop": true,
+   "name": "Car Engine Contact Recording - Mini Cooper S 2019 - Gear Shift",
+   "author": "TheLittleCrow (freesound)"
+  },
+  {
+   "id": "engine_touring",
+   "file": "assets/audio/engine/engine_touring.ogg",
+   "loop": true,
+   "name": "Car engine idle",
+   "author": "Iridiuss (freesound)"
+  }
+ ],
+ "impact": [
+  {
+   "id": "impacts_metal",
+   "file": "assets/audio/impacts/impact_metal.ogg",
+   "loop": false,
+   "name": "metal hits medium 1.wav",
+   "author": "Halleck (freesound)"
+  },
+  {
+   "id": "impacts_soft",
+   "file": "assets/audio/impacts/impact_soft.ogg",
+   "loop": false,
+   "name": "Metal Impact Sounds (thud2.wav)",
+   "author": "BMacZero (OpenGameArt)"
+  },
+  {
+   "id": "impacts_wall",
+   "file": "assets/audio/impacts/impact_wall.ogg",
+   "loop": false,
+   "name": "big metal side impact 1.wav",
+   "author": "Halleck (freesound)"
+  }
+ ],
+ "music": [
+  {
+   "id": "music_credits",
+   "file": "assets/music/music_credits.ogg",
+   "loop": false,
+   "name": "Dreamer (Kevin MacLeod)",
+   "author": "Kevin MacLeod (incompetech.com)"
+  },
+  {
+   "id": "music_menu_01",
+   "file": "assets/music/music_menu_01.ogg",
+   "loop": false,
+   "name": "Jerry Five (Kevin MacLeod)",
+   "author": "Kevin MacLeod (incompetech.com)"
+  },
+  {
+   "id": "music_menu_02",
+   "file": "assets/music/music_menu_02.ogg",
+   "loop": false,
+   "name": "Eternity (Kevin MacLeod)",
+   "author": "Kevin MacLeod (incompetech.com)"
+  },
+  {
+   "id": "music_race_01",
+   "file": "assets/music/music_race_01.ogg",
+   "loop": false,
+   "name": "Laserpack (Kevin MacLeod)",
+   "author": "Kevin MacLeod (incompetech.com)"
+  },
+  {
+   "id": "music_race_02",
+   "file": "assets/music/music_race_02.ogg",
+   "loop": false,
+   "name": "Raving Energy (faster) (Kevin MacLeod)",
+   "author": "Kevin MacLeod (incompetech.com)"
+  },
+  {
+   "id": "music_results",
+   "file": "assets/music/music_results.ogg",
+   "loop": false,
+   "name": "Nowhere Land (Kevin MacLeod)",
+   "author": "Kevin MacLeod (incompetech.com)"
+  }
+ ],
+ "tire": [
+  {
+   "id": "tires_gravel",
+   "file": "assets/audio/tires/gravel.ogg",
+   "loop": true,
+   "name": "Tires on Gravel Road 1",
+   "author": "OBXJohn (freesound)"
+  },
+  {
+   "id": "tires_skid",
+   "file": "assets/audio/tires/skid.ogg",
+   "loop": false,
+   "name": "Chrysler LHS tire squeal 01 (04-25-2009).wav",
+   "author": "audible-edge (freesound)"
+  },
+  {
+   "id": "tires_squeal",
+   "file": "assets/audio/tires/squeal.ogg",
+   "loop": true,
+   "name": "Car tire squeal skid loop",
+   "author": "qubodup (Ulrich Metzner)"
+  }
+ ],
+ "kerb": [
+  {
+   "id": "tires_kerb",
+   "file": "assets/audio/tires/kerb.ogg",
+   "loop": true,
+   "name": "rumble strip exit 41.wav",
+   "author": "bsumusictech (freesound)"
+  }
+ ],
+ "road": [
+  {
+   "id": "tires_road_noise",
+   "file": "assets/audio/tires/road_noise.ogg",
+   "loop": true,
+   "name": "Tire noise on the highway / Bruit des pneus sur l'autoroute",
+   "author": "ViveleVent (freesound)"
+  }
+ ],
+ "ui": [
+  {
+   "id": "ui_back",
+   "file": "assets/audio/ui/back.ogg",
+   "loop": false,
+   "name": "Interface Sounds (back_001.ogg)",
+   "author": "Kenney (OpenGameArt)"
+  },
+  {
+   "id": "ui_click",
+   "file": "assets/audio/ui/click.ogg",
+   "loop": false,
+   "name": "Interface Sounds (click_001.ogg)",
+   "author": "Kenney (OpenGameArt)"
+  },
+  {
+   "id": "ui_confirm",
+   "file": "assets/audio/ui/confirm.ogg",
+   "loop": false,
+   "name": "Interface Sounds (confirmation_002.ogg)",
+   "author": "Kenney (OpenGameArt)"
+  },
+  {
+   "id": "ui_countdown_beep",
+   "file": "assets/audio/ui/countdown_beep.ogg",
+   "loop": false,
+   "name": "S001_Countdown_Signal.wav",
+   "author": "P\u00f3l (freesound)"
+  },
+  {
+   "id": "ui_countdown_go",
+   "file": "assets/audio/ui/countdown_go.ogg",
+   "loop": false,
+   "name": "S001_Countdown_Signal.wav",
+   "author": "P\u00f3l (freesound)"
+  },
+  {
+   "id": "ui_finish",
+   "file": "assets/audio/ui/finish.ogg",
+   "loop": false,
+   "name": "85 Short music jingles (jingles_STEEL06.ogg)",
+   "author": "Kenney (OpenGameArt)"
+  },
+  {
+   "id": "ui_hover",
+   "file": "assets/audio/ui/hover.ogg",
+   "loop": false,
+   "name": "Interface Sounds (select_001.ogg)",
+   "author": "Kenney (OpenGameArt)"
+  },
+  {
+   "id": "ui_star_earned",
+   "file": "assets/audio/ui/star_earned.ogg",
+   "loop": false,
+   "name": "85 Short music jingles (jingles_STEEL00.ogg)",
+   "author": "Kenney (OpenGameArt)"
+  }
+ ]
+}

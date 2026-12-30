@@ -60,7 +60,7 @@
  "bbox_min_y": 0.0,
  "separate_wheel_nodes": [],
  "objects": 1,
- "source_file": "/tmp/ss/dl/ph/modular_electricity_poles/modular_electricity_poles_1k.gltf",
+ "source_file": "/tmp/ss/build_in/electricity_pole/00_modular_electricity_poles_1k.gltf",
  "bbox_size_gltf": [
   1.2,
   6.13,

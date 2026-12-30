@@ -36,7 +36,7 @@ func _run() -> void:
 			continue
 		var inst = script.new()
 		current = f
-		inst.run(self)
+		await inst.run(self)
 	print("---")
 	print("passed %d, failed %d, skipped %d" % [passes, failures, skips])
 	print("TESTS %s" % ("PASSED" if failures == 0 else "FAILED"))

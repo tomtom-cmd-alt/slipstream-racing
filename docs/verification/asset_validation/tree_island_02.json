@@ -2,7 +2,7 @@
  "triangles": 145500,
  "vertices": 210812,
  "has_uv": true,
- "has_tangents": true,
+ "has_tangents": false,
  "has_normal_map": true,
  "materials": [
   {
@@ -83,7 +83,7 @@
  "bbox_min_y": 0.0,
  "separate_wheel_nodes": [],
  "objects": 1,
- "source_file": "/tmp/ss/dl/ph/island_tree_02/island_tree_02_1k.gltf",
+ "source_file": "/tmp/ss/build_in/tree_island_02/00_island_tree_02_1k.gltf",
  "bbox_size_gltf": [
   4.2003,
   3.4067,

@@ -176,8 +176,17 @@ def build_orm_image(ao_path, rough_path, invert, out_path, quality=90):
     out.filepath_raw = out_path
     out.file_format = "JPEG"
     sc = bpy.context.scene
+    old_q = sc.render.image_settings.quality
     sc.render.image_settings.quality = quality
     out.save()
+    sc.render.image_settings.quality = old_q
+    # drop the generated image and reload the saved JPEG so the glTF exporter embeds the file
+    # bytes (a generated image would be re-encoded, which is not reproducible)
+    name = out.name
+    bpy.data.images.remove(out)
+    reloaded = bpy.data.images.load(out_path, check_existing=False)
+    reloaded.colorspace_settings.name = "Non-Color"
+    reloaded.name = name
     log(f"packed ORM {out_path} from AO={ao_path} rough={rough_path} invert={invert}")
     return out_path
 

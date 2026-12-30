@@ -1,0 +1,1043 @@
+{
+ "version": 1,
+ "championships": [
+  {
+   "id": "gt_sprint_cup",
+   "name": "GT Sprint Cup",
+   "car_class": "gt",
+   "index": 0,
+   "unlock_next_stars": 10,
+   "description": "Sprint-format grand touring racing on the classic European circuits.",
+   "rivals": [
+    {
+     "name": "Lena Voss",
+     "car_id": "car_concept",
+     "skill": 0.62
+    },
+    {
+     "name": "Marco Reinholt",
+     "car_id": "car_concept",
+     "skill": 0.67
+    },
+    {
+     "name": "Aiko Tanabe",
+     "car_id": "car_concept",
+     "skill": 0.71
+    },
+    {
+     "name": "Diego Salas",
+     "car_id": "car_concept",
+     "skill": 0.76
+    },
+    {
+     "name": "Priya Nair",
+     "car_id": "car_concept",
+     "skill": 0.8
+    },
+    {
+     "name": "Tomas Lindqvist",
+     "car_id": "car_concept",
+     "skill": 0.84
+    },
+    {
+     "name": "Hugo Marchetti",
+     "car_id": "car_concept",
+     "skill": 0.89
+    }
+   ],
+   "events": [
+    {
+     "id": "gt_sprint_cup_01",
+     "round": 1,
+     "name": "Round 1 \u2014 Mount Panorama Circuit",
+     "track": "bathurst",
+     "format": "circuit",
+     "reverse_grid": false,
+     "laps": 5,
+     "grid_size": 8,
+     "weather": "clear",
+     "time_of_day": 14.0,
+     "weather_schedule": [],
+     "car_class": "gt",
+     "reward_credits": 1500,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "podium",
+       "value": 3,
+       "text": "Finish on the podium"
+      },
+      {
+       "type": "clean",
+       "value": 4,
+       "text": "Fewer than 5 collisions"
+      }
+     ],
+     "car_options": [
+      "car_concept"
+     ]
+    },
+    {
+     "id": "gt_sprint_cup_02",
+     "round": 2,
+     "name": "Round 2 \u2014 Brands Hatch Grand Prix Circuit",
+     "track": "brands_hatch",
+     "format": "sprint",
+     "reverse_grid": false,
+     "laps": 3,
+     "grid_size": 8,
+     "weather": "overcast",
+     "time_of_day": 12.0,
+     "weather_schedule": [],
+     "car_class": "gt",
+     "reward_credits": 1750,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "win",
+       "value": 1,
+       "text": "Win the race"
+      },
+      {
+       "type": "clean",
+       "value": 4,
+       "text": "Fewer than 5 collisions"
+      }
+     ],
+     "car_options": [
+      "car_concept"
+     ]
+    },
+    {
+     "id": "gt_sprint_cup_03",
+     "round": 3,
+     "name": "Round 3 \u2014 Circuit of the Americas",
+     "track": "cota",
+     "format": "circuit",
+     "reverse_grid": false,
+     "laps": 5,
+     "grid_size": 8,
+     "weather": "rain",
+     "time_of_day": 13.0,
+     "weather_schedule": [
+      {
+       "at_s": 0.0,
+       "preset": "clear"
+      },
+      {
+       "at_s": 90.0,
+       "preset": "rain",
+       "transition_s": 45.0
+      }
+     ],
+     "car_class": "gt",
+     "reward_credits": 2000,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "top",
+       "value": 5,
+       "text": "Finish in the top 5"
+      },
+      {
+       "type": "clean",
+       "value": 4,
+       "text": "Fewer than 5 collisions"
+      }
+     ],
+     "car_options": [
+      "car_concept"
+     ]
+    },
+    {
+     "id": "gt_sprint_cup_04",
+     "round": 4,
+     "name": "Round 4 \u2014 Autodromo Internazionale Enzo e Dino Ferrari (Imola)",
+     "track": "imola",
+     "format": "time_trial",
+     "reverse_grid": false,
+     "laps": 0,
+     "grid_size": 1,
+     "weather": "clear",
+     "time_of_day": 14.0,
+     "weather_schedule": [],
+     "car_class": "gt",
+     "reward_credits": 2250,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "podium",
+       "value": 3,
+       "text": "Finish on the podium"
+      },
+      {
+       "type": "beat_time",
+       "value": 153.9,
+       "text": "Set a lap under the target time"
+      }
+     ],
+     "time_limit_s": 240,
+     "car_options": [
+      "car_concept"
+     ]
+    },
+    {
+     "id": "gt_sprint_cup_05",
+     "round": 5,
+     "name": "Round 5 \u2014 Indianapolis Motor Speedway Road Course",
+     "track": "indianapolis",
+     "format": "elimination",
+     "reverse_grid": false,
+     "laps": 7,
+     "grid_size": 8,
+     "weather": "goldenhour",
+     "time_of_day": 18.6,
+     "weather_schedule": [],
+     "car_class": "gt",
+     "reward_credits": 2500,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "win",
+       "value": 1,
+       "text": "Win the race"
+      },
+      {
+       "type": "top",
+       "value": 2,
+       "text": "Survive to the final two"
+      }
+     ],
+     "elimination_interval_s": 40,
+     "car_options": [
+      "car_concept"
+     ]
+    },
+    {
+     "id": "gt_sprint_cup_06",
+     "round": 6,
+     "name": "Round 6 \u2014 Aut\u00f3dromo Jos\u00e9 Carlos Pace (Interlagos)",
+     "track": "interlagos",
+     "format": "circuit",
+     "reverse_grid": true,
+     "laps": 6,
+     "grid_size": 8,
+     "weather": "clear",
+     "time_of_day": 14.0,
+     "weather_schedule": [],
+     "car_class": "gt",
+     "reward_credits": 2750,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "top",
+       "value": 5,
+       "text": "Finish in the top 5"
+      },
+      {
+       "type": "clean",
+       "value": 4,
+       "text": "Fewer than 5 collisions"
+      }
+     ],
+     "car_options": [
+      "car_concept"
+     ]
+    },
+    {
+     "id": "gt_sprint_cup_07",
+     "round": 7,
+     "name": "Round 7 \u2014 WeatherTech Raceway Laguna Seca",
+     "track": "laguna_seca",
+     "format": "endurance",
+     "reverse_grid": false,
+     "laps": 0,
+     "grid_size": 8,
+     "weather": "storm",
+     "time_of_day": 15.0,
+     "weather_schedule": [
+      {
+       "at_s": 300.0,
+       "preset": "rain",
+       "transition_s": 60.0
+      }
+     ],
+     "car_class": "gt",
+     "reward_credits": 3000,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "podium",
+       "value": 3,
+       "text": "Finish on the podium"
+      },
+      {
+       "type": "lead_laps",
+       "value": 3,
+       "text": "Lead 3 laps"
+      }
+     ],
+     "time_limit_s": 600,
+     "car_options": [
+      "car_concept"
+     ]
+    },
+    {
+     "id": "gt_sprint_cup_08",
+     "round": 8,
+     "name": "Round 8 \u2014 Autodromo Nazionale Monza",
+     "track": "monza",
+     "format": "circuit",
+     "reverse_grid": false,
+     "laps": 5,
+     "grid_size": 8,
+     "weather": "night",
+     "time_of_day": 22.0,
+     "weather_schedule": [],
+     "car_class": "gt",
+     "reward_credits": 3250,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "win",
+       "value": 1,
+       "text": "Win the race"
+      },
+      {
+       "type": "clean",
+       "value": 4,
+       "text": "Fewer than 5 collisions"
+      }
+     ],
+     "car_options": [
+      "car_concept"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "touring_masters",
+   "name": "Touring Car Masters",
+   "car_class": "touring",
+   "index": 1,
+   "unlock_next_stars": 12,
+   "description": "Bumper-to-bumper touring cars, mixed weather and reverse grids.",
+   "rivals": [
+    {
+     "name": "Sofia Brandt",
+     "car_id": "city_coupe",
+     "skill": 0.72
+    },
+    {
+     "name": "Elias Okafor",
+     "car_id": "city_hatchback_sports",
+     "skill": 0.77
+    },
+    {
+     "name": "Ren Nakamura",
+     "car_id": "city_sedan_sports",
+     "skill": 0.81
+    },
+    {
+     "name": "Camille Roux",
+     "car_id": "toy_car",
+     "skill": 0.85
+    },
+    {
+     "name": "Ivan Petrov",
+     "car_id": "city_coupe",
+     "skill": 0.9
+    },
+    {
+     "name": "Nadia Haddad",
+     "car_id": "city_hatchback_sports",
+     "skill": 0.94
+    },
+    {
+     "name": "Felix Bauer",
+     "car_id": "city_sedan_sports",
+     "skill": 0.97
+    }
+   ],
+   "events": [
+    {
+     "id": "touring_masters_01",
+     "round": 1,
+     "name": "Round 1 \u2014 Autodromo Internazionale Enzo e Dino Ferrari (Imola)",
+     "track": "imola",
+     "format": "circuit",
+     "reverse_grid": false,
+     "laps": 6,
+     "grid_size": 8,
+     "weather": "clear",
+     "time_of_day": 14.0,
+     "weather_schedule": [],
+     "car_class": "touring",
+     "reward_credits": 3000,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "win",
+       "value": 1,
+       "text": "Win the race"
+      },
+      {
+       "type": "clean",
+       "value": 5,
+       "text": "Fewer than 6 collisions"
+      }
+     ],
+     "car_options": [
+      "city_coupe",
+      "city_hatchback_sports",
+      "city_sedan_sports",
+      "toy_car"
+     ]
+    },
+    {
+     "id": "touring_masters_02",
+     "round": 2,
+     "name": "Round 2 \u2014 Indianapolis Motor Speedway Road Course",
+     "track": "indianapolis",
+     "format": "sprint",
+     "reverse_grid": false,
+     "laps": 3,
+     "grid_size": 8,
+     "weather": "overcast",
+     "time_of_day": 12.0,
+     "weather_schedule": [],
+     "car_class": "touring",
+     "reward_credits": 3250,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "top",
+       "value": 5,
+       "text": "Finish in the top 5"
+      },
+      {
+       "type": "clean",
+       "value": 5,
+       "text": "Fewer than 6 collisions"
+      }
+     ],
+     "car_options": [
+      "city_coupe",
+      "city_hatchback_sports",
+      "city_sedan_sports",
+      "toy_car"
+     ]
+    },
+    {
+     "id": "touring_masters_03",
+     "round": 3,
+     "name": "Round 3 \u2014 Aut\u00f3dromo Jos\u00e9 Carlos Pace (Interlagos)",
+     "track": "interlagos",
+     "format": "circuit",
+     "reverse_grid": false,
+     "laps": 6,
+     "grid_size": 8,
+     "weather": "rain",
+     "time_of_day": 13.0,
+     "weather_schedule": [
+      {
+       "at_s": 0.0,
+       "preset": "clear"
+      },
+      {
+       "at_s": 90.0,
+       "preset": "rain",
+       "transition_s": 45.0
+      }
+     ],
+     "car_class": "touring",
+     "reward_credits": 3500,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "podium",
+       "value": 3,
+       "text": "Finish on the podium"
+      },
+      {
+       "type": "clean",
+       "value": 5,
+       "text": "Fewer than 6 collisions"
+      }
+     ],
+     "car_options": [
+      "city_coupe",
+      "city_hatchback_sports",
+      "city_sedan_sports",
+      "toy_car"
+     ]
+    },
+    {
+     "id": "touring_masters_04",
+     "round": 4,
+     "name": "Round 4 \u2014 WeatherTech Raceway Laguna Seca",
+     "track": "laguna_seca",
+     "format": "time_trial",
+     "reverse_grid": false,
+     "laps": 0,
+     "grid_size": 1,
+     "weather": "clear",
+     "time_of_day": 14.0,
+     "weather_schedule": [],
+     "car_class": "touring",
+     "reward_credits": 3750,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "win",
+       "value": 1,
+       "text": "Win the race"
+      },
+      {
+       "type": "beat_time",
+       "value": 138.3,
+       "text": "Set a lap under the target time"
+      }
+     ],
+     "time_limit_s": 240,
+     "car_options": [
+      "city_coupe",
+      "city_hatchback_sports",
+      "city_sedan_sports",
+      "toy_car"
+     ]
+    },
+    {
+     "id": "touring_masters_05",
+     "round": 5,
+     "name": "Round 5 \u2014 Autodromo Nazionale Monza",
+     "track": "monza",
+     "format": "elimination",
+     "reverse_grid": false,
+     "laps": 5,
+     "grid_size": 8,
+     "weather": "goldenhour",
+     "time_of_day": 18.6,
+     "weather_schedule": [],
+     "car_class": "touring",
+     "reward_credits": 4000,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "top",
+       "value": 5,
+       "text": "Finish in the top 5"
+      },
+      {
+       "type": "top",
+       "value": 2,
+       "text": "Survive to the final two"
+      }
+     ],
+     "elimination_interval_s": 40,
+     "car_options": [
+      "city_coupe",
+      "city_hatchback_sports",
+      "city_sedan_sports",
+      "toy_car"
+     ]
+    },
+    {
+     "id": "touring_masters_06",
+     "round": 6,
+     "name": "Round 6 \u2014 N\u00fcrburgring Grand Prix Strecke",
+     "track": "nurburgring",
+     "format": "circuit",
+     "reverse_grid": true,
+     "laps": 5,
+     "grid_size": 8,
+     "weather": "clear",
+     "time_of_day": 14.0,
+     "weather_schedule": [],
+     "car_class": "touring",
+     "reward_credits": 4250,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "podium",
+       "value": 3,
+       "text": "Finish on the podium"
+      },
+      {
+       "type": "clean",
+       "value": 5,
+       "text": "Fewer than 6 collisions"
+      }
+     ],
+     "car_options": [
+      "city_coupe",
+      "city_hatchback_sports",
+      "city_sedan_sports",
+      "toy_car"
+     ]
+    },
+    {
+     "id": "touring_masters_07",
+     "round": 7,
+     "name": "Round 7 \u2014 Road America",
+     "track": "road_america",
+     "format": "endurance",
+     "reverse_grid": false,
+     "laps": 0,
+     "grid_size": 8,
+     "weather": "storm",
+     "time_of_day": 15.0,
+     "weather_schedule": [
+      {
+       "at_s": 300.0,
+       "preset": "rain",
+       "transition_s": 60.0
+      }
+     ],
+     "car_class": "touring",
+     "reward_credits": 4500,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "win",
+       "value": 1,
+       "text": "Win the race"
+      },
+      {
+       "type": "lead_laps",
+       "value": 3,
+       "text": "Lead 3 laps"
+      }
+     ],
+     "time_limit_s": 600,
+     "car_options": [
+      "city_coupe",
+      "city_hatchback_sports",
+      "city_sedan_sports",
+      "toy_car"
+     ]
+    },
+    {
+     "id": "touring_masters_08",
+     "round": 8,
+     "name": "Round 8 \u2014 Silverstone Circuit",
+     "track": "silverstone",
+     "format": "circuit",
+     "reverse_grid": false,
+     "laps": 5,
+     "grid_size": 8,
+     "weather": "night",
+     "time_of_day": 22.0,
+     "weather_schedule": [],
+     "car_class": "touring",
+     "reward_credits": 4750,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "top",
+       "value": 5,
+       "text": "Finish in the top 5"
+      },
+      {
+       "type": "clean",
+       "value": 5,
+       "text": "Fewer than 6 collisions"
+      }
+     ],
+     "car_options": [
+      "city_coupe",
+      "city_hatchback_sports",
+      "city_sedan_sports",
+      "toy_car"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "endurance_challenge",
+   "name": "Prototype Endurance Challenge",
+   "car_class": "open_wheel",
+   "index": 2,
+   "unlock_next_stars": 12,
+   "description": "Long races with changing weather \u2014 consistency beats outright pace.",
+   "rivals": [
+    {
+     "name": "Mira S\u00f8rensen",
+     "car_id": "formula_red",
+     "skill": 0.82
+    },
+    {
+     "name": "Jonas Weber",
+     "car_id": "formula_red",
+     "skill": 0.87
+    },
+    {
+     "name": "Yuki Hamada",
+     "car_id": "formula_red",
+     "skill": 0.91
+    },
+    {
+     "name": "Lucia Moreno",
+     "car_id": "formula_red",
+     "skill": 0.96
+    },
+    {
+     "name": "Omar Haddad",
+     "car_id": "formula_red",
+     "skill": 0.97
+    },
+    {
+     "name": "Anya Kowalski",
+     "car_id": "formula_red",
+     "skill": 0.97
+    },
+    {
+     "name": "Rafael Duarte",
+     "car_id": "formula_red",
+     "skill": 0.97
+    }
+   ],
+   "events": [
+    {
+     "id": "endurance_challenge_01",
+     "round": 1,
+     "name": "Round 1 \u2014 WeatherTech Raceway Laguna Seca",
+     "track": "laguna_seca",
+     "format": "circuit",
+     "reverse_grid": false,
+     "laps": 8,
+     "grid_size": 8,
+     "weather": "clear",
+     "time_of_day": 14.0,
+     "weather_schedule": [],
+     "car_class": "open_wheel",
+     "reward_credits": 4500,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "top",
+       "value": 5,
+       "text": "Finish in the top 5"
+      },
+      {
+       "type": "clean",
+       "value": 6,
+       "text": "Fewer than 7 collisions"
+      }
+     ],
+     "car_options": [
+      "formula_red"
+     ]
+    },
+    {
+     "id": "endurance_challenge_02",
+     "round": 2,
+     "name": "Round 2 \u2014 Autodromo Nazionale Monza",
+     "track": "monza",
+     "format": "sprint",
+     "reverse_grid": false,
+     "laps": 2,
+     "grid_size": 8,
+     "weather": "overcast",
+     "time_of_day": 12.0,
+     "weather_schedule": [],
+     "car_class": "open_wheel",
+     "reward_credits": 4750,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "podium",
+       "value": 3,
+       "text": "Finish on the podium"
+      },
+      {
+       "type": "clean",
+       "value": 6,
+       "text": "Fewer than 7 collisions"
+      }
+     ],
+     "car_options": [
+      "formula_red"
+     ]
+    },
+    {
+     "id": "endurance_challenge_03",
+     "round": 3,
+     "name": "Round 3 \u2014 N\u00fcrburgring Grand Prix Strecke",
+     "track": "nurburgring",
+     "format": "circuit",
+     "reverse_grid": false,
+     "laps": 5,
+     "grid_size": 8,
+     "weather": "rain",
+     "time_of_day": 13.0,
+     "weather_schedule": [
+      {
+       "at_s": 0.0,
+       "preset": "clear"
+      },
+      {
+       "at_s": 90.0,
+       "preset": "rain",
+       "transition_s": 45.0
+      }
+     ],
+     "car_class": "open_wheel",
+     "reward_credits": 5000,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "win",
+       "value": 1,
+       "text": "Win the race"
+      },
+      {
+       "type": "clean",
+       "value": 6,
+       "text": "Fewer than 7 collisions"
+      }
+     ],
+     "car_options": [
+      "formula_red"
+     ]
+    },
+    {
+     "id": "endurance_challenge_04",
+     "round": 4,
+     "name": "Round 4 \u2014 Road America",
+     "track": "road_america",
+     "format": "time_trial",
+     "reverse_grid": false,
+     "laps": 0,
+     "grid_size": 1,
+     "weather": "clear",
+     "time_of_day": 14.0,
+     "weather_schedule": [],
+     "car_class": "open_wheel",
+     "reward_credits": 5250,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "top",
+       "value": 5,
+       "text": "Finish in the top 5"
+      },
+      {
+       "type": "beat_time",
+       "value": 172.4,
+       "text": "Set a lap under the target time"
+      }
+     ],
+     "time_limit_s": 240,
+     "car_options": [
+      "formula_red"
+     ]
+    },
+    {
+     "id": "endurance_challenge_05",
+     "round": 5,
+     "name": "Round 5 \u2014 Silverstone Circuit",
+     "track": "silverstone",
+     "format": "elimination",
+     "reverse_grid": false,
+     "laps": 5,
+     "grid_size": 8,
+     "weather": "goldenhour",
+     "time_of_day": 18.6,
+     "weather_schedule": [],
+     "car_class": "open_wheel",
+     "reward_credits": 5500,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "podium",
+       "value": 3,
+       "text": "Finish on the podium"
+      },
+      {
+       "type": "top",
+       "value": 2,
+       "text": "Survive to the final two"
+      }
+     ],
+     "elimination_interval_s": 40,
+     "car_options": [
+      "formula_red"
+     ]
+    },
+    {
+     "id": "endurance_challenge_06",
+     "round": 6,
+     "name": "Round 6 \u2014 Circuit de Spa-Francorchamps",
+     "track": "spa",
+     "format": "circuit",
+     "reverse_grid": true,
+     "laps": 4,
+     "grid_size": 8,
+     "weather": "clear",
+     "time_of_day": 14.0,
+     "weather_schedule": [],
+     "car_class": "open_wheel",
+     "reward_credits": 5750,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "win",
+       "value": 1,
+       "text": "Win the race"
+      },
+      {
+       "type": "clean",
+       "value": 6,
+       "text": "Fewer than 7 collisions"
+      }
+     ],
+     "car_options": [
+      "formula_red"
+     ]
+    },
+    {
+     "id": "endurance_challenge_07",
+     "round": 7,
+     "name": "Round 7 \u2014 Suzuka International Racing Course",
+     "track": "suzuka",
+     "format": "endurance",
+     "reverse_grid": false,
+     "laps": 0,
+     "grid_size": 8,
+     "weather": "storm",
+     "time_of_day": 15.0,
+     "weather_schedule": [
+      {
+       "at_s": 300.0,
+       "preset": "rain",
+       "transition_s": 60.0
+      }
+     ],
+     "car_class": "open_wheel",
+     "reward_credits": 6000,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "top",
+       "value": 5,
+       "text": "Finish in the top 5"
+      },
+      {
+       "type": "lead_laps",
+       "value": 3,
+       "text": "Lead 3 laps"
+      }
+     ],
+     "time_limit_s": 600,
+     "car_options": [
+      "formula_red"
+     ]
+    },
+    {
+     "id": "endurance_challenge_08",
+     "round": 8,
+     "name": "Round 8 \u2014 Circuit Zandvoort",
+     "track": "zandvoort",
+     "format": "circuit",
+     "reverse_grid": false,
+     "laps": 7,
+     "grid_size": 8,
+     "weather": "night",
+     "time_of_day": 22.0,
+     "weather_schedule": [],
+     "car_class": "open_wheel",
+     "reward_credits": 6250,
+     "objectives": [
+      {
+       "type": "finish",
+       "text": "Finish the race"
+      },
+      {
+       "type": "podium",
+       "value": 3,
+       "text": "Finish on the podium"
+      },
+      {
+       "type": "clean",
+       "value": 6,
+       "text": "Fewer than 7 collisions"
+      }
+     ],
+     "car_options": [
+      "formula_red"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "sky_clear": "assets/hdri/sky_clear.hdr",
+ "sky_golden": "assets/hdri/sky_golden.hdr",
+ "sky_night": "assets/hdri/sky_night.hdr",
+ "sky_overcast": "assets/hdri/sky_overcast.hdr"
+}

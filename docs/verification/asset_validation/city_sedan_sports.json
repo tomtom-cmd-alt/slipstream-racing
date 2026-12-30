@@ -204,7 +204,7 @@
  "bbox_min_y": 0.0,
  "separate_wheel_nodes": [],
  "objects": 1,
- "source_file": "/tmp/ss/dl/gh/3dcity/sedan-sports.glb",
+ "source_file": "/tmp/ss/build_in/city_sedan_sports/00_sedan-sports.glb",
  "bbox_size_gltf": [
   2.1026,
   1.3518,

@@ -23,6 +23,9 @@ func _ready() -> void:
 	weather = _load_json("res://data/weather_presets.json", {})
 	campaign = _load_json("res://data/campaign.json", {})
 	classes = _load_json("res://data/car_classes.json", {})
+	for k in classes.keys():
+		if String(k).begins_with("_"):
+			classes.erase(k)
 	credits = _load_json("res://data/credits.json", {})
 	_load_tracks()
 

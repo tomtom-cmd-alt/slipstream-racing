@@ -45,6 +45,13 @@ Pipeline: download (cache `/tmp/slipstream_audio_cache`) -> optional trim -> lin
 * **Flags.** lipis/flag-icons is SVG-only (the assumed `flags/4x3/<cc>.png` does not exist). The SVGs are
   rasterised with cairosvg at 256 px wide (`fetch.method = convert`, `tool = python3 -m cairosvg`) - a format
   conversion of the vector artwork, nothing is drawn. `fetch_assets.py` must accept `python3` as a convert tool.
+* **Byte-reproducible Ogg.** ffmpeg's Ogg muxer writes a random stream serial number, so two encodes of the
+  same audio differ in 8 bytes per page (serial + CRC) and a naive `--rebuild` would always report sha256
+  mismatches for OGGs. Every OGG produced by this pipeline therefore has its serial rewritten to a fixed value
+  (`normalize_ogg_serial`, Vorbis packets untouched, verified by decoding). `fetch_assets.py --rebuild` must call
+  `python3 tools/assets/convert_audio.py --fix-serial <file>` after each `convert` that writes an `.ogg`; with
+  that step the rebuild reproduces the committed hashes exactly (tested on the same ffmpeg 7.1.6). The seven
+  byte-identical zip members (Kenney UI sounds, rain loop) keep the author's bytes and serials.
 * **Not auditioned.** All choices were made from source descriptions plus measurements (spectrograms,
   loudness, pitch, key estimation); nobody listened to the files. The two Kenney jingles were picked by
   key/duration analysis (major key, steel drum). Swap any of them by editing `AUDIO` in

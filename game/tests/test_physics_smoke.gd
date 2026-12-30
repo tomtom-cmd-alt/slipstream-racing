@@ -46,7 +46,6 @@ func run(t) -> void:
 	for key in ["fl", "fr", "rl", "rr"]:
 		var w := VehicleWheel3D.new()
 		w.wheel_radius = 0.34
-		w.wheel_mass = 20.0
 		w.wheel_rest_length = 0.26
 		w.suspension_travel = 0.16
 		w.suspension_stiffness = 42.0

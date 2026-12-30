@@ -107,9 +107,9 @@ fallbacks=[]
 Compress=null
 compress=true
 preload=[]
-language_support={}
-script_support={}
-opentype_features={}
+language_support={{}}
+script_support={{}}
+opentype_features={{}}
 """
 
 SCENE_IMPORT = """[remap]
@@ -144,7 +144,7 @@ animation/trimming=false
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
-_subresources={}
+_subresources={{}}
 gltf/naming_version=1
 gltf/embedded_image_handling=1
 """

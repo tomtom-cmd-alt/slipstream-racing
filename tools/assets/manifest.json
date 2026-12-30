@@ -46,7 +46,7 @@
         "note": "Steady crowd bed trimmed to a 10 s loop; gain capped at -1 dBTP so the result sits below the -18 LUFS target.",
         "loop_level_mismatch_db": 0.06
       },
-      "sha256": "98cc0d7617d48a892f2e9e5f37353878859b0d38e5c6b7a42e006d1e9db0f2e2"
+      "sha256": "36ff31f1c553d450c28d91812539de86d9348424cb88e4970f4757fffe1d6faa"
     },
     {
       "id": "ambience_rain",
@@ -124,7 +124,7 @@
         "note": "Natural gusting wind trimmed to a 12 s loop at a minimum-discontinuity cut.",
         "loop_level_mismatch_db": 0.07
       },
-      "sha256": "94b5543356924361a5463ec5945a307602012a4c3d31fcfa54b1b28d3d0ec7fd"
+      "sha256": "7fab7708f62b4c3f783dce1bfa4969b0d28fbcb0c176db2b91bfb8ede566eb3b"
     },
     {
       "id": "barrier_chainlink",
@@ -183,7 +183,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/barrier_chainlink.json",
-        "converted_at": "2026-12-30T01:55:42Z"
+        "converted_at": "2026-12-30T02:14:14Z"
       }
     },
     {
@@ -225,6 +225,7 @@
           "--origin",
           "base",
           "--wire-ao",
+          "--lod1",
           "--lod1",
           "--lod1-out",
           "{out}"
@@ -285,7 +286,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/barrier_concrete.json",
-        "converted_at": "2026-12-30T02:13:53Z"
+        "converted_at": "2026-12-30T02:14:11Z"
       }
     },
     {
@@ -318,6 +319,7 @@
           "--origin",
           "base",
           "--wire-ao",
+          "--lod1",
           "--lod1",
           "--lod1-out",
           "{out}"
@@ -382,7 +384,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/boulder_01.json",
-        "converted_at": "2026-12-30T01:57:54Z"
+        "converted_at": "2026-12-30T02:25:35Z"
       }
     },
     {
@@ -420,6 +422,7 @@
           "--lod1",
           "--lod1-weld",
           "0.0005",
+          "--lod1",
           "--lod1-out",
           "{out}"
         ]
@@ -440,7 +443,7 @@
       "source_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb",
       "license": "CC-BY-4.0",
       "license_file": "licenses/CC-BY-4.0.txt",
-      "downloaded_at": "2026-12-30T01:52:18Z",
+      "downloaded_at": "2026-12-30T02:26:13Z",
       "sha256": "afc9a0b57adc848517063e73a14d9c0d36c6e8bbff1326e6e51f51750f30e4ef",
       "attribution_required": true,
       "fetch": {
@@ -509,7 +512,7 @@
         "has_uv": true,
         "materials": 23,
         "validation": "docs/verification/asset_validation/car_concept.json",
-        "converted_at": "2026-12-30T01:52:18Z"
+        "converted_at": "2026-12-30T02:26:13Z"
       }
     },
     {
@@ -521,7 +524,7 @@
       "source_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb",
       "license": "CC-BY-4.0",
       "license_file": "licenses/CC-BY-4.0.txt",
-      "downloaded_at": "2026-12-30T01:52:18Z",
+      "downloaded_at": "2026-12-30T02:26:13Z",
       "sha256": "ba8963e254e49becee31b481a123419f1ed1c69af0710a881f9ca21f64cc233d",
       "attribution_required": true,
       "fetch": {
@@ -906,8 +909,8 @@
       "source_url": "https://opengameart.org/sites/default/files/cone01.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/Calinou-TrafficCone-CC0.md",
-      "downloaded_at": "2026-12-30T02:13:07Z",
-      "sha256": "091ecddca429e4158d11f4f4a18a2fa8ea29c0cf9a7c447a7a819606853ea456",
+      "downloaded_at": "2026-12-30T02:25:48Z",
+      "sha256": "372a11e4424ce910d643a1a8d8efcdb256b06a3f7dbc753938c8c3b1450d3ec2",
       "attribution_required": false,
       "fetch": {
         "method": "blender_convert",
@@ -955,7 +958,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/cone_traffic.json",
-        "converted_at": "2026-12-30T02:13:07Z",
+        "converted_at": "2026-12-30T02:25:48Z",
         "lod1_note": "LOD0 has 320 < 2000 triangles; LOD1 is a copy of LOD0",
         "license_evidence": "OpenGameArt page https://opengameart.org/content/traffic-cone lists License(s): CC0 (author Calinou); cone01.zip bundles cone01/LICENSE.md (CC0 1.0) and README.md 'Copyright (c) 2015 Calinou, CC0 1.0 Universal'."
       }
@@ -969,7 +972,7 @@
       "source_url": "https://opengameart.org/sites/default/files/cone01.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/Calinou-TrafficCone-CC0.md",
-      "downloaded_at": "2026-12-30T02:13:07Z",
+      "downloaded_at": "2026-12-30T02:25:48Z",
       "sha256": "7079ef72031f40d494e995c46400a5ba994ec51a6b0b2b90652c30a7266232df",
       "attribution_required": false,
       "fetch": {
@@ -1000,6 +1003,7 @@
           "cone_traffic",
           "--origin",
           "base",
+          "--lod1",
           "--lod1",
           "--lod1-out",
           "{out}"
@@ -1067,7 +1071,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/electricity_pole.json",
-        "converted_at": "2026-12-30T01:56:37Z"
+        "converted_at": "2026-12-30T02:25:41Z"
       }
     },
     {
@@ -1080,7 +1084,7 @@
       "license": "CC0-1.0",
       "license_file": "licenses/PolyHaven-CC0.txt",
       "downloaded_at": "2026-12-30T01:15:00Z",
-      "sha256": "7b3963a83ad944bd1b631daa325acd466fc76f576eb978903933ba9cc8a2af52",
+      "sha256": "6d172412d1fc1ddacab4fed7fc985042f82aa4181dd7fdc5f85f5a37aa6d364f",
       "attribution_required": false,
       "fetch": {
         "method": "blender_convert",
@@ -1107,6 +1111,7 @@
           "--origin",
           "base",
           "--wire-ao",
+          "--lod1",
           "--lod1",
           "--lod1-out",
           "{out}"
@@ -1165,7 +1170,7 @@
         "loop_seam_ncc": 0.903,
         "loop_level_mismatch_db": 0.08
       },
-      "sha256": "1c1e44ac9822b1188c0f3729664739d9aca0350ab67f9b1299db2ced214cc73d"
+      "sha256": "0368ad952d5ac5f4031dc66233ddf9b061eee11c1535fce65918db0652835581"
     },
     {
       "id": "engine_open_wheel",
@@ -1211,7 +1216,7 @@
         "license_evidence": "https://opengameart.org/content/racing-car-engine-sound-loops - OArt content page lists license CC0 (creativecommons.org/publicdomain/zero/1.0) and author domasx2",
         "note": "Highest-pitched variant of domasx2's CC0 loops (made for banditracer.eu from a public-domain recording; the six files differ in pitch only). Short (~0.7 s) firing-cycle loop; the game pitch-shifts it with RPM."
       },
-      "sha256": "afdc0b794ba14e9652d0d3c7a0756ec5500f335abe1a5fb1beafb09ffbe98b35"
+      "sha256": "1dcb003a1327c93bba371b99c5cbf8e1fec62009d096955a15a098f13b63d143"
     },
     {
       "id": "engine_rally",
@@ -1259,7 +1264,7 @@
         "loop_seam_ncc": 0.365,
         "loop_level_mismatch_db": 0.21
       },
-      "sha256": "b4148ffe8d762ae527757ec4bcabb5255ac4c03e3568c2d6ecdbbec08e63ccd6"
+      "sha256": "41f77160793737063ef0c1980ad9273a2f4f984a6f84045d67cc7faa3dec5c04"
     },
     {
       "id": "engine_touring",
@@ -1307,7 +1312,7 @@
         "loop_seam_ncc": 0.997,
         "loop_level_mismatch_db": 0.02
       },
-      "sha256": "042a654b83d565b9239f261977de6c6342b3654603b53f0e0ecbe20ddfa7b73c"
+      "sha256": "62d65f0d4c6b96640d5084027fe02f628876330c48b5ab2461c46aacc2455e4a"
     },
     {
       "id": "flood_light",
@@ -1365,7 +1370,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/flood_light.json",
-        "converted_at": "2026-12-30T01:56:22Z"
+        "converted_at": "2026-12-30T02:25:28Z"
       }
     },
     {
@@ -1406,6 +1411,7 @@
           "--origin",
           "base",
           "--wire-ao",
+          "--lod1",
           "--lod1",
           "--lod1-out",
           "{out}"
@@ -1812,7 +1818,7 @@
       "source_url": "https://opengameart.org/sites/default/files/bleachers.zip",
       "license": "CC-BY-SA-4.0",
       "license_file": "licenses/CC-BY-SA-4.0.txt",
-      "downloaded_at": "2026-12-30T02:13:18Z",
+      "downloaded_at": "2026-12-30T02:25:59Z",
       "sha256": "bb857bc8b8716e7e4cce2d446635b76ac4ea38b02dd826a7a61c15c0e6157719",
       "attribution_required": true,
       "fetch": {
@@ -1857,7 +1863,7 @@
         "has_normal_map": false,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/grandstand_bleachers.json",
-        "converted_at": "2026-12-30T02:13:18Z",
+        "converted_at": "2026-12-30T02:25:59Z",
         "sharealike": "This GLB is a derivative of a CC-BY-SA 4.0 work and is distributed under the same licence (CC-BY-SA 4.0); it is a separate asset and is not covered by the repository's MIT licence.",
         "license_evidence": "OpenGameArt page https://opengameart.org/content/bleachers lists License(s): CC-BY-SA 4.0, CC-BY-SA 3.0, GPL 3.0, GPL 2.0 (author flavio); CC-BY-SA 4.0 chosen. No licence file inside bleachers.zip."
       }
@@ -1871,7 +1877,7 @@
       "source_url": "https://opengameart.org/sites/default/files/bleachers.zip",
       "license": "CC-BY-SA-4.0",
       "license_file": "licenses/CC-BY-SA-4.0.txt",
-      "downloaded_at": "2026-12-30T02:13:18Z",
+      "downloaded_at": "2026-12-30T02:25:59Z",
       "sha256": "ca3502c80dc126bc29ad360a225131509b9678bcc4d51c6fc5a325ee4472d6d1",
       "attribution_required": true,
       "fetch": {
@@ -1898,6 +1904,7 @@
           "grandstand_bleachers",
           "--origin",
           "base",
+          "--lod1",
           "--lod1",
           "--lod1-out",
           "{out}"
@@ -1971,7 +1978,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/grandstand_seat.json",
-        "converted_at": "2026-12-30T01:55:54Z"
+        "converted_at": "2026-12-30T02:25:24Z"
       }
     },
     {
@@ -2017,6 +2024,7 @@
           "--origin",
           "base",
           "--wire-ao",
+          "--lod1",
           "--lod1",
           "--lod1-out",
           "{out}"
@@ -2081,7 +2089,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/grass_medium_01.json",
-        "converted_at": "2026-12-30T01:56:33Z"
+        "converted_at": "2026-12-30T02:25:37Z"
       }
     },
     {
@@ -2118,6 +2126,7 @@
           "--origin",
           "base",
           "--wire-ao",
+          "--lod1",
           "--lod1",
           "--lod1-out",
           "{out}"
@@ -2342,7 +2351,7 @@
         "license_evidence": "https://freesound.org/people/Halleck/sounds/121665/ - sound page shows 'License: Attribution 4.0' linking creativecommons.org/licenses/by/4.0; preview mp3 downloaded from cdn.freesound.org",
         "note": "Single metal hit (the hit at 1.53 s) cut out of a longer series of hits."
       },
-      "sha256": "d328d5a5a8fd6b6f117497ad47c6e3e81c7c62d1c83b36dca3113fa46c0d9be8"
+      "sha256": "458dd3efa204c237020240667b6f2adf9768a897656af3b2dd2404baec800b5e"
     },
     {
       "id": "impacts_soft",
@@ -2389,7 +2398,7 @@
         "note": "Dull thud from BMacZero's CC0 impact set, used as the soft/low-speed impact.",
         "lufs_note": "linear gain capped at -1.0 dBTP true peak; achieved -23.8 LUFS is below the -18.0 LUFS target"
       },
-      "sha256": "567d641482575607db5a9e220623ba44f43b93c01f4eefedc27291a13f03298b"
+      "sha256": "7760b3e100484c54ccc3a8c17505d265884da810c946c5d317fc14722716447c"
     },
     {
       "id": "impacts_wall",
@@ -2435,7 +2444,7 @@
         "license_evidence": "https://freesound.org/people/Halleck/sounds/121621/ - sound page shows 'License: Attribution 4.0' linking creativecommons.org/licenses/by/4.0; preview mp3 downloaded from cdn.freesound.org",
         "note": "Multi-hit metal side impact with a natural decay (whole file)."
       },
-      "sha256": "f52fff91f79c4cba46ac19f2cde84e63dc9b09ef4d91f98f47856ceb71ad2c9a"
+      "sha256": "a207fae09f2728ee350d501167fcf03d5a4043a17e4311d50914278182a26101"
     },
     {
       "id": "marshal_post",
@@ -2446,7 +2455,7 @@
       "source_url": "https://opengameart.org/sites/default/files/Racing%20Kit%20%281.2%29.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/Kenney-RacingKit-CC0.txt",
-      "downloaded_at": "2026-12-30T02:13:09Z",
+      "downloaded_at": "2026-12-30T02:25:51Z",
       "sha256": "02b68ce63b3bfc21fa38b83c14dbf1e29c6237a8cdd14f9c0a9d780938ada96d",
       "attribution_required": false,
       "fetch": {
@@ -2491,7 +2500,7 @@
         "has_normal_map": false,
         "has_orm": false,
         "validation": "docs/verification/asset_validation/marshal_post.json",
-        "converted_at": "2026-12-30T02:13:09Z",
+        "converted_at": "2026-12-30T02:25:51Z",
         "lod1_note": "LOD0 has 30 < 2000 triangles; LOD1 is a copy of LOD0",
         "cohesion_note": "low-poly fallback",
         "license_evidence": "OpenGameArt page https://opengameart.org/content/racing-kit lists License(s): CC0 (author Kenney); Racing Kit (1.2).zip bundles Kenney's own License.txt (CC0), stored as licenses/Kenney-RacingKit-CC0.txt."
@@ -2506,7 +2515,7 @@
       "source_url": "https://opengameart.org/sites/default/files/Racing%20Kit%20%281.2%29.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/Kenney-RacingKit-CC0.txt",
-      "downloaded_at": "2026-12-30T02:13:09Z",
+      "downloaded_at": "2026-12-30T02:25:51Z",
       "sha256": "df1b6ee7106f7ceb37ebe695268d3d7ea578ac9049e7e6e74fb9b1f809b8f69e",
       "attribution_required": false,
       "fetch": {
@@ -2533,6 +2542,7 @@
           "marshal_post",
           "--origin",
           "base",
+          "--lod1",
           "--lod1",
           "--lod1-out",
           "{out}"
@@ -2591,7 +2601,7 @@
         "attribution": "\"Dreamer\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttps://creativecommons.org/licenses/by/4.0/",
         "license_evidence": "https://incompetech.com/music/royalty-free/pieces.json entry for 'Dreamer': license=CC-BY-4.0 url, composer/copyright holder Kevin MacLeod; https://incompetech.com/music/royalty-free/music.html states 'Creative Commons: By Attribution 4.0 License'"
       },
-      "sha256": "9f93c68be9f7545a5fbe4ac33648187798a7de5fded77b69e1ecaf13e0259789"
+      "sha256": "bd0992fe8fbc945c3c9fb0e74c98babb6de1a60a74a83ec1ef183c836b4e23a6"
     },
     {
       "id": "music_menu_01",
@@ -2639,7 +2649,7 @@
         "attribution": "\"Jerry Five\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttps://creativecommons.org/licenses/by/4.0/",
         "license_evidence": "https://incompetech.com/music/royalty-free/pieces.json entry for 'Jerry Five': license=CC-BY-4.0 url, composer/copyright holder Kevin MacLeod; https://incompetech.com/music/royalty-free/music.html states 'Creative Commons: By Attribution 4.0 License'"
       },
-      "sha256": "b3dd06f73c1523e22a37baf5a46fb832e428fb59c77cccc1cdd5ec5b18b7956f"
+      "sha256": "b3950f913c7acdc43efcf362aa60649835dab039cf18e038861e4fe7c4f86387"
     },
     {
       "id": "music_menu_02",
@@ -2687,7 +2697,7 @@
         "attribution": "\"Eternity\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttps://creativecommons.org/licenses/by/4.0/",
         "license_evidence": "https://incompetech.com/music/royalty-free/pieces.json entry for 'Eternity': license=CC-BY-4.0 url, composer/copyright holder Kevin MacLeod; https://incompetech.com/music/royalty-free/music.html states 'Creative Commons: By Attribution 4.0 License'"
       },
-      "sha256": "b1eea33b3ba459d7304e63397d55067ded20ad45c7414c06dd11eb816a17d3bf"
+      "sha256": "e544930e9a0deb6fc5164ccdf6e86ec2a0ac3153c97cb9c63229b0273bea2413"
     },
     {
       "id": "music_race_01",
@@ -2735,7 +2745,7 @@
         "attribution": "\"Laserpack\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttps://creativecommons.org/licenses/by/4.0/",
         "license_evidence": "https://incompetech.com/music/royalty-free/pieces.json entry for 'Laserpack': license=CC-BY-4.0 url, composer/copyright holder Kevin MacLeod; https://incompetech.com/music/royalty-free/music.html states 'Creative Commons: By Attribution 4.0 License'"
       },
-      "sha256": "8ea166eaf3dc7fe974ced92592989c4bbf9b25318cc9cb3afcf0ad23f3e54adb"
+      "sha256": "3e3b6bd687d820f6b112bb9fed6aa81a3819313d1ce6c5d46592cb93d18d4151"
     },
     {
       "id": "music_race_02",
@@ -2783,7 +2793,7 @@
         "attribution": "\"Raving Energy (faster)\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttps://creativecommons.org/licenses/by/4.0/",
         "license_evidence": "https://incompetech.com/music/royalty-free/pieces.json entry for 'Raving Energy (faster)': license=CC-BY-4.0 url, composer/copyright holder Kevin MacLeod; https://incompetech.com/music/royalty-free/music.html states 'Creative Commons: By Attribution 4.0 License'"
       },
-      "sha256": "e82466809f9aa2a820338e0307b2897854d74e942fc18c26ee3815d164167460"
+      "sha256": "40a320407839052a3d876e396f4f87c8bbdac77afb3590a1e73837e0cdf6c79b"
     },
     {
       "id": "music_results",
@@ -2831,7 +2841,7 @@
         "attribution": "\"Nowhere Land\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttps://creativecommons.org/licenses/by/4.0/",
         "license_evidence": "https://incompetech.com/music/royalty-free/pieces.json entry for 'Nowhere Land': license=CC-BY-4.0 url, composer/copyright holder Kevin MacLeod; https://incompetech.com/music/royalty-free/music.html states 'Creative Commons: By Attribution 4.0 License'"
       },
-      "sha256": "f4a87dfe28b0c3f3afc4f8829973cc2c05df4a496ed2a8490b46eacad05fec71"
+      "sha256": "94e7077ddec1ee9089a2d34c663a57399e6ab039baf1cc9780c0b365c87d8486"
     },
     {
       "id": "rally_ametista",
@@ -2842,7 +2852,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_hatchback_ametista.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T01:52:59Z",
+      "downloaded_at": "2026-12-30T02:26:55Z",
       "sha256": "0441f10039555a2b7bbf93f1f39d17e3652d12ce04da6444a8a8c4a361393667",
       "attribution_required": false,
       "fetch": {
@@ -2925,7 +2935,7 @@
         "has_uv": true,
         "materials": 13,
         "validation": "docs/verification/asset_validation/rally_ametista.json",
-        "converted_at": "2026-12-30T01:52:59Z"
+        "converted_at": "2026-12-30T02:26:55Z"
       }
     },
     {
@@ -2937,7 +2947,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_hatchback_ametista.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T01:52:59Z",
+      "downloaded_at": "2026-12-30T02:26:55Z",
       "sha256": "7f0e4964eb43f67ba74bc7a81e566166622d75b8742caabf2878b5510bc9264a",
       "attribution_required": false,
       "fetch": {
@@ -2983,7 +2993,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_wagon_bonanca.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T01:52:48Z",
+      "downloaded_at": "2026-12-30T02:26:45Z",
       "sha256": "ae61f45493ead426b8e12224d7cc8918aacdbeb41cdcd130408faa1a2f14c05c",
       "attribution_required": false,
       "fetch": {
@@ -3066,7 +3076,7 @@
         "has_uv": true,
         "materials": 11,
         "validation": "docs/verification/asset_validation/rally_bonanca.json",
-        "converted_at": "2026-12-30T01:52:48Z"
+        "converted_at": "2026-12-30T02:26:45Z"
       }
     },
     {
@@ -3078,7 +3088,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_wagon_bonanca.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T01:52:48Z",
+      "downloaded_at": "2026-12-30T02:26:45Z",
       "sha256": "dd30f334b7d93f0e0a90282e8796cb35caf197d65e779ce649e5e9ec9dfbfe97",
       "attribution_required": false,
       "fetch": {
@@ -3124,7 +3134,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_pickup_jararaca.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T01:52:53Z",
+      "downloaded_at": "2026-12-30T02:26:50Z",
       "sha256": "e9028adb03472940ae0efa71ea054b08f7959b0eb7b4f51bcf486014708e356a",
       "attribution_required": false,
       "fetch": {
@@ -3213,7 +3223,7 @@
         "has_uv": true,
         "materials": 13,
         "validation": "docs/verification/asset_validation/rally_jararaca.json",
-        "converted_at": "2026-12-30T01:52:53Z"
+        "converted_at": "2026-12-30T02:26:50Z"
       }
     },
     {
@@ -3225,7 +3235,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_pickup_jararaca.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T01:52:53Z",
+      "downloaded_at": "2026-12-30T02:26:50Z",
       "sha256": "46a85180483c3d3ea110b178116a0e7fc21b681e79352a02d1d505d281e52596",
       "attribution_required": false,
       "fetch": {
@@ -3271,7 +3281,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_coupe_redemoinho.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T01:52:40Z",
+      "downloaded_at": "2026-12-30T02:26:40Z",
       "sha256": "cd8d4f68670b1e32a9a2b5c7ac47da566240bb99711037b492c5d7a50148e692",
       "attribution_required": false,
       "fetch": {
@@ -3354,7 +3364,7 @@
         "has_uv": true,
         "materials": 13,
         "validation": "docs/verification/asset_validation/rally_redemoinho.json",
-        "converted_at": "2026-12-30T01:52:40Z"
+        "converted_at": "2026-12-30T02:26:40Z"
       }
     },
     {
@@ -3366,7 +3376,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_coupe_redemoinho.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T01:52:40Z",
+      "downloaded_at": "2026-12-30T02:26:40Z",
       "sha256": "012deb8495458e3cdd47b7d852df6913349249cef67132740ff3e56e68f4e7ad",
       "attribution_required": false,
       "fetch": {
@@ -3412,7 +3422,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_suv_sertao.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T01:53:04Z",
+      "downloaded_at": "2026-12-30T02:27:00Z",
       "sha256": "eb7e11b63fbb5d228d7369c4dabceb462644f9f9b19ccef7a3be297f3a86a96f",
       "attribution_required": false,
       "fetch": {
@@ -3501,7 +3511,7 @@
         "has_uv": true,
         "materials": 13,
         "validation": "docs/verification/asset_validation/rally_sertao.json",
-        "converted_at": "2026-12-30T01:53:04Z"
+        "converted_at": "2026-12-30T02:27:00Z"
       }
     },
     {
@@ -3513,7 +3523,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_suv_sertao.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T01:53:04Z",
+      "downloaded_at": "2026-12-30T02:27:00Z",
       "sha256": "f3481ef755de0821267ee918655c7d04579ec381a685b7c217d7dcb3c031ab6e",
       "attribution_required": false,
       "fetch": {
@@ -3559,7 +3569,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_hatchback_tufao.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T01:52:35Z",
+      "downloaded_at": "2026-12-30T02:26:35Z",
       "sha256": "ae221feafb98db95a7218d7e7ee92963cdeaa768190fc76aed46bc9d3ab3b786",
       "attribution_required": false,
       "fetch": {
@@ -3642,7 +3652,7 @@
         "has_uv": true,
         "materials": 13,
         "validation": "docs/verification/asset_validation/rally_tufao.json",
-        "converted_at": "2026-12-30T01:52:35Z"
+        "converted_at": "2026-12-30T02:26:35Z"
       }
     },
     {
@@ -3654,7 +3664,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_hatchback_tufao.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T01:52:35Z",
+      "downloaded_at": "2026-12-30T02:26:35Z",
       "sha256": "eb409879fc37af05001c750e7b555d0e0174563a38eef2e412203010f9a0fbd4",
       "attribution_required": false,
       "fetch": {
@@ -3700,7 +3710,7 @@
       "source_url": "https://opengameart.org/sites/default/files/billboard3d_v1.1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
-      "downloaded_at": "2026-12-30T02:13:12Z",
+      "downloaded_at": "2026-12-30T02:25:54Z",
       "sha256": "48f71940e9e4d706da680ec699e2a455d522eb19aa3de9651025c8d592a9a1d0",
       "attribution_required": false,
       "fetch": {
@@ -3748,7 +3758,7 @@
         "has_normal_map": false,
         "has_orm": false,
         "validation": "docs/verification/asset_validation/sign_start.json",
-        "converted_at": "2026-12-30T02:13:12Z",
+        "converted_at": "2026-12-30T02:25:54Z",
         "lod1_note": "LOD0 has 500 < 2000 triangles; LOD1 is a copy of LOD0",
         "cohesion_note": "low-poly fallback",
         "license_evidence": "OpenGameArt page https://opengameart.org/content/billboard-3d lists License(s): CC0 (author GGBotNet). No licence file inside billboard3d_v1.1.zip."
@@ -3763,7 +3773,7 @@
       "source_url": "https://opengameart.org/sites/default/files/billboard3d_v1.1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
-      "downloaded_at": "2026-12-30T02:13:12Z",
+      "downloaded_at": "2026-12-30T02:25:54Z",
       "sha256": "380e0826d6acff2138fbc0a38cc9376f4b9b70e094ab97cd2ecc3df1c60e1f33",
       "attribution_required": false,
       "fetch": {
@@ -3793,6 +3803,7 @@
           "sign_start",
           "--origin",
           "base",
+          "--lod1",
           "--lod1",
           "--lod1-out",
           "{out}"
@@ -5585,7 +5596,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/tire_stack.json",
-        "converted_at": "2026-12-30T01:57:45Z"
+        "converted_at": "2026-12-30T02:14:21Z"
       }
     },
     {
@@ -5627,6 +5638,7 @@
           "--lod1",
           "--lod1-weld",
           "0.0005",
+          "--lod1",
           "--lod1-out",
           "{out}"
         ]
@@ -5683,7 +5695,7 @@
         "note": "Steady gravel-road driving trimmed to a 3 s loop at a minimum-discontinuity cut.",
         "loop_level_mismatch_db": 0.16
       },
-      "sha256": "064ed6c218c2e04b62b1f1ff46139b57510795733eeb51209a8b603fd1f2a3e9"
+      "sha256": "23c51bbb0ad019239b8f4be46b2b2cf6f581c40eb3ac0f70ff1325885453512f"
     },
     {
       "id": "tires_kerb",
@@ -5731,7 +5743,7 @@
         "loop_seam_ncc": 0.955,
         "loop_level_mismatch_db": 1.7
       },
-      "sha256": "b98672b15ed9bad077dd95cce04117e889a0ea51ffe733fc4cc508a51f2bab5c"
+      "sha256": "9fc3d052a0a9a157c1e28feef3dc96eca12af909cbf784c5c6cf7d7908f95aa9"
     },
     {
       "id": "tires_road_noise",
@@ -5779,7 +5791,7 @@
         "loop_level_mismatch_db": 0.12,
         "lufs_note": "linear gain capped at -1.0 dBTP true peak; achieved -18.2 LUFS is below the -18.0 LUFS target"
       },
-      "sha256": "d79c4f0ce3d3907a7c99bc9634d78c98b35f2f35d8e94f5ab3acf2a1c9b5734f"
+      "sha256": "e771bf6dc87a2b2ab65db0d804fbd127d1b67dfdadb6bc094045902bbb8d347f"
     },
     {
       "id": "tires_skid",
@@ -5826,7 +5838,7 @@
         "note": "One-shot cut from a continuous tyre squeal; 10 ms fade-in / 40 ms fade-out so the cut does not click.",
         "fade": "afade in 0.01s / out 0.04s"
       },
-      "sha256": "2947cf248663569de4fb99b2795abb51db3d4b3499e96fe8640020a3edba53e2"
+      "sha256": "2085a4cd9bc75b1062d4049f53b1e57b91de287648795afdb99cf9b739570b3e"
     },
     {
       "id": "tires_squeal",
@@ -5873,7 +5885,7 @@
         "note": "Author-made 3 s squeal loop (mono), re-cut into a ~1.6 s loop at a level/spectrally matched, minimum-discontinuity point (the raw file junction has a 4-sigma step).",
         "loop_level_mismatch_db": 0.18
       },
-      "sha256": "984eab7867d477f5af189fa324429c54a93446aaa5065e50694e62ae68ffe2ca"
+      "sha256": "c837f26382d0b4fb30fbb6b5d9cfbd4ccbbf0eb007ea40a61a39b5fb6fc5e616"
     },
     {
       "id": "toy_car",
@@ -5884,8 +5896,8 @@
       "source_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
-      "downloaded_at": "2026-12-30T01:52:29Z",
-      "sha256": "e83347f52b48ecb9232a4af33acc14e1b91140a3ecdaaead2e135d121e21ebfd",
+      "downloaded_at": "2026-12-30T02:26:28Z",
+      "sha256": "acc367e8db16f46ecd878bfa6d7c235ff8bf6021005dfd41bc980fecd1f01e02",
       "attribution_required": false,
       "fetch": {
         "method": "blender_convert",
@@ -5948,7 +5960,7 @@
         "has_uv": true,
         "materials": 2,
         "validation": "docs/verification/asset_validation/toy_car.json",
-        "converted_at": "2026-12-30T01:52:29Z"
+        "converted_at": "2026-12-30T02:26:28Z"
       }
     },
     {
@@ -5960,7 +5972,7 @@
       "source_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
-      "downloaded_at": "2026-12-30T01:52:29Z",
+      "downloaded_at": "2026-12-30T02:26:28Z",
       "sha256": "a9d5055e50c620568b5b1c6bc556366ac1460a7cdb57e23b0c13f2097efe0a54",
       "attribution_required": false,
       "fetch": {
@@ -6005,7 +6017,7 @@
       "license": "CC0-1.0",
       "license_file": "licenses/PolyHaven-CC0.txt",
       "downloaded_at": "2026-12-30T01:14:59Z",
-      "sha256": "95478c74675aee9b4136704de3b5dbfc5412dcefe18456d19aa73e749be14f4d",
+      "sha256": "a8b4e41027fe9b63668f22cbbaa3bbf4d515db4677063b7e3f394ea2352879d5",
       "attribution_required": false,
       "fetch": {
         "method": "blender_convert",
@@ -6059,7 +6071,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/tree_fir_01.json",
-        "converted_at": "2026-12-30T02:01:57Z"
+        "converted_at": "2026-12-30T02:18:25Z"
       }
     },
     {
@@ -6072,7 +6084,7 @@
       "license": "CC0-1.0",
       "license_file": "licenses/PolyHaven-CC0.txt",
       "downloaded_at": "2026-12-30T01:14:59Z",
-      "sha256": "ad3213a3f6de841268ee6392ea1b1de0f27d3e577ecbace92499c352f832467b",
+      "sha256": "9ede20dbd302bee0e7a9aaaed3fe17d9463ca212e286dfbc1de771236791767a",
       "attribution_required": false,
       "fetch": {
         "method": "blender_convert",
@@ -6109,6 +6121,7 @@
           "base",
           "--wire-ao",
           "--lod1",
+          "--lod1",
           "--lod1-out",
           "{out}"
         ]
@@ -6130,7 +6143,7 @@
       "license": "CC0-1.0",
       "license_file": "licenses/PolyHaven-CC0.txt",
       "downloaded_at": "2026-12-30T01:14:57Z",
-      "sha256": "6dbb4209bcb8e23994f878873402e6da405ffa1981c90edfa0ba12a0fa855585",
+      "sha256": "5fae57b1fffccdd55a5ddd0c9f6f1af3b419eccb2c9800dde5c45ba437c9d46c",
       "attribution_required": false,
       "fetch": {
         "method": "blender_convert",
@@ -6181,7 +6194,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/tree_island_01.json",
-        "converted_at": "2026-12-30T02:03:58Z"
+        "converted_at": "2026-12-30T02:24:25Z"
       }
     },
     {
@@ -6194,7 +6207,7 @@
       "license": "CC0-1.0",
       "license_file": "licenses/PolyHaven-CC0.txt",
       "downloaded_at": "2026-12-30T01:14:57Z",
-      "sha256": "c574ca02252821d5bf6998efb6eb049a8d38486613ea4e7414289c73a48c38b5",
+      "sha256": "47e4e8e53fabb7315d255ffac5e08741aa1c3318e22941c5b8de5f4a90174ed9",
       "attribution_required": false,
       "fetch": {
         "method": "blender_convert",
@@ -6228,6 +6241,7 @@
           "base",
           "--wire-ao",
           "--lod1",
+          "--lod1",
           "--lod1-out",
           "{out}"
         ]
@@ -6249,7 +6263,7 @@
       "license": "CC0-1.0",
       "license_file": "licenses/PolyHaven-CC0.txt",
       "downloaded_at": "2026-12-30T01:14:55Z",
-      "sha256": "0a6027f523656e6044690bbc02bcbbe1aa8a381128757a1bb9a5ae0594169c8c",
+      "sha256": "4d787218c6f4bc7c7d33005ec86253c3c4dc53dbbc0fd04a6a037728257f6380",
       "attribution_required": false,
       "fetch": {
         "method": "blender_convert",
@@ -6300,7 +6314,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/tree_island_02.json",
-        "converted_at": "2026-12-30T02:04:41Z"
+        "converted_at": "2026-12-30T02:25:20Z"
       }
     },
     {
@@ -6313,7 +6327,7 @@
       "license": "CC0-1.0",
       "license_file": "licenses/PolyHaven-CC0.txt",
       "downloaded_at": "2026-12-30T01:14:55Z",
-      "sha256": "5c1815effaa07acaa8ce7949f41f8624616673f83770de42736c817228465b46",
+      "sha256": "89e1cc3a9ca8b89105fdc119d0cb6ecb98732bf3d923ab73f9dd6fea09b41f2c",
       "attribution_required": false,
       "fetch": {
         "method": "blender_convert",
@@ -6347,6 +6361,7 @@
           "base",
           "--wire-ao",
           "--lod1",
+          "--lod1",
           "--lod1-out",
           "{out}"
         ]
@@ -6368,7 +6383,7 @@
       "license": "CC0-1.0",
       "license_file": "licenses/PolyHaven-CC0.txt",
       "downloaded_at": "2026-12-30T01:15:08Z",
-      "sha256": "289205170b358724b5d59c2b25b92543c1048389110f9b27497fee49807d6184",
+      "sha256": "538831dafa2f9a62729e226f69f71d2296bc07ec8b72dc6b480e31dcd92763b1",
       "attribution_required": false,
       "fetch": {
         "method": "blender_convert",
@@ -6422,7 +6437,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/tree_pine_01.json",
-        "converted_at": "2026-12-30T02:09:50Z"
+        "converted_at": "2026-12-30T02:22:50Z"
       }
     },
     {
@@ -6435,7 +6450,7 @@
       "license": "CC0-1.0",
       "license_file": "licenses/PolyHaven-CC0.txt",
       "downloaded_at": "2026-12-30T01:15:08Z",
-      "sha256": "40b007815f7d94f7d6f1cd7a1f33993085198cec9d2e4d0a03c0032a29363fd9",
+      "sha256": "f1e04210ca85889649b02edf72caf1c8492c60810a2f9f2e4abc0b51fdfd2c97",
       "attribution_required": false,
       "fetch": {
         "method": "blender_convert",
@@ -6471,6 +6486,7 @@
           "--origin",
           "base",
           "--wire-ao",
+          "--lod1",
           "--lod1",
           "--lod1-out",
           "{out}"
@@ -6715,7 +6731,7 @@
         "license_evidence": "https://freesound.org/people/P%C3%B3l/sounds/385928/ - sound page shows 'License: Creative Commons 0' linking creativecommons.org/publicdomain/zero/1.0; preview mp3 downloaded from cdn.freesound.org",
         "note": "First short beep of a 3-beep + long-tone countdown signal."
       },
-      "sha256": "8dc4c29d274b2726d80da9e8341df5f725ac98d05738074c85eb0563c13b9f45"
+      "sha256": "30e11ae3fe72111e47cccdf5eb1a9af889cfbb8848b13b3bf684b6a12b0d4b0b"
     },
     {
       "id": "ui_countdown_go",
@@ -6761,7 +6777,7 @@
         "license_evidence": "https://freesound.org/people/P%C3%B3l/sounds/385928/ - sound page shows 'License: Creative Commons 0' linking creativecommons.org/publicdomain/zero/1.0; preview mp3 downloaded from cdn.freesound.org",
         "note": "Final long tone of the same countdown signal (distinct from the short beeps)."
       },
-      "sha256": "5c5abf8dd6005ba5de4163a3b0b638b30eb96324eb16aa7fa565636bc69a2154"
+      "sha256": "93d2a987c19f8de6425c0d8841bd47c4422c53878248a4a8801af58799af1a13"
     },
     {
       "id": "ui_finish",

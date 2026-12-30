@@ -166,7 +166,7 @@
  "bbox_min_y": 0.0,
  "separate_wheel_nodes": [],
  "objects": 1,
- "source_file": "/tmp/ss/dl/oga/x/eracoon_racing_assets_v1/obj/car-formula-red.obj",
+ "source_file": "/tmp/ss/build_in/formula_red/_extracted_00_racing_assets_v1_oga/obj/car-formula-red.obj",
  "bbox_size_gltf": [
   2.0748,
   1.0913,
