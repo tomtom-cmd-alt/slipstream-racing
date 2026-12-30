@@ -43,6 +43,8 @@ def main() -> int:
                                        "height_m": extra.get("height_m", 1.0), "triangles_lod0": extra.get("triangles_lod0", 0)})
             if f.endswith("_lod1.glb"):
                 p["lod1_file"] = f
+            if f.endswith("_lod2.glb"):
+                p["lod2_file"] = f
         elif a["type"] in ("audio", "music"):
             kind = extra.get("kind") or Path(f).parent.name
             audio.setdefault(kind, []).append({"id": a["id"], "file": f, "loop": bool(extra.get("loop", False)),

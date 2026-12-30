@@ -68,7 +68,10 @@ func _want(group: String) -> bool:
 
 func _frames(n: int) -> void:
 	for _i in n:
+		var t0 := Time.get_ticks_msec()
 		await get_tree().process_frame
+		if OS.get_environment("TOUR_TIMING") != "":
+			print("[tour] frame %d ms" % (Time.get_ticks_msec() - t0))
 
 
 func _shot(name: String, meta: Dictionary = {}) -> void:
@@ -260,7 +263,7 @@ func _start_race(cfg: Dictionary) -> Node:
 	await _frames(2)
 	var world := get_tree().current_scene
 	# let the track, cars, SDFGI and sky settle
-	await _frames(settle + 6)
+	await _frames(settle + 2)
 	return world
 
 
@@ -279,7 +282,8 @@ func _base_cfg(players: int = 1, weather := "clear", tod := 14.0, track := "monz
 			}
 		)
 	var ai: Array = []
-	for i in 7:
+	# 4-car grid: the software rasteriser needs minutes per frame with a full grid
+	for i in 3:
 		ai.append(
 			{
 				"car_id": String(cars[(i + 1) % maxi(1, cars.size())].get("car_id", car_id)),
@@ -465,7 +469,7 @@ func _post_toggles() -> void:
 	world.race.countdown_t = 0.0
 	for e in world.race.entrants:
 		e.car.controls_enabled = true
-	await _frames(settle + 6)
+	await _frames(settle + 2)
 	var env: Environment = world.world_env.environment
 	var cam_attr: CameraAttributesPractical = world.world_env.camera_attributes
 	var post_mat: ShaderMaterial = world.post_fx.post_layers[0]["material"]
@@ -538,7 +542,7 @@ func _effects() -> void:
 	world.race.state = "racing"
 	world.race.countdown_t = 0.0
 	car.controls_enabled = true
-	await _frames(settle + 6)
+	await _frames(settle + 2)
 	var split: SplitScreen = world.split
 	split.rigs[0].mode = 1
 	# scripted input: full throttle + steering + handbrake = sustained slide → tyre smoke + squeal
@@ -546,7 +550,7 @@ func _effects() -> void:
 	scripted.values = {"throttle": 1.0, "brake": 0.0, "steer": 0.7, "handbrake": true}
 	car.input = scripted
 	car.linear_velocity = car.forward() * 28.0
-	await _frames(settle + 6)
+	await _frames(settle + 2)
 	await _shot(
 		"particles_tire_smoke",
 		{
@@ -620,7 +624,7 @@ func _splitscreen() -> void:
 		world.race.countdown_t = 0.0
 		for e in world.race.entrants:
 			e.car.controls_enabled = true
-		await _frames(settle + 6)
+		await _frames(settle + 2)
 		var non_kb := true
 		for e in world.race.entrants:
 			if e.is_player and e.car.input is PlayerInput:

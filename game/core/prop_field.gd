@@ -26,10 +26,13 @@ func build(p_prop_id: String, spec: Dictionary, instances: Array) -> bool:
 		push_warning("PropField: missing %s" % lod0_path)
 		return false
 	_lod_near = _merged_mesh(lod0_path)
-	var lod1_path := String(spec.get("lod1_file", ""))
+	# far field: LOD2 when the pipeline produced one, otherwise LOD1
+	var far_path := String(spec.get("lod2_file", ""))
+	if far_path.is_empty():
+		far_path = String(spec.get("lod1_file", ""))
 	_lod_far = null
-	if not lod1_path.is_empty():
-		var res_path := "res://" + lod1_path.trim_prefix("assets/")
+	if not far_path.is_empty():
+		var res_path := "res://" + far_path.trim_prefix("assets/")
 		if ResourceLoader.exists(res_path):
 			_lod_far = _merged_mesh(res_path)
 	if _lod_far == null:

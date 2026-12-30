@@ -20,6 +20,12 @@
      "type": "model",
      "license": "CC0-1.0",
      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/concrete_road_barrier_02/concrete_road_barrier_02_1k.gltf"
+    },
+    {
+     "name": "Concrete Road Barrier 02 (Poly Haven) — LOD2 (far field, decimated from LOD1)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/concrete_road_barrier_02/concrete_road_barrier_02_1k.gltf"
     }
    ]
   },
@@ -551,6 +557,12 @@
      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_electricity_poles/modular_electricity_poles_1k.gltf"
     },
     {
+     "name": "Modular Electricity Poles — preset 01 (Poly Haven) — LOD2 (far field, decimated from LOD1)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_electricity_poles/modular_electricity_poles_1k.gltf"
+    },
+    {
      "name": "Flood Lights — standing double A (Poly Haven)",
      "type": "model",
      "license": "CC0-1.0",
@@ -558,6 +570,12 @@
     },
     {
      "name": "Flood Lights — standing double A (Poly Haven) — LOD1",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/flood_lights/flood_lights_1k.gltf"
+    },
+    {
+     "name": "Flood Lights — standing double A (Poly Haven) — LOD2 (far field, decimated from LOD1)",
      "type": "model",
      "license": "CC0-1.0",
      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/flood_lights/flood_lights_1k.gltf"
@@ -1259,6 +1277,12 @@
      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/old_tyre/old_tyre_1k.gltf"
     },
     {
+     "name": "Tyre Stack — four stacked Old Tyre instances (Poly Haven) — LOD2 (far field, decimated from LOD1)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/old_tyre/old_tyre_1k.gltf"
+    },
+    {
      "name": "App icon — Poly Haven 'Old Tyre' render (512x512)",
      "type": "ui",
      "license": "CC0-1.0",
@@ -1392,6 +1416,12 @@
     },
     {
      "name": "Boulder 01 (Poly Haven) — LOD1",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/boulder_01/boulder_01_1k.gltf"
+    },
+    {
+     "name": "Boulder 01 (Poly Haven) — LOD2 (far field, decimated from LOD1)",
      "type": "model",
      "license": "CC0-1.0",
      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/boulder_01/boulder_01_1k.gltf"
@@ -1604,6 +1634,12 @@
      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fir_tree_01/fir_tree_01_1k.gltf"
     },
     {
+     "name": "Fir Tree 01 — variant a (Poly Haven) — LOD2 (far field, decimated from LOD1)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fir_tree_01/fir_tree_01_1k.gltf"
+    },
+    {
      "name": "Pine Tree 01 — variant b (Poly Haven)",
      "type": "model",
      "license": "CC0-1.0",
@@ -1611,6 +1647,12 @@
     },
     {
      "name": "Pine Tree 01 — variant b (Poly Haven) — LOD1",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/pine_tree_01/pine_tree_01_1k.gltf"
+    },
+    {
+     "name": "Pine Tree 01 — variant b (Poly Haven) — LOD2 (far field, decimated from LOD1)",
      "type": "model",
      "license": "CC0-1.0",
      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/pine_tree_01/pine_tree_01_1k.gltf"
@@ -1633,6 +1675,12 @@
      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/island_tree_01/island_tree_01_1k.gltf"
     },
     {
+     "name": "Island Tree 01 (Poly Haven) — LOD2 (far field, decimated from LOD1)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/island_tree_01/island_tree_01_1k.gltf"
+    },
+    {
      "name": "Island Tree 02 (Poly Haven)",
      "type": "model",
      "license": "CC0-1.0",
@@ -1640,6 +1688,12 @@
     },
     {
      "name": "Island Tree 02 (Poly Haven) — LOD1",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/island_tree_02/island_tree_02_1k.gltf"
+    },
+    {
+     "name": "Island Tree 02 (Poly Haven) — LOD2 (far field, decimated from LOD1)",
      "type": "model",
      "license": "CC0-1.0",
      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/island_tree_02/island_tree_02_1k.gltf"
@@ -1657,6 +1711,12 @@
     },
     {
      "name": "Modular Street Seating — double bench with backrest (Poly Haven) — LOD1",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_street_seating/modular_street_seating_1k.gltf"
+    },
+    {
+     "name": "Modular Street Seating — double bench with backrest (Poly Haven) — LOD2 (far field, decimated from LOD1)",
      "type": "model",
      "license": "CC0-1.0",
      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_street_seating/modular_street_seating_1k.gltf"

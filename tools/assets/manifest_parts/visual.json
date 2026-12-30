@@ -5423,6 +5423,366 @@
         },
         "resolution": 1024
       }
+    },
+    {
+      "id": "tree_fir_01_lod2",
+      "type": "model",
+      "file": "assets/models/props/tree_fir_01/tree_fir_01_lod2.glb",
+      "name": "Fir Tree 01 — variant a (Poly Haven) — LOD2 (far field, decimated from LOD1)",
+      "author": "Rob Tuytel (photography), Rico Cilliers (modeling)",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fir_tree_01/fir_tree_01_1k.gltf",
+      "license": "CC0-1.0",
+      "license_file": "licenses/PolyHaven-CC0.txt",
+      "downloaded_at": "2026-12-30T15:40:00Z",
+      "sha256": "095b0aa1774b8cb04c79ec89a96e4bdec322a6ade453b780b3db13c152517026",
+      "attribution_required": false,
+      "fetch": {
+        "method": "blender_convert",
+        "input_files": [
+          "assets/models/props/tree_fir_01/tree_fir_01_lod1.glb"
+        ],
+        "script": "tools/assets/blender_validate.py",
+        "args": [
+          "--glb",
+          "{in_dir}/00_tree_fir_01_lod1.glb",
+          "--lod1",
+          "--lod1-ratio",
+          "0.1",
+          "--lod1-out",
+          "{out}"
+        ],
+        "note": "LOD2: collapse-decimated copy of the shipped LOD1 at 10 % of its triangles for the far MultiMesh field"
+      },
+      "extra": {
+        "set_id": "tree_fir_01",
+        "lod": 2,
+        "derived_from": "assets/models/props/tree_fir_01/tree_fir_01_lod1.glb",
+        "note": "mesh decimation of the human-made model (standard LOD step); textures unchanged"
+      }
+    },
+    {
+      "id": "tree_pine_01_lod2",
+      "type": "model",
+      "file": "assets/models/props/tree_pine_01/tree_pine_01_lod2.glb",
+      "name": "Pine Tree 01 — variant b (Poly Haven) — LOD2 (far field, decimated from LOD1)",
+      "author": "Rob Tuytel (photography), Rico Cilliers (modeling)",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/pine_tree_01/pine_tree_01_1k.gltf",
+      "license": "CC0-1.0",
+      "license_file": "licenses/PolyHaven-CC0.txt",
+      "downloaded_at": "2026-12-30T15:40:00Z",
+      "sha256": "5830bd0207cb8043e8afac1d53754ba94b5d093fcbcfc7c6b191e6a6cc5ae53d",
+      "attribution_required": false,
+      "fetch": {
+        "method": "blender_convert",
+        "input_files": [
+          "assets/models/props/tree_pine_01/tree_pine_01_lod1.glb"
+        ],
+        "script": "tools/assets/blender_validate.py",
+        "args": [
+          "--glb",
+          "{in_dir}/00_tree_pine_01_lod1.glb",
+          "--lod1",
+          "--lod1-ratio",
+          "0.1",
+          "--lod1-out",
+          "{out}"
+        ],
+        "note": "LOD2: collapse-decimated copy of the shipped LOD1 at 10 % of its triangles for the far MultiMesh field"
+      },
+      "extra": {
+        "set_id": "tree_pine_01",
+        "lod": 2,
+        "derived_from": "assets/models/props/tree_pine_01/tree_pine_01_lod1.glb",
+        "note": "mesh decimation of the human-made model (standard LOD step); textures unchanged"
+      }
+    },
+    {
+      "id": "tree_island_01_lod2",
+      "type": "model",
+      "file": "assets/models/props/tree_island_01/tree_island_01_lod2.glb",
+      "name": "Island Tree 01 (Poly Haven) — LOD2 (far field, decimated from LOD1)",
+      "author": "Rob Tuytel (scanning, processing), Rico Cilliers (cleanup, processing)",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/island_tree_01/island_tree_01_1k.gltf",
+      "license": "CC0-1.0",
+      "license_file": "licenses/PolyHaven-CC0.txt",
+      "downloaded_at": "2026-12-30T15:40:00Z",
+      "sha256": "4ca1fb619d24bb543e7ae788ca1918617f0ba684aa64ce14aae142af97a2b082",
+      "attribution_required": false,
+      "fetch": {
+        "method": "blender_convert",
+        "input_files": [
+          "assets/models/props/tree_island_01/tree_island_01_lod1.glb"
+        ],
+        "script": "tools/assets/blender_validate.py",
+        "args": [
+          "--glb",
+          "{in_dir}/00_tree_island_01_lod1.glb",
+          "--lod1",
+          "--lod1-ratio",
+          "0.1",
+          "--lod1-out",
+          "{out}"
+        ],
+        "note": "LOD2: collapse-decimated copy of the shipped LOD1 at 10 % of its triangles for the far MultiMesh field"
+      },
+      "extra": {
+        "set_id": "tree_island_01",
+        "lod": 2,
+        "derived_from": "assets/models/props/tree_island_01/tree_island_01_lod1.glb",
+        "note": "mesh decimation of the human-made model (standard LOD step); textures unchanged"
+      }
+    },
+    {
+      "id": "tree_island_02_lod2",
+      "type": "model",
+      "file": "assets/models/props/tree_island_02/tree_island_02_lod2.glb",
+      "name": "Island Tree 02 (Poly Haven) — LOD2 (far field, decimated from LOD1)",
+      "author": "Rob Tuytel (scanning, processing), Rico Cilliers (cleanup, processing)",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/island_tree_02/island_tree_02_1k.gltf",
+      "license": "CC0-1.0",
+      "license_file": "licenses/PolyHaven-CC0.txt",
+      "downloaded_at": "2026-12-30T15:40:00Z",
+      "sha256": "75dc5512f529ddb8af8c59e5724935b7902db34f9b2d5de2bce2593e518a5505",
+      "attribution_required": false,
+      "fetch": {
+        "method": "blender_convert",
+        "input_files": [
+          "assets/models/props/tree_island_02/tree_island_02_lod1.glb"
+        ],
+        "script": "tools/assets/blender_validate.py",
+        "args": [
+          "--glb",
+          "{in_dir}/00_tree_island_02_lod1.glb",
+          "--lod1",
+          "--lod1-ratio",
+          "0.1",
+          "--lod1-out",
+          "{out}"
+        ],
+        "note": "LOD2: collapse-decimated copy of the shipped LOD1 at 10 % of its triangles for the far MultiMesh field"
+      },
+      "extra": {
+        "set_id": "tree_island_02",
+        "lod": 2,
+        "derived_from": "assets/models/props/tree_island_02/tree_island_02_lod1.glb",
+        "note": "mesh decimation of the human-made model (standard LOD step); textures unchanged"
+      }
+    },
+    {
+      "id": "boulder_01_lod2",
+      "type": "model",
+      "file": "assets/models/props/boulder_01/boulder_01_lod2.glb",
+      "name": "Boulder 01 (Poly Haven) — LOD2 (far field, decimated from LOD1)",
+      "author": "Rico Cilliers",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/boulder_01/boulder_01_1k.gltf",
+      "license": "CC0-1.0",
+      "license_file": "licenses/PolyHaven-CC0.txt",
+      "downloaded_at": "2026-12-30T15:40:00Z",
+      "sha256": "53447ec2f209d8cb601cf211afb5cda47dc8205b20fb15af3cb65f1f0df0e712",
+      "attribution_required": false,
+      "fetch": {
+        "method": "blender_convert",
+        "input_files": [
+          "assets/models/props/boulder_01/boulder_01_lod1.glb"
+        ],
+        "script": "tools/assets/blender_validate.py",
+        "args": [
+          "--glb",
+          "{in_dir}/00_boulder_01_lod1.glb",
+          "--lod1",
+          "--lod1-ratio",
+          "0.1",
+          "--lod1-out",
+          "{out}"
+        ],
+        "note": "LOD2: collapse-decimated copy of the shipped LOD1 at 10 % of its triangles for the far MultiMesh field"
+      },
+      "extra": {
+        "set_id": "boulder_01",
+        "lod": 2,
+        "derived_from": "assets/models/props/boulder_01/boulder_01_lod1.glb",
+        "note": "mesh decimation of the human-made model (standard LOD step); textures unchanged"
+      }
+    },
+    {
+      "id": "electricity_pole_lod2",
+      "type": "model",
+      "file": "assets/models/props/electricity_pole/electricity_pole_lod2.glb",
+      "name": "Modular Electricity Poles — preset 01 (Poly Haven) — LOD2 (far field, decimated from LOD1)",
+      "author": "James Ray Cock",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_electricity_poles/modular_electricity_poles_1k.gltf",
+      "license": "CC0-1.0",
+      "license_file": "licenses/PolyHaven-CC0.txt",
+      "downloaded_at": "2026-12-30T15:40:00Z",
+      "sha256": "54dfe06e1035e8860ce9d217c48edc4da808e773da0d81cfef61c7dffb20380f",
+      "attribution_required": false,
+      "fetch": {
+        "method": "blender_convert",
+        "input_files": [
+          "assets/models/props/electricity_pole/electricity_pole_lod1.glb"
+        ],
+        "script": "tools/assets/blender_validate.py",
+        "args": [
+          "--glb",
+          "{in_dir}/00_electricity_pole_lod1.glb",
+          "--lod1",
+          "--lod1-ratio",
+          "0.1",
+          "--lod1-out",
+          "{out}"
+        ],
+        "note": "LOD2: collapse-decimated copy of the shipped LOD1 at 10 % of its triangles for the far MultiMesh field"
+      },
+      "extra": {
+        "set_id": "electricity_pole",
+        "lod": 2,
+        "derived_from": "assets/models/props/electricity_pole/electricity_pole_lod1.glb",
+        "note": "mesh decimation of the human-made model (standard LOD step); textures unchanged"
+      }
+    },
+    {
+      "id": "barrier_concrete_lod2",
+      "type": "model",
+      "file": "assets/models/props/barrier_concrete/barrier_concrete_lod2.glb",
+      "name": "Concrete Road Barrier 02 (Poly Haven) — LOD2 (far field, decimated from LOD1)",
+      "author": "Amal Kumar",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/concrete_road_barrier_02/concrete_road_barrier_02_1k.gltf",
+      "license": "CC0-1.0",
+      "license_file": "licenses/PolyHaven-CC0.txt",
+      "downloaded_at": "2026-12-30T15:40:00Z",
+      "sha256": "aed8a47dc3ecedec93bfa1f0842f60b37e350bb81fcdf60eb14bb877e998bdef",
+      "attribution_required": false,
+      "fetch": {
+        "method": "blender_convert",
+        "input_files": [
+          "assets/models/props/barrier_concrete/barrier_concrete_lod1.glb"
+        ],
+        "script": "tools/assets/blender_validate.py",
+        "args": [
+          "--glb",
+          "{in_dir}/00_barrier_concrete_lod1.glb",
+          "--lod1",
+          "--lod1-ratio",
+          "0.1",
+          "--lod1-out",
+          "{out}"
+        ],
+        "note": "LOD2: collapse-decimated copy of the shipped LOD1 at 10 % of its triangles for the far MultiMesh field"
+      },
+      "extra": {
+        "set_id": "barrier_concrete",
+        "lod": 2,
+        "derived_from": "assets/models/props/barrier_concrete/barrier_concrete_lod1.glb",
+        "note": "mesh decimation of the human-made model (standard LOD step); textures unchanged"
+      }
+    },
+    {
+      "id": "tire_stack_lod2",
+      "type": "model",
+      "file": "assets/models/props/tire_stack/tire_stack_lod2.glb",
+      "name": "Tyre Stack — four stacked Old Tyre instances (Poly Haven) — LOD2 (far field, decimated from LOD1)",
+      "author": "MP",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/old_tyre/old_tyre_1k.gltf",
+      "license": "CC0-1.0",
+      "license_file": "licenses/PolyHaven-CC0.txt",
+      "downloaded_at": "2026-12-30T15:40:00Z",
+      "sha256": "fe7aee7ed91a485a894eede7ab585db92bc9d74b0b2cc0e10127ec6596123012",
+      "attribution_required": false,
+      "fetch": {
+        "method": "blender_convert",
+        "input_files": [
+          "assets/models/props/tire_stack/tire_stack_lod1.glb"
+        ],
+        "script": "tools/assets/blender_validate.py",
+        "args": [
+          "--glb",
+          "{in_dir}/00_tire_stack_lod1.glb",
+          "--lod1",
+          "--lod1-ratio",
+          "0.1",
+          "--lod1-out",
+          "{out}"
+        ],
+        "note": "LOD2: collapse-decimated copy of the shipped LOD1 at 10 % of its triangles for the far MultiMesh field"
+      },
+      "extra": {
+        "set_id": "tire_stack",
+        "lod": 2,
+        "derived_from": "assets/models/props/tire_stack/tire_stack_lod1.glb",
+        "note": "mesh decimation of the human-made model (standard LOD step); textures unchanged"
+      }
+    },
+    {
+      "id": "grandstand_seat_lod2",
+      "type": "model",
+      "file": "assets/models/props/grandstand_seat/grandstand_seat_lod2.glb",
+      "name": "Modular Street Seating — double bench with backrest (Poly Haven) — LOD2 (far field, decimated from LOD1)",
+      "author": "Stuart Attenborrow",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_street_seating/modular_street_seating_1k.gltf",
+      "license": "CC0-1.0",
+      "license_file": "licenses/PolyHaven-CC0.txt",
+      "downloaded_at": "2026-12-30T15:40:00Z",
+      "sha256": "4dc5f81bb6939384b9b13826a46c2b30a222583c452e1cca9d14680b93ca9cc4",
+      "attribution_required": false,
+      "fetch": {
+        "method": "blender_convert",
+        "input_files": [
+          "assets/models/props/grandstand_seat/grandstand_seat_lod1.glb"
+        ],
+        "script": "tools/assets/blender_validate.py",
+        "args": [
+          "--glb",
+          "{in_dir}/00_grandstand_seat_lod1.glb",
+          "--lod1",
+          "--lod1-ratio",
+          "0.1",
+          "--lod1-out",
+          "{out}"
+        ],
+        "note": "LOD2: collapse-decimated copy of the shipped LOD1 at 10 % of its triangles for the far MultiMesh field"
+      },
+      "extra": {
+        "set_id": "grandstand_seat",
+        "lod": 2,
+        "derived_from": "assets/models/props/grandstand_seat/grandstand_seat_lod1.glb",
+        "note": "mesh decimation of the human-made model (standard LOD step); textures unchanged"
+      }
+    },
+    {
+      "id": "flood_light_lod2",
+      "type": "model",
+      "file": "assets/models/props/flood_light/flood_light_lod2.glb",
+      "name": "Flood Lights — standing double A (Poly Haven) — LOD2 (far field, decimated from LOD1)",
+      "author": "James Ray Cock",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/flood_lights/flood_lights_1k.gltf",
+      "license": "CC0-1.0",
+      "license_file": "licenses/PolyHaven-CC0.txt",
+      "downloaded_at": "2026-12-30T15:40:00Z",
+      "sha256": "94344f87649e1570cc1a101011cfac64209ac0707da57ea46e04669160f83360",
+      "attribution_required": false,
+      "fetch": {
+        "method": "blender_convert",
+        "input_files": [
+          "assets/models/props/flood_light/flood_light_lod1.glb"
+        ],
+        "script": "tools/assets/blender_validate.py",
+        "args": [
+          "--glb",
+          "{in_dir}/00_flood_light_lod1.glb",
+          "--lod1",
+          "--lod1-ratio",
+          "0.1",
+          "--lod1-out",
+          "{out}"
+        ],
+        "note": "LOD2: collapse-decimated copy of the shipped LOD1 at 10 % of its triangles for the far MultiMesh field"
+      },
+      "extra": {
+        "set_id": "flood_light",
+        "lod": 2,
+        "derived_from": "assets/models/props/flood_light/flood_light_lod1.glb",
+        "note": "mesh decimation of the human-made model (standard LOD step); textures unchanged"
+      }
     }
   ]
 }

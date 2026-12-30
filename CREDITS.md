@@ -39,6 +39,7 @@ Circuit geometry is derived from [OpenStreetMap](https://www.openstreetmap.org/)
 |---|---|---|---|---|
 | Concrete Road Barrier 02 (Poly Haven) | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/concrete_road_barrier_02/concrete_road_barrier_02_1k.gltf) | `assets/models/props/barrier_concrete/barrier_concrete.glb` |
 | Concrete Road Barrier 02 (Poly Haven) — LOD1 | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/concrete_road_barrier_02/concrete_road_barrier_02_1k.gltf) | `assets/models/props/barrier_concrete/barrier_concrete_lod1.glb` |
+| Concrete Road Barrier 02 (Poly Haven) — LOD2 (far field, decimated from LOD1) | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/concrete_road_barrier_02/concrete_road_barrier_02_1k.gltf) | `assets/models/props/barrier_concrete/barrier_concrete_lod2.glb` |
 
 ### audible-edge (freesound)
 
@@ -223,8 +224,10 @@ Circuit geometry is derived from [OpenStreetMap](https://www.openstreetmap.org/)
 |---|---|---|---|---|
 | Modular Electricity Poles — preset 01 (Poly Haven) | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_electricity_poles/modular_electricity_poles_1k.gltf) | `assets/models/props/electricity_pole/electricity_pole.glb` |
 | Modular Electricity Poles — preset 01 (Poly Haven) — LOD1 | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_electricity_poles/modular_electricity_poles_1k.gltf) | `assets/models/props/electricity_pole/electricity_pole_lod1.glb` |
+| Modular Electricity Poles — preset 01 (Poly Haven) — LOD2 (far field, decimated from LOD1) | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_electricity_poles/modular_electricity_poles_1k.gltf) | `assets/models/props/electricity_pole/electricity_pole_lod2.glb` |
 | Flood Lights — standing double A (Poly Haven) | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/flood_lights/flood_lights_1k.gltf) | `assets/models/props/flood_light/flood_light.glb` |
 | Flood Lights — standing double A (Poly Haven) — LOD1 | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/flood_lights/flood_lights_1k.gltf) | `assets/models/props/flood_light/flood_light_lod1.glb` |
+| Flood Lights — standing double A (Poly Haven) — LOD2 (far field, decimated from LOD1) | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/flood_lights/flood_lights_1k.gltf) | `assets/models/props/flood_light/flood_light_lod2.glb` |
 
 ### James Ray Cock, Amal Kumar (Fence Wire Material)
 
@@ -391,6 +394,7 @@ Circuit geometry is derived from [OpenStreetMap](https://www.openstreetmap.org/)
 |---|---|---|---|---|
 | Tyre Stack — four stacked Old Tyre instances (Poly Haven) | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/old_tyre/old_tyre_1k.gltf) | `assets/models/props/tire_stack/tire_stack.glb` |
 | Tyre Stack — four stacked Old Tyre instances (Poly Haven) — LOD1 | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/old_tyre/old_tyre_1k.gltf) | `assets/models/props/tire_stack/tire_stack_lod1.glb` |
+| Tyre Stack — four stacked Old Tyre instances (Poly Haven) — LOD2 (far field, decimated from LOD1) | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/old_tyre/old_tyre_1k.gltf) | `assets/models/props/tire_stack/tire_stack_lod2.glb` |
 | App icon — Poly Haven 'Old Tyre' render (512x512) | UI art | CC0-1.0 | [link](https://cdn.polyhaven.com/asset_img/thumbs/old_tyre.png?width=512&height=512&format=png) | `assets/ui/icon.png` |
 
 ### myeclecticself (freesound)
@@ -439,6 +443,7 @@ Circuit geometry is derived from [OpenStreetMap](https://www.openstreetmap.org/)
 |---|---|---|---|---|
 | Boulder 01 (Poly Haven) | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/boulder_01/boulder_01_1k.gltf) | `assets/models/props/boulder_01/boulder_01.glb` |
 | Boulder 01 (Poly Haven) — LOD1 | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/boulder_01/boulder_01_1k.gltf) | `assets/models/props/boulder_01/boulder_01_lod1.glb` |
+| Boulder 01 (Poly Haven) — LOD2 (far field, decimated from LOD1) | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/boulder_01/boulder_01_1k.gltf) | `assets/models/props/boulder_01/boulder_01_lod2.glb` |
 
 ### Rob Tuytel
 
@@ -486,8 +491,10 @@ Circuit geometry is derived from [OpenStreetMap](https://www.openstreetmap.org/)
 |---|---|---|---|---|
 | Fir Tree 01 — variant a (Poly Haven) | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fir_tree_01/fir_tree_01_1k.gltf) | `assets/models/props/tree_fir_01/tree_fir_01.glb` |
 | Fir Tree 01 — variant a (Poly Haven) — LOD1 | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fir_tree_01/fir_tree_01_1k.gltf) | `assets/models/props/tree_fir_01/tree_fir_01_lod1.glb` |
+| Fir Tree 01 — variant a (Poly Haven) — LOD2 (far field, decimated from LOD1) | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fir_tree_01/fir_tree_01_1k.gltf) | `assets/models/props/tree_fir_01/tree_fir_01_lod2.glb` |
 | Pine Tree 01 — variant b (Poly Haven) | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/pine_tree_01/pine_tree_01_1k.gltf) | `assets/models/props/tree_pine_01/tree_pine_01.glb` |
 | Pine Tree 01 — variant b (Poly Haven) — LOD1 | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/pine_tree_01/pine_tree_01_1k.gltf) | `assets/models/props/tree_pine_01/tree_pine_01_lod1.glb` |
+| Pine Tree 01 — variant b (Poly Haven) — LOD2 (far field, decimated from LOD1) | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/pine_tree_01/pine_tree_01_1k.gltf) | `assets/models/props/tree_pine_01/tree_pine_01_lod2.glb` |
 
 ### Rob Tuytel (scanning, processing), Rico Cilliers (cleanup, processing)
 
@@ -495,8 +502,10 @@ Circuit geometry is derived from [OpenStreetMap](https://www.openstreetmap.org/)
 |---|---|---|---|---|
 | Island Tree 01 (Poly Haven) | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/island_tree_01/island_tree_01_1k.gltf) | `assets/models/props/tree_island_01/tree_island_01.glb` |
 | Island Tree 01 (Poly Haven) — LOD1 | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/island_tree_01/island_tree_01_1k.gltf) | `assets/models/props/tree_island_01/tree_island_01_lod1.glb` |
+| Island Tree 01 (Poly Haven) — LOD2 (far field, decimated from LOD1) | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/island_tree_01/island_tree_01_1k.gltf) | `assets/models/props/tree_island_01/tree_island_01_lod2.glb` |
 | Island Tree 02 (Poly Haven) | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/island_tree_02/island_tree_02_1k.gltf) | `assets/models/props/tree_island_02/tree_island_02.glb` |
 | Island Tree 02 (Poly Haven) — LOD1 | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/island_tree_02/island_tree_02_1k.gltf) | `assets/models/props/tree_island_02/tree_island_02_lod1.glb` |
+| Island Tree 02 (Poly Haven) — LOD2 (far field, decimated from LOD1) | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/island_tree_02/island_tree_02_1k.gltf) | `assets/models/props/tree_island_02/tree_island_02_lod2.glb` |
 
 ### Stuart Attenborrow
 
@@ -504,6 +513,7 @@ Circuit geometry is derived from [OpenStreetMap](https://www.openstreetmap.org/)
 |---|---|---|---|---|
 | Modular Street Seating — double bench with backrest (Poly Haven) | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_street_seating/modular_street_seating_1k.gltf) | `assets/models/props/grandstand_seat/grandstand_seat.glb` |
 | Modular Street Seating — double bench with backrest (Poly Haven) — LOD1 | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_street_seating/modular_street_seating_1k.gltf) | `assets/models/props/grandstand_seat/grandstand_seat_lod1.glb` |
+| Modular Street Seating — double bench with backrest (Poly Haven) — LOD2 (far field, decimated from LOD1) | 3D models | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_street_seating/modular_street_seating_1k.gltf) | `assets/models/props/grandstand_seat/grandstand_seat_lod2.glb` |
 
 ### TheLittleCrow (freesound)
 

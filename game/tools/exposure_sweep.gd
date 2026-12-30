@@ -10,10 +10,6 @@ extends Node
 var out_dir := ProjectSettings.globalize_path("res://../build/render")
 var combos := [
 	{"label": "base"},
-	{"label": "depth-fog-off"},
-	{"label": "volumetric-off"},
-	{"label": "sky-affect-0.2-both"},
-	{"label": "volumetric-off, depth sky 0.2"},
 ]
 
 
@@ -64,18 +60,17 @@ func _run() -> void:
 	var sky: ShaderMaterial = env.sky.sky_material
 	for i in combos.size():
 		var c: Dictionary = combos[i]
-		env.fog_enabled = c["label"] != "depth-fog-off"
-		env.volumetric_fog_enabled = c["label"] != "volumetric-off"
-		env.fog_sky_affect = 1.0
-		env.volumetric_fog_sky_affect = 1.0
-		if c["label"] == "sky-affect-0.2-both":
-			env.fog_sky_affect = 0.2
-			env.volumetric_fog_sky_affect = 0.2
-		if c["label"] == "volumetric-off, depth sky 0.2":
-			env.fog_sky_affect = 0.2
+		world.sun.shadow_enabled = c["label"] != "no-shadow"
+		env.sdfgi_enabled = c["label"] != "no-sdfgi"
+		env.volumetric_fog_enabled = c["label"] != "no-volfog"
+		sky.set_shader_parameter("cloud_coverage", 0.0 if c["label"] == "no-clouds" else 0.38)
+		for f in world.track.prop_fields.values():
+			f.visible = c["label"] != "no-props"
+		var t0 := Time.get_ticks_msec()
 		await RenderingServer.frame_post_draw
-		await _frames(2)
+		await _frames(1)
 		await RenderingServer.frame_post_draw
+		print("[sweep] %s frame_ms=%d" % [c["label"], (Time.get_ticks_msec() - t0) / 2])
 		var img := get_viewport().get_texture().get_image()
 		var err := img.save_png("%s/expo_%d.png" % [out_dir, i])
 		print("[sweep] save -> ", err, " size=", img.get_size())

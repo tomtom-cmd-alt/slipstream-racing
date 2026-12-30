@@ -7,17 +7,17 @@ Generated from `tools/assets/manifest.json`. Sizes are the committed file sizes.
 | Sound effects | 23 | 1.4 MB |
 | Fonts | 3 | 0.3 MB |
 | HDR environments | 4 | 5.2 MB |
-| 3D models | 56 | 224.2 MB |
+| 3D models | 66 | 272.6 MB |
 | Music | 6 | 22.3 MB |
 | Textures | 77 | 53.4 MB |
 | UI art | 71 | 0.4 MB |
-| **Total** | **240** | **307.2 MB** |
+| **Total** | **250** | **355.6 MB** |
 
 ## Sources
 
 | Host | Assets |
 |---|---|
-| dl.polyhaven.org | 97 |
+| dl.polyhaven.org | 107 |
 | opengameart.org | 89 |
 | raw.githubusercontent.com | 35 |
 | freesound.org | 12 |
@@ -31,7 +31,7 @@ Generated from `tools/assets/manifest.json`. Sizes are the committed file sizes.
 | CC-BY-3.0 | 4 |
 | CC-BY-4.0 | 16 |
 | CC-BY-SA-4.0 | 2 |
-| CC0-1.0 | 205 |
+| CC0-1.0 | 215 |
 | MIT | 10 |
 | OFL-1.1 | 3 |
 
@@ -46,8 +46,10 @@ Generated from `tools/assets/manifest.json`. Sizes are the committed file sizes.
 | `barrier_chainlink_lod1` | model | James Ray Cock, Amal Kumar (Fence Wire Material) | CC0-1.0 |
 | `barrier_concrete` | model | Amal Kumar | CC0-1.0 |
 | `barrier_concrete_lod1` | model | Amal Kumar | CC0-1.0 |
+| `barrier_concrete_lod2` | model | Amal Kumar | CC0-1.0 |
 | `boulder_01` | model | Rico Cilliers | CC0-1.0 |
 | `boulder_01_lod1` | model | Rico Cilliers | CC0-1.0 |
+| `boulder_01_lod2` | model | Rico Cilliers | CC0-1.0 |
 | `car_concept` | model | Eric Chadwick / Darmstadt Graphics Group GmbH (© 2024, CC-BY-4.0); started from a public-domain model by Unity Fan | CC-BY-4.0 |
 | `car_concept_hull` | model | Eric Chadwick / Darmstadt Graphics Group GmbH (© 2024, CC-BY-4.0); started from a public-domain model by Unity Fan | CC-BY-4.0 |
 | `city_coupe` | model | Michael van Bonn (3dcity.live) | CC-BY-4.0 |
@@ -60,12 +62,14 @@ Generated from `tools/assets/manifest.json`. Sizes are the committed file sizes.
 | `cone_traffic_lod1` | model | Calinou | CC0-1.0 |
 | `electricity_pole` | model | James Ray Cock | CC0-1.0 |
 | `electricity_pole_lod1` | model | James Ray Cock | CC0-1.0 |
+| `electricity_pole_lod2` | model | James Ray Cock | CC0-1.0 |
 | `engine_gt` | audio | myeclecticself (freesound) | CC0-1.0 |
 | `engine_open_wheel` | audio | domasx2 (OpenGameArt) | CC0-1.0 |
 | `engine_rally` | audio | TheLittleCrow (freesound) | CC0-1.0 |
 | `engine_touring` | audio | Iridiuss (freesound) | CC0-1.0 |
 | `flood_light` | model | James Ray Cock | CC0-1.0 |
 | `flood_light_lod1` | model | James Ray Cock | CC0-1.0 |
+| `flood_light_lod2` | model | James Ray Cock | CC0-1.0 |
 | `font_body` | font | Jeremy Tribby / The Barlow Project Authors | OFL-1.1 |
 | `font_body_bold` | font | Jeremy Tribby / The Barlow Project Authors | OFL-1.1 |
 | `font_display` | font | Jeremy Tribby / The Barlow Project Authors | OFL-1.1 |
@@ -83,6 +87,7 @@ Generated from `tools/assets/manifest.json`. Sizes are the committed file sizes.
 | `grandstand_bleachers_lod1` | model | flavio | CC-BY-SA-4.0 |
 | `grandstand_seat` | model | Stuart Attenborrow | CC0-1.0 |
 | `grandstand_seat_lod1` | model | Stuart Attenborrow | CC0-1.0 |
+| `grandstand_seat_lod2` | model | Stuart Attenborrow | CC0-1.0 |
 | `grass_medium_01` | model | Rob Tuytel (Photography), Rico Cilliers (Modeling) | CC0-1.0 |
 | `grass_medium_01_lod1` | model | Rob Tuytel (Photography), Rico Cilliers (Modeling) | CC0-1.0 |
 | `hdri_sky_clear` | hdri | Greg Zaal, Jarod Guest | CC0-1.0 |
@@ -185,6 +190,7 @@ Generated from `tools/assets/manifest.json`. Sizes are the committed file sizes.
 | `texture_puddle_mask` | texture | Rob Tuytel | CC0-1.0 |
 | `tire_stack` | model | MP | CC0-1.0 |
 | `tire_stack_lod1` | model | MP | CC0-1.0 |
+| `tire_stack_lod2` | model | MP | CC0-1.0 |
 | `tires_gravel` | audio | OBXJohn (freesound) | CC0-1.0 |
 | `tires_kerb` | audio | bsumusictech (freesound) | CC0-1.0 |
 | `tires_road_noise` | audio | ViveleVent (freesound) | CC0-1.0 |
@@ -194,12 +200,16 @@ Generated from `tools/assets/manifest.json`. Sizes are the committed file sizes.
 | `toy_car_hull` | model | Guido Odendahl (initial car model); Eric Chadwick (extensions and scene composition) | CC0-1.0 |
 | `tree_fir_01` | model | Rob Tuytel (photography), Rico Cilliers (modeling) | CC0-1.0 |
 | `tree_fir_01_lod1` | model | Rob Tuytel (photography), Rico Cilliers (modeling) | CC0-1.0 |
+| `tree_fir_01_lod2` | model | Rob Tuytel (photography), Rico Cilliers (modeling) | CC0-1.0 |
 | `tree_island_01` | model | Rob Tuytel (scanning, processing), Rico Cilliers (cleanup, processing) | CC0-1.0 |
 | `tree_island_01_lod1` | model | Rob Tuytel (scanning, processing), Rico Cilliers (cleanup, processing) | CC0-1.0 |
+| `tree_island_01_lod2` | model | Rob Tuytel (scanning, processing), Rico Cilliers (cleanup, processing) | CC0-1.0 |
 | `tree_island_02` | model | Rob Tuytel (scanning, processing), Rico Cilliers (cleanup, processing) | CC0-1.0 |
 | `tree_island_02_lod1` | model | Rob Tuytel (scanning, processing), Rico Cilliers (cleanup, processing) | CC0-1.0 |
+| `tree_island_02_lod2` | model | Rob Tuytel (scanning, processing), Rico Cilliers (cleanup, processing) | CC0-1.0 |
 | `tree_pine_01` | model | Rob Tuytel (photography), Rico Cilliers (modeling) | CC0-1.0 |
 | `tree_pine_01_lod1` | model | Rob Tuytel (photography), Rico Cilliers (modeling) | CC0-1.0 |
+| `tree_pine_01_lod2` | model | Rob Tuytel (photography), Rico Cilliers (modeling) | CC0-1.0 |
 | `ui_back` | audio | Kenney (OpenGameArt) | CC0-1.0 |
 | `ui_button_hover` | ui | Kenney (www.kenney.nl) | CC0-1.0 |
 | `ui_button_normal` | ui | Kenney (www.kenney.nl) | CC0-1.0 |

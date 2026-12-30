@@ -21,7 +21,8 @@
    0.442
   ],
   "height_m": 1.112,
-  "triangles_lod0": 23822
+  "triangles_lod0": 23822,
+  "lod2_file": "assets/models/props/barrier_concrete/barrier_concrete_lod2.glb"
  },
  "boulder_01": {
   "prop_id": "boulder_01",
@@ -33,7 +34,8 @@
    1.838
   ],
   "height_m": 1.006,
-  "triangles_lod0": 29099
+  "triangles_lod0": 29099,
+  "lod2_file": "assets/models/props/boulder_01/boulder_01_lod2.glb"
  },
  "cone_traffic": {
   "prop_id": "cone_traffic",
@@ -57,7 +59,8 @@
    1.957
   ],
   "height_m": 6.13,
-  "triangles_lod0": 31932
+  "triangles_lod0": 31932,
+  "lod2_file": "assets/models/props/electricity_pole/electricity_pole_lod2.glb"
  },
  "flood_light": {
   "prop_id": "flood_light",
@@ -69,7 +72,8 @@
    1.282
   ],
   "height_m": 1.788,
-  "triangles_lod0": 11758
+  "triangles_lod0": 11758,
+  "lod2_file": "assets/models/props/flood_light/flood_light_lod2.glb"
  },
  "grandstand_bleachers": {
   "prop_id": "grandstand_bleachers",
@@ -93,7 +97,8 @@
    0.67
   ],
   "height_m": 0.867,
-  "triangles_lod0": 11646
+  "triangles_lod0": 11646,
+  "lod2_file": "assets/models/props/grandstand_seat/grandstand_seat_lod2.glb"
  },
  "grass_medium_01": {
   "prop_id": "grass_medium_01",
@@ -141,7 +146,8 @@
    0.6
   ],
   "height_m": 0.66,
-  "triangles_lod0": 11520
+  "triangles_lod0": 11520,
+  "lod2_file": "assets/models/props/tire_stack/tire_stack_lod2.glb"
  },
  "tree_fir_01": {
   "prop_id": "tree_fir_01",
@@ -153,7 +159,8 @@
    6.186
   ],
   "height_m": 18.87,
-  "triangles_lod0": 145500
+  "triangles_lod0": 145500,
+  "lod2_file": "assets/models/props/tree_fir_01/tree_fir_01_lod2.glb"
  },
  "tree_island_01": {
   "prop_id": "tree_island_01",
@@ -165,7 +172,8 @@
    4.819
   ],
   "height_m": 5.027,
-  "triangles_lod0": 145500
+  "triangles_lod0": 145500,
+  "lod2_file": "assets/models/props/tree_island_01/tree_island_01_lod2.glb"
  },
  "tree_island_02": {
   "prop_id": "tree_island_02",
@@ -177,7 +185,8 @@
    4.071
   ],
   "height_m": 3.407,
-  "triangles_lod0": 145500
+  "triangles_lod0": 145500,
+  "lod2_file": "assets/models/props/tree_island_02/tree_island_02_lod2.glb"
  },
  "tree_pine_01": {
   "prop_id": "tree_pine_01",
@@ -189,6 +198,7 @@
    7.574
   ],
   "height_m": 14.851,
-  "triangles_lod0": 145500
+  "triangles_lod0": 145500,
+  "lod2_file": "assets/models/props/tree_pine_01/tree_pine_01_lod2.glb"
  }
 }

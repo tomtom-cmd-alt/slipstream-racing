@@ -161,9 +161,17 @@ def fetch_entry(entry: dict, rebuild: bool) -> None:
             indir = Path(tmp) / "in"
             indir.mkdir()
             ins = []
-            for i, url in enumerate(fetch["input_urls"]):
+            for i, url in enumerate(fetch.get("input_urls", [])):
                 p = indir / f"{i:02d}_{Path(url.split('?')[0]).name}"
                 http_get(url, p)
+                ins.append(p)
+            # inputs produced by other manifest entries (e.g. LOD2 decimated from the shipped LOD1)
+            for i, rel in enumerate(fetch.get("input_files", [])):
+                src = ROOT / rel
+                if not src.exists():
+                    raise RuntimeError(f"{entry['id']}: input file missing: {rel}")
+                p = indir / f"{i + len(ins):02d}_{src.name}"
+                shutil.copyfile(src, p)
                 ins.append(p)
             args = [a.replace("{in_dir}", str(indir)).replace("{out}", str(dest)) for a in fetch.get("args", [])]
             cmd = ["blender", "--background", "--python", str(script), "--", *args]
