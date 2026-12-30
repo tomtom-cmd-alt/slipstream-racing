@@ -3,7 +3,9 @@ class_name UITheme
 ## assets/ (manifest-driven). Falls back to the engine's default font only if a font
 ## file is genuinely absent, and warns when it does.
 
-const DISPLAY_CANDIDATES := ["font_display.ttf", "BarlowCondensed-SemiBold.ttf", "Barlow-SemiBold.ttf"]
+const DISPLAY_CANDIDATES := [
+	"font_display.ttf", "BarlowCondensed-SemiBold.ttf", "Barlow-SemiBold.ttf"
+]
 const BODY_CANDIDATES := ["font_body.ttf", "Barlow-Regular.ttf", "Inter-Regular.ttf"]
 const BOLD_CANDIDATES := ["font_body_bold.ttf", "Barlow-Bold.ttf", "Inter-Bold.ttf"]
 
@@ -108,9 +110,24 @@ static func build() -> Theme:
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
 		if not t.has_stylebox(state, "Button"):
 			t.set_stylebox(state, "Button", t.get_stylebox("normal", "Button"))
-	t.set_color("font_color", "Button", Color(0.92, 0.93, 0.95))
-	t.set_color("font_hover_color", "Button", Color(1, 1, 1))
-	t.set_color("font_pressed_color", "Button", Color(0.8, 0.85, 0.95))
+	if btn_h:
+		# keyboard/gamepad focus: the hover sprite tinted amber so the selected entry is obvious
+		var focus := StyleBoxTexture.new()
+		focus.texture = btn_h
+		focus.set_texture_margin_all(12)
+		focus.set_content_margin_all(12)
+		focus.modulate_color = Color(1.0, 0.78, 0.45)
+		t.set_stylebox("focus", "Button", focus)
+	# the button sprites are light silver, so the label has to be dark to stay readable
+	if btn_n:
+		t.set_color("font_color", "Button", Color(0.07, 0.08, 0.1))
+		t.set_color("font_hover_color", "Button", Color(0.02, 0.03, 0.05))
+		t.set_color("font_pressed_color", "Button", Color(0.15, 0.17, 0.22))
+		t.set_color("font_focus_color", "Button", Color(0.02, 0.03, 0.05))
+	else:
+		t.set_color("font_color", "Button", Color(0.92, 0.93, 0.95))
+		t.set_color("font_hover_color", "Button", Color(1, 1, 1))
+		t.set_color("font_pressed_color", "Button", Color(0.8, 0.85, 0.95))
 	t.set_font_size("font_size", "Button", 24)
 	if display:
 		t.set_font("font", "Button", display)

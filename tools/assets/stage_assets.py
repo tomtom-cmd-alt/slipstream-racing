@@ -203,7 +203,7 @@ def main() -> int:
             mode = 0 if is_hdr else 1
             text = TEXTURE_IMPORT.format(src=res, base=base, hash=h, mode=mode,
                                          normal_map=1 if is_normal else 0,
-                                         hdr=1 if is_hdr else 0)
+                                         hdr=0)  # RGBA16F: RGB9E5 is unsupported on the software Vulkan driver and on WebGL2
             (p.parent / (p.name + ".import")).write_text(text, encoding="utf-8")
         elif suffix == ".ogg":
             text = AUDIO_IMPORT.format(src=res, base=base, hash=h, uid=stable_uid(res),

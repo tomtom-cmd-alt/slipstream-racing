@@ -74,6 +74,41 @@
    ]
   },
   {
+   "name": "Charlotte Baglioni",
+   "assets": [
+    {
+     "name": "Leafy Grass — albedo.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_diff_1k.jpg"
+    },
+    {
+     "name": "Leafy Grass — normal (OpenGL)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_nor_gl_1k.jpg"
+    },
+    {
+     "name": "Leafy Grass — ORM (AO/Roughness/Metal packed)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_rough_1k.jpg"
+    },
+    {
+     "name": "Leafy Grass — AO (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_ao_1k.jpg"
+    },
+    {
+     "name": "Leafy Grass — Roughness (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_rough_1k.jpg"
+    }
+   ]
+  },
+  {
    "name": "Dario Barresi",
    "assets": [
     {

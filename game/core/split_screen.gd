@@ -103,8 +103,8 @@ func _attach(container: SubViewportContainer, player: Dictionary) -> void:
 	viewports.append(vp)
 	var rig := CameraRig.new()
 	rig.name = "CameraRig_" + str(player.get("player_index", 0))
-	rig.camera.current = true
 	vp.add_child(rig)
+	rig.camera.current = true
 	rigs.append(rig)
 
 

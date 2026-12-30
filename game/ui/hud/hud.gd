@@ -20,6 +20,7 @@ var _lap: Label
 var _cur_time: Label
 var _last_time: Label
 var _best_time: Label
+var _standings_key := ""
 var _standings: VBoxContainer
 var _center: Label
 var _sub: Label
@@ -373,22 +374,27 @@ func update_hud(delta: float) -> void:
 		clock_text = App.format_time(race.race_clock)
 	_clock.text = clock_text
 	_weather_label.text = "%s  •  %s" % [race.track.display_name, _weather_name()]
-	# standings (compact: top 5 only)
+	# standings (compact: top 5 only) — rebuilt only when the order/elimination state changes
 	var order := race.entrants.duplicate()
 	order.sort_custom(func(a, b): return a.position < b.position)
-	while _standings.get_child_count() > 0:
-		_standings.get_child(0).queue_free()
 	var n := 5 if compact else 8
+	var key := ""
 	for i in mini(n, order.size()):
-		var e: RaceManager.Entrant = order[i]
-		var l := Label.new()
-		l.text = "%2d  %s" % [e.position, e.driver]
-		l.theme_type_variation = "BoldLabel" if e.is_player else "MutedLabel"
-		l.add_theme_font_size_override("font_size", 16 if compact else 18)
-		l.modulate = Color(1, 0.85, 0.3) if e.is_player else Color.WHITE
-		if e.eliminated:
-			l.modulate = Color(0.6, 0.3, 0.3)
-		_standings.add_child(l)
+		key += "%d:%s:%d;" % [order[i].position, order[i].driver, 1 if order[i].eliminated else 0]
+	if key != _standings_key:
+		_standings_key = key
+		for c in _standings.get_children():
+			c.queue_free()
+		for i in mini(n, order.size()):
+			var e: RaceManager.Entrant = order[i]
+			var l := Label.new()
+			l.text = "%2d  %s" % [e.position, e.driver]
+			l.theme_type_variation = "BoldLabel" if e.is_player else "MutedLabel"
+			l.add_theme_font_size_override("font_size", 16 if compact else 18)
+			l.modulate = Color(1, 0.85, 0.3) if e.is_player else Color.WHITE
+			if e.eliminated:
+				l.modulate = Color(0.6, 0.3, 0.3)
+			_standings.add_child(l)
 	# minimap markers
 	var sc: float = _minimap.get_meta("scale", 1.0)
 	var mn: Vector2 = _minimap.get_meta("min", Vector2.ZERO)

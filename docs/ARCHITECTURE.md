@@ -22,8 +22,11 @@ data/tracks/raw/ cached OSM / elevation responses (committed for reproducibility
 ```
 
 `game/assets/` and `game/.godot/` are **build artefacts** (git-ignored). They are created
-by `tools/assets/stage_assets.py` (copy + write `.import` files) and `godot --headless
---import`.
+by `tools/assets/stage_assets.py` (copy + write `.import` files) and a two-pass
+`godot --headless --import` with `tools/assets/fix_extracted_imports.py` in between (textures
+that the glTF importer extracts from the car/prop GLBs are downscaled to the texel budget and
+re-imported as lossy WebP; the standalone texture sets are staged with the same settings by
+`stage_assets.py`, HDRIs stay lossless).
 
 ## 2. Asset manifest schema (`tools/assets/manifest.json`)
 
@@ -105,8 +108,12 @@ Each track is written to `game/data/tracks/<id>/`:
     "geo_bounds": [[lat,lon],[lat,lon]]
   }
   ```
-* `track.glb` — meshes named `Road`, `Kerb`, `Runoff`, `Terrain`, `Walls` with PBR
-  materials whose textures are relative URIs into `../../../assets/textures/<set>/…`.
+* `track.glb` — meshes named `Road`, `Kerb`, `Grass`, `Sand`, `Walls`, `PitLane`, `Terrain`
+  (the names are listed in `track.json#glb_meshes`) with PBR materials whose textures are
+  relative URIs into `../../../assets/textures/<set>/…` (Poly Haven sets: `asphalt_02`,
+  `gravel_concrete`, `brown_mud_leaves_01`, `gravelly_sand`, …; `albedo`/`orm`/`normal`).
+  `game/core/track.gd` maps mesh names to surfaces (`road`, `kerb`, `grass`, `sand`, `wall`,
+  `pit`) for the per-wheel grip and particle logic.
 * Raw OSM XML/JSON and elevation rasters are cached in `data/tracks/raw/<id>/`.
 
 `tools/trackgen/tracks.json` lists the real circuits (OSM ids, names, raceway
@@ -147,8 +154,8 @@ game/shaders/ sky_clouds.gdshader  road_wet.gdshader  car_paint.gdshader  rain_r
 game/world/  RaceWorld.tscn  Environment presets (game/data/weather/*.tres)
 game/ui/     screens/*.tscn+gd  hud/HUD.tscn  theme/  (fonts + panel textures from assets/ui)
 game/data/   campaign.json car_classes.json weather_presets.json tracks/<id>/… credits.json
-game/tests/  run_tests.gd test_*.gd  campaign_playthrough.gd  (headless, exit code ≠ 0 on failure)
-game/tools/  screenshot_tour.gd  perf_capture.gd  export_web.gd
+game/tests/  TestRunner.tscn run_tests.gd test_core.gd test_campaign_playthrough.gd test_physics_smoke.gd
+game/tools/  screenshot_tour.gd (ScreenshotTour.tscn)  perf_capture.gd (PerfCapture.tscn)  dev/tune_physics.gd
 ```
 
 ### Race session flow
@@ -183,8 +190,10 @@ each prop field sets `MultiMeshInstance3D.lod_bias` and `visible_instance_count`
 
 ### Controller support
 
-`InputManager` maps `Input.get_joy_type(device)` (`JOY_TYPE_XBOX`, `JOY_TYPE_PLAYSTATION`,
-`JOY_TYPE_NINTENDO`, else `JOY_TYPE_GENERIC`) to the glyph folder; hot-plug via
+`InputManager` derives the device family from `Input.get_joy_info(device)` (vendor id and
+name; Godot 4.7 has no `Input.get_joy_type`) → `xbox`, `playstation`, `nintendo`, else
+`generic`, and picks the glyph folder accordingly (only the Xbox/generic sets exist as
+assets — see `docs/BLOCKERS.md`); hot-plug via
 `Input.joy_connection_changed`; rumble via `Input.start_joy_vibration`; deadzone and
 trigger curves are per-device settings saved in the profile; bindings are remappable in
 Settings → Controls and validated on the Controller Test screen (live axes/buttons).
@@ -194,7 +203,11 @@ Settings → Controls and validated on the Controller Test screen (live axes/but
 * `python3 tools/assets/fetch_assets.py [--rebuild]` → `assets/`.
 * `python3 tools/trackgen/build_track.py --all` → `game/data/tracks/<id>/`.
 * `python3 tools/assets/stage_assets.py` → `game/assets/` + `.import` files.
-* `godot --headless --path game --import` then `--script res://tests/run_tests.gd`.
+* `godot --headless --path game --import` → `python3 tools/assets/fix_extracted_imports.py`
+  (`--max-cars 1024` for the web profile) → `godot --headless --path game --import`.
+* `godot --headless --path game res://tests/TestRunner.tscn` (a `--script` SceneTree script
+  cannot resolve the autoloads, so the suite runs through a scene).
+* `tools/build.sh [all|windows|web]` runs the whole chain locally.
 * `godot --headless --path game --export-release "Windows Desktop" build/windows/Slipstream.exe`.
 * `godot --headless --path game --export-release "Web" build/web/index.html`.
 * `ci.yml`: `lint` (gdlint/gdformat via `gdtoolkit`), `validate-assets`, `test` (headless
@@ -212,3 +225,18 @@ driver (lavapipe); the capture script records the exact feature toggles active i
 and are labelled with the renderer and the fact that the capture machine has no GPU;
 hardware frame-budget claims are therefore marked **unverified on real hardware** until
 measured on one.
+
+## 8. Performance budgets (design targets)
+
+| Scenario | Target | Settings |
+|---|---|---|
+| Single player, 1080p | 60 fps | high preset, TAA, 12 cars, all effects on |
+| Splitscreen 2-up, 1080p | 60 fps | high preset, MSAA 4× + FXAA |
+| Splitscreen 3–4-up, 1080p | 60 fps | per-viewport `scaling_3d_scale` 0.8, MSAA 2× |
+| Web (WebGL 2.0) | 30 fps at 720p | compatibility renderer, reduced effects (see RENDERING.md) |
+
+Reference hardware: a mid-range discrete GPU (GTX 1660 / RX 5600 class) with a 4-core CPU.
+Per-frame budgets: ≤ 2 500 draw calls, ≤ 3 M triangles, ≤ 256 MB of per-frame CPU
+allocation. Draw-call and primitive counts are recorded by `game/tools/perf_capture.gd` and
+stored with each capture; frame **times** measured on the software rasteriser are labelled as
+such and are not evidence that the targets are met.

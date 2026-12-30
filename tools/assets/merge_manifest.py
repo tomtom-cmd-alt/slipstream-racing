@@ -29,6 +29,11 @@ def main() -> int:
         data = json.loads(part.read_text(encoding="utf-8"))
         for entry in data.get("assets", []):
             missing = [k for k in REQUIRED if k not in entry or entry[k] in (None, "")]
+            # a new entry may carry an empty sha256: fetch_assets.py downloads it and fills the
+            # hash in (the merged manifest.json is written back by the fetch)
+            if missing == ["sha256"] and isinstance(entry.get("fetch"), dict):
+                print(f"pending: {part.name}:{entry.get('id')} (sha256 filled in by fetch_assets.py)")
+                missing = []
             if missing:
                 print(f"error: {part.name}:{entry.get('id')} missing {missing}", file=sys.stderr)
                 return 1

@@ -44,11 +44,10 @@ func build(settings: Dictionary) -> WorldEnvironment:
 	environment.tonemap_exposure = 1.0
 	environment.tonemap_white = 4.0
 	camera_attributes.exposure_multiplier = 1.0
-	camera_attributes.auto_exposure_enabled = true
-	camera_attributes.auto_exposure_min_sensitivity = 11.0 if high else 12.0
-	camera_attributes.auto_exposure_max_sensitivity = 15.0 if high else 14.5
-	camera_attributes.auto_exposure_scale = 0.4
-	camera_attributes.auto_exposure_speed = 0.5
+	# No auto exposure: the exposure is art-directed per weather preset (weather_presets.json
+	# "exposure", e.g. 2.2 at night) so the image does not pump between frames, and because the
+	# luminance adaptation measured on the software rasteriser blew every frame out to white.
+	camera_attributes.auto_exposure_enabled = false
 
 	# --- glow / bloom ------------------------------------------------------------------
 	environment.glow_enabled = bool(settings.get("bloom", true)) and not web
@@ -109,7 +108,8 @@ func build(settings: Dictionary) -> WorldEnvironment:
 	environment.fog_density = 0.0008
 	environment.fog_light_color = Color(0.78, 0.82, 0.9)
 	environment.fog_light_energy = 1.0
-	environment.fog_sky_affect = 1.0
+	# 0.2: depth fog only hazes the horizon — at 1.0 it replaces the whole sky with the fog colour
+	environment.fog_sky_affect = 0.2
 	environment.fog_height = 0.0
 	environment.fog_height_density = 0.0
 

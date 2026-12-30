@@ -48,6 +48,7 @@ MU = 0.9                  # friction limit used for the friction-limited corner 
 V_MAX = 85.0              # m/s (~306 km/h) cap on the friction-limited speed
 BANK_MAX_DEG = 10.0
 TILE_ROAD, TILE_KERB, TILE_GROUND, TILE_WALL = 6.0, 1.0, 8.0, 4.0   # metres per texture tile (art direction §4)
+GRASS_TINT = [0.68, 0.92, 0.52, 1.0]                               # material tint over the grass albedo scan
 PIT_W = 10.0
 MATERIALS = {k: v for k, v in load_catalog()["materials"].items() if not k.startswith("_")}
 PROP_IDS = ["barrier_concrete", "barrier_chainlink", "cone_traffic", "tire_stack", "tree_fir_01", "tree_pine_01",
@@ -526,11 +527,13 @@ def build(t: dict, force: bool = False) -> dict:
     materials = {
         "Road": Material("Road", MATERIALS["Road"]),
         "Kerb": Material("Kerb", MATERIALS["Kerb"], vertex_colors=True),
-        "Grass": Material("Grass", MATERIALS["Grass"], double_sided=True),
+        # the leafy_grass scan is an olive/khaki meadow; a material tint (not a texture edit)
+        # pulls the run-off and terrain towards a mown circuit green (art direction §4)
+        "Grass": Material("Grass", MATERIALS["Grass"], base_color_factor=GRASS_TINT, double_sided=True),
         "Sand": Material("Sand", MATERIALS["Sand"], double_sided=True),
         "Walls": Material("Walls", MATERIALS["Walls"], double_sided=True),
         "PitLane": Material("PitLane", MATERIALS["PitLane"]),
-        "Terrain": Material("Terrain", MATERIALS["Terrain"]),
+        "Terrain": Material("Terrain", MATERIALS["Terrain"], base_color_factor=GRASS_TINT),
     }
     glb_path = odir / "track.glb"
     glb_summary = write_glb(glb_path, [(m, materials[m.name]) for m in meshes if len(m.positions) and len(m.indices)])

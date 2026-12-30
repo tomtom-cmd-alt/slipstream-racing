@@ -15,6 +15,7 @@ const NOTE := (
 var out_dir := "../docs/verification"
 var settle := 8
 var only := ""
+var only_shot := ""
 var manifest: Array = []
 var _rng := RandomNumberGenerator.new()
 var _shot_index := 0
@@ -34,6 +35,15 @@ func _ready() -> void:
 			settle = int(a.trim_prefix("--settle="))
 		elif a.begins_with("--only="):
 			only = a.trim_prefix("--only=")
+		elif a.begins_with("--shot="):
+			# capture a single named screenshot of the group (fast iteration)
+			only_shot = a.trim_prefix("--shot=")
+		elif a.begins_with("--set="):
+			# diagnostic/verification override of profile settings, e.g. --set=volumetric_fog=false
+			for kv in a.trim_prefix("--set=").split(","):
+				var parts := kv.split("=")
+				if parts.size() == 2:
+					SaveSystem.settings()[parts[0]] = parts[1] == "true"
 		i += 1
 	_rng.seed = 20261230
 	DirAccess.make_dir_recursive_absolute(
@@ -62,6 +72,8 @@ func _frames(n: int) -> void:
 
 
 func _shot(name: String, meta: Dictionary = {}) -> void:
+	if only_shot != "" and name != only_shot:
+		return
 	await RenderingServer.frame_post_draw
 	var img := get_viewport().get_texture().get_image()
 	var path := "%s/%s.png" % [out_dir, name]
@@ -87,7 +99,21 @@ func _shot(name: String, meta: Dictionary = {}) -> void:
 
 
 func _write_manifest() -> void:
-	var f := FileAccess.open("%s/manifest.json" % out_dir, FileAccess.WRITE)
+	# groups may be captured by separate processes (--only=...): merge with the existing
+	# manifest by file name so a partial run never drops the other groups' entries
+	var path := "%s/manifest.json" % out_dir
+	var merged := {}
+	if FileAccess.file_exists(path):
+		var old := JSON.new()
+		if old.parse(FileAccess.get_file_as_string(path)) == OK and old.data is Dictionary:
+			for e in (old.data as Dictionary).get("screenshots", []):
+				if e is Dictionary and e.has("file"):
+					merged[String(e["file"])] = e
+	for e in manifest:
+		merged[String(e.get("file", ""))] = e
+	var shots: Array = merged.values()
+	shots.sort_custom(func(a, b): return String(a.get("file", "")) < String(b.get("file", "")))
+	var f := FileAccess.open(path, FileAccess.WRITE)
 	f.store_string(
 		JSON.stringify(
 			{
@@ -96,7 +122,7 @@ func _write_manifest() -> void:
 				"renderer": RenderingServer.get_current_rendering_method(),
 				"adapter": RenderingServer.get_video_adapter_name(),
 				"note": NOTE,
-				"screenshots": manifest
+				"screenshots": shots
 			},
 			"  "
 		)

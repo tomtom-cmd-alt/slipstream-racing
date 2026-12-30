@@ -77,7 +77,9 @@ def write_glb(path: Path, meshes: list[tuple[Mesh, Material]], texture_rel_prefi
                 "occlusionTexture": {"index": tex_index(m.texture_set, "orm")},
                 "doubleSided": m.double_sided,
             }
-            if m.vertex_colors:
+            # baseColorFactor multiplies the albedo texture: always emitted for vertex-coloured
+            # materials (kerbs) or when a material tint is set (grass)
+            if m.vertex_colors or m.base_color_factor != [1.0, 1.0, 1.0, 1.0]:
                 mat["pbrMetallicRoughness"]["baseColorFactor"] = m.base_color_factor
             mat_index[m.name] = len(materials)
             materials.append(mat)

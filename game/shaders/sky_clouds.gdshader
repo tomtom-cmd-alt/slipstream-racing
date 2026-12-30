@@ -89,7 +89,9 @@ void sky() {
 				float light = exp(-sun_d * 1.8);
 				vec3 lit = mix(shadow_tint, cloud_tint, light) * (0.45 + 0.55 * max(LIGHT0_ENERGY, 0.0)) * (0.7 + 0.3 * phase);
 				lit = mix(lit, lit * 0.25 + vec3(0.02, 0.025, 0.04), night);
-				float a = 1.0 - exp(-d * step_len * 0.0021);
+				// extinction per metre: 0.0005 keeps broken cloud (coverage 0.38) translucent so the
+				// HDRI blue shows through, while overcast presets (coverage ≥ 0.9) still close the sky
+				float a = 1.0 - exp(-d * step_len * 0.0005);
 				acc += T * a * lit;
 				T *= (1.0 - a);
 				if (T < 0.02) {

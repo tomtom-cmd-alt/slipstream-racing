@@ -5511,6 +5511,150 @@
       }
     },
     {
+      "id": "texture_leafy_grass_albedo",
+      "type": "texture",
+      "file": "assets/textures/leafy_grass/albedo.jpg",
+      "name": "Leafy Grass — albedo.jpg",
+      "author": "Charlotte Baglioni",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_diff_1k.jpg",
+      "license": "CC0-1.0",
+      "license_file": "licenses/PolyHaven-CC0.txt",
+      "downloaded_at": "2026-12-30T13:40:00Z",
+      "sha256": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a",
+      "attribution_required": false,
+      "fetch": {
+        "method": "direct"
+      },
+      "extra": {
+        "set_id": "leafy_grass",
+        "map": "Diffuse",
+        "resolution": 1024,
+        "physical_size_mm": [
+          2000.0,
+          2000.0
+        ],
+        "polyhaven_md5": "0dbc071e91d6905edfcfbe8eb785a1ab",
+        "polyhaven_bytes": 1195394,
+        "note": "byte-identical copy of the Poly Haven 1k JPG"
+      }
+    },
+    {
+      "id": "texture_leafy_grass_normal",
+      "type": "texture",
+      "file": "assets/textures/leafy_grass/normal.jpg",
+      "name": "Leafy Grass — normal (OpenGL)",
+      "author": "Charlotte Baglioni",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_nor_gl_1k.jpg",
+      "license": "CC0-1.0",
+      "license_file": "licenses/PolyHaven-CC0.txt",
+      "downloaded_at": "2026-12-30T13:40:00Z",
+      "sha256": "832328216adc0a7e1f70a31d5ee48c9ab7f2152d83816122736cf42ac4b2ebd6",
+      "attribution_required": false,
+      "fetch": {
+        "method": "direct"
+      },
+      "extra": {
+        "set_id": "leafy_grass",
+        "map": "Normal (OpenGL)",
+        "resolution": 1024,
+        "physical_size_mm": [
+          2000.0,
+          2000.0
+        ],
+        "polyhaven_md5": "8279e096e204ea326d57a318869f99df",
+        "polyhaven_bytes": 1466049,
+        "note": "byte-identical copy of the Poly Haven 1k JPG"
+      }
+    },
+    {
+      "id": "texture_leafy_grass_orm",
+      "type": "texture",
+      "file": "assets/textures/leafy_grass/orm.jpg",
+      "name": "Leafy Grass — ORM (AO/Roughness/Metal packed)",
+      "author": "Charlotte Baglioni",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_rough_1k.jpg",
+      "license": "CC0-1.0",
+      "license_file": "licenses/PolyHaven-CC0.txt",
+      "downloaded_at": "2026-12-30T13:40:00Z",
+      "sha256": "de6aa2886f852df0e48a0cb459541f6bdff4d891b2cec522fac4169362560e50",
+      "attribution_required": false,
+      "fetch": {
+        "method": "repack",
+        "inputs": [
+          "assets/textures/leafy_grass/source/leafy_grass_ao_1k.jpg",
+          "assets/textures/leafy_grass/source/leafy_grass_rough_1k.jpg"
+        ],
+        "packer": "tools/assets/pack_orm.py",
+        "note": "R = AO, G = Roughness, B = 0 (non-metal): channel repack of the two downloaded 1k JPGs, JPEG q90 4:4:4"
+      },
+      "extra": {
+        "set_id": "leafy_grass",
+        "map": "ORM",
+        "channels": {
+          "r": "AO",
+          "g": "Roughness",
+          "b": "Metalness (0)"
+        },
+        "resolution": 1024
+      }
+    },
+    {
+      "id": "texture_leafy_grass_source_ao",
+      "type": "texture",
+      "file": "assets/textures/leafy_grass/source/leafy_grass_ao_1k.jpg",
+      "name": "Leafy Grass — AO (Poly Haven source map)",
+      "author": "Charlotte Baglioni",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_ao_1k.jpg",
+      "license": "CC0-1.0",
+      "license_file": "licenses/PolyHaven-CC0.txt",
+      "downloaded_at": "2026-12-30T13:40:00Z",
+      "sha256": "0a53eeb9a89531b5d2ceb42f5d86f320396612844dc376c8f0d6d93d6e14cefa",
+      "attribution_required": false,
+      "fetch": {
+        "method": "direct"
+      },
+      "extra": {
+        "set_id": "leafy_grass",
+        "map": "AO",
+        "resolution": 1024,
+        "physical_size_mm": [
+          2000.0,
+          2000.0
+        ],
+        "polyhaven_md5": "c9d0077eefe28c5b18cf2fe78e945abb",
+        "polyhaven_bytes": 1056302,
+        "note": "byte-identical copy of the Poly Haven 1k JPG"
+      }
+    },
+    {
+      "id": "texture_leafy_grass_source_rough",
+      "type": "texture",
+      "file": "assets/textures/leafy_grass/source/leafy_grass_rough_1k.jpg",
+      "name": "Leafy Grass — Roughness (Poly Haven source map)",
+      "author": "Charlotte Baglioni",
+      "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_rough_1k.jpg",
+      "license": "CC0-1.0",
+      "license_file": "licenses/PolyHaven-CC0.txt",
+      "downloaded_at": "2026-12-30T13:40:00Z",
+      "sha256": "0c2a1d91aacb8e54a496051b59854e51e456fe858abeade778e308359ef16463",
+      "attribution_required": false,
+      "fetch": {
+        "method": "direct"
+      },
+      "extra": {
+        "set_id": "leafy_grass",
+        "map": "Roughness",
+        "resolution": 1024,
+        "physical_size_mm": [
+          2000.0,
+          2000.0
+        ],
+        "polyhaven_md5": "05f6bb1383e12b327727d313c5899cf2",
+        "polyhaven_bytes": 511385,
+        "note": "byte-identical copy of the Poly Haven 1k JPG"
+      }
+    },
+    {
       "id": "texture_puddle_mask",
       "type": "texture",
       "file": "assets/textures/puddle_mask/puddle.jpg",

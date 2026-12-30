@@ -65,6 +65,16 @@ Circuit geometry is derived from [OpenStreetMap](https://www.openstreetmap.org/)
 | Traffic Cone (Calinou, OpenGameArt) | 3D models | CC0-1.0 | [link](https://opengameart.org/sites/default/files/cone01.zip) | `assets/models/props/cone_traffic/cone_traffic.glb` |
 | Traffic Cone (Calinou, OpenGameArt) — LOD1 | 3D models | CC0-1.0 | [link](https://opengameart.org/sites/default/files/cone01.zip) | `assets/models/props/cone_traffic/cone_traffic_lod1.glb` |
 
+### Charlotte Baglioni
+
+| Asset | Type | Licence | Source | File |
+|---|---|---|---|---|
+| Leafy Grass — albedo.jpg | Textures | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_diff_1k.jpg) | `assets/textures/leafy_grass/albedo.jpg` |
+| Leafy Grass — normal (OpenGL) | Textures | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_nor_gl_1k.jpg) | `assets/textures/leafy_grass/normal.jpg` |
+| Leafy Grass — ORM (AO/Roughness/Metal packed) | Textures | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_rough_1k.jpg) | `assets/textures/leafy_grass/orm.jpg` |
+| Leafy Grass — AO (Poly Haven source map) | Textures | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_ao_1k.jpg) | `assets/textures/leafy_grass/source/leafy_grass_ao_1k.jpg` |
+| Leafy Grass — Roughness (Poly Haven source map) | Textures | CC0-1.0 | [link](https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_rough_1k.jpg) | `assets/textures/leafy_grass/source/leafy_grass_rough_1k.jpg` |
+
 ### Dario Barresi
 
 | Asset | Type | Licence | Source | File |

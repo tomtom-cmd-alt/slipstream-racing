@@ -9,7 +9,7 @@ const FX := {
 	"dust": "res://assets/fx/dust.png",
 	"spray": "res://assets/fx/spray.png",
 	"exhaust": "res://assets/fx/exhaust.png",
-	"spark": "res://assets/fx/spark.png",
+	"spark": "res://assets/fx/spark.jpg",
 	"confetti": "res://assets/fx/confetti.png",
 }
 
@@ -116,8 +116,9 @@ func _ready() -> void:
 		0.05,
 		0.9
 	)
-	sparks.one_shot = true
-	sparks.explosiveness = 1.0
+	if sparks:
+		sparks.one_shot = true
+		sparks.explosiveness = 1.0
 	confetti = _emitter(
 		"confetti",
 		180,
@@ -134,9 +135,10 @@ func _ready() -> void:
 		0.02,
 		0.9
 	)
-	confetti.one_shot = true
-	confetti.explosiveness = 0.6
-	confetti.emitting = false
+	if confetti:
+		confetti.one_shot = true
+		confetti.explosiveness = 0.6
+		confetti.emitting = false
 
 
 func _emitter(

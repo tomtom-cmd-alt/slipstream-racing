@@ -86,6 +86,7 @@ static func create(car_id: String) -> Car:
 			var rel := _relative(mesh_node, inst)
 			# the wheel mesh spins with the physics wheel; keep only its rotation offset
 			mesh_node.get_parent().remove_child(mesh_node)
+			mesh_node.owner = null
 			var spin_fix := float(spec.get("wheel_mesh_roll_deg", 0.0))
 			mesh_node.transform = Transform3D(
 				Basis(Vector3(1, 0, 0), deg_to_rad(spin_fix)), Vector3.ZERO

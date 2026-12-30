@@ -30,7 +30,8 @@ func setup(car: Car, engine: bool) -> void:
 			p3.attenuation_model = AudioStreamPlayer3D.ATTENUATION_INVERSE_DISTANCE
 		_engine.stream = stream
 		add_child(_engine)
-		_engine.play()
+		# autoplay: the car is assembled before it enters the tree, play() would be rejected
+		_engine.autoplay = true
 	else:
 		_squeal = _make_3d(car, "res://assets/audio/tires/squeal.ogg", 5.0)
 		_surface = _make_3d(car, "res://assets/audio/tires/road_noise.ogg", 4.0)
@@ -46,7 +47,7 @@ func _make_3d(car: Car, path: String, unit_size: float) -> Node:
 	p.bus = "SFX"
 	add_child(p)
 	p.volume_db = -60.0
-	p.play()
+	p.autoplay = true  # node is not inside the tree yet, play() would be rejected
 	return p
 
 

@@ -9,15 +9,15 @@ Generated from `tools/assets/manifest.json`. Sizes are the committed file sizes.
 | HDR environments | 4 | 5.2 MB |
 | 3D models | 56 | 224.2 MB |
 | Music | 6 | 22.3 MB |
-| Textures | 72 | 48.5 MB |
+| Textures | 77 | 53.4 MB |
 | UI art | 71 | 0.4 MB |
-| **Total** | **235** | **302.3 MB** |
+| **Total** | **240** | **307.2 MB** |
 
 ## Sources
 
 | Host | Assets |
 |---|---|
-| dl.polyhaven.org | 92 |
+| dl.polyhaven.org | 97 |
 | opengameart.org | 89 |
 | raw.githubusercontent.com | 35 |
 | freesound.org | 12 |
@@ -31,7 +31,7 @@ Generated from `tools/assets/manifest.json`. Sizes are the committed file sizes.
 | CC-BY-3.0 | 4 |
 | CC-BY-4.0 | 16 |
 | CC-BY-SA-4.0 | 2 |
-| CC0-1.0 | 200 |
+| CC0-1.0 | 205 |
 | MIT | 10 |
 | OFL-1.1 | 3 |
 
@@ -177,6 +177,11 @@ Generated from `tools/assets/manifest.json`. Sizes are the committed file sizes.
 | `texture_gravelly_sand_source_displacement` | texture | Dario Barresi | CC0-1.0 |
 | `texture_gravelly_sand_source_nor_gl` | texture | Dario Barresi | CC0-1.0 |
 | `texture_gravelly_sand_source_rough` | texture | Dario Barresi | CC0-1.0 |
+| `texture_leafy_grass_albedo` | texture | Charlotte Baglioni | CC0-1.0 |
+| `texture_leafy_grass_normal` | texture | Charlotte Baglioni | CC0-1.0 |
+| `texture_leafy_grass_orm` | texture | Charlotte Baglioni | CC0-1.0 |
+| `texture_leafy_grass_source_ao` | texture | Charlotte Baglioni | CC0-1.0 |
+| `texture_leafy_grass_source_rough` | texture | Charlotte Baglioni | CC0-1.0 |
 | `texture_puddle_mask` | texture | Rob Tuytel | CC0-1.0 |
 | `tire_stack` | model | MP | CC0-1.0 |
 | `tire_stack_lod1` | model | MP | CC0-1.0 |

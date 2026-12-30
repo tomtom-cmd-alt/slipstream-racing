@@ -1,13 +1,268 @@
 {
   "_comment": "Weather presets. Values are lerped by WeatherController over `transition_s`. `sky` = assets/hdri/<id>.hdr, rain/wetness 0..1, fog_density = Environment.fog_density, volumetric_density = Environment.volumetric_fog_density.",
   "presets": {
-    "clear":      {"sky": "sky_clear",     "sun_energy": 1.55, "sun_color": [1.0, 0.96, 0.90], "ambient_energy": 1.0, "cloud_coverage": 0.38, "cloud_density": 0.65, "hdri_strength": 1.0, "cloud_tint": [1.0, 0.99, 0.97], "shadow_tint": [0.48, 0.50, 0.56], "fog_density": 0.0006, "volumetric_density": 0.004, "rain": 0.0, "wetness": 0.0, "wind": 0.25, "horizon_fog": 0.08, "fog_color": [0.72, 0.76, 0.84], "exposure": 1.0, "anisotropy": 0.6},
-    "overcast":   {"sky": "sky_overcast",  "sun_energy": 0.55, "sun_color": [0.9, 0.92, 0.96],  "ambient_energy": 0.9, "cloud_coverage": 0.92, "cloud_density": 1.3, "hdri_strength": 0.9, "cloud_tint": [0.86, 0.87, 0.9], "shadow_tint": [0.38, 0.40, 0.45], "fog_density": 0.0016, "volumetric_density": 0.012, "rain": 0.0, "wetness": 0.25, "wind": 0.5, "horizon_fog": 0.3, "fog_color": [0.68, 0.70, 0.75], "exposure": 1.08, "anisotropy": 0.4},
-    "rain":       {"sky": "sky_overcast",  "sun_energy": 0.42, "sun_color": [0.86, 0.89, 0.95], "ambient_energy": 0.8, "cloud_coverage": 0.97, "cloud_density": 1.6, "hdri_strength": 0.75, "cloud_tint": [0.7, 0.72, 0.77], "shadow_tint": [0.3, 0.32, 0.37], "fog_density": 0.0024, "volumetric_density": 0.022, "rain": 0.65, "wetness": 0.85, "wind": 0.7, "horizon_fog": 0.45, "fog_color": [0.6, 0.63, 0.69], "exposure": 1.15, "anisotropy": 0.35},
-    "storm":      {"sky": "sky_overcast",  "sun_energy": 0.3,  "sun_color": [0.8, 0.84, 0.92],  "ambient_energy": 0.65, "cloud_coverage": 1.0, "cloud_density": 2.0, "hdri_strength": 0.5, "cloud_tint": [0.5, 0.52, 0.58], "shadow_tint": [0.2, 0.22, 0.27], "fog_density": 0.0035, "volumetric_density": 0.034, "rain": 1.0, "wetness": 1.0, "wind": 1.0, "horizon_fog": 0.6, "fog_color": [0.45, 0.48, 0.54], "exposure": 1.25, "anisotropy": 0.3},
-    "fog":        {"sky": "sky_overcast",  "sun_energy": 0.35, "sun_color": [0.9, 0.9, 0.92],   "ambient_energy": 0.75, "cloud_coverage": 0.7, "cloud_density": 0.9, "hdri_strength": 0.6, "cloud_tint": [0.85, 0.86, 0.88], "shadow_tint": [0.6, 0.6, 0.62], "fog_density": 0.02, "volumetric_density": 0.07, "rain": 0.0, "wetness": 0.5, "wind": 0.1, "horizon_fog": 1.0, "fog_color": [0.78, 0.8, 0.83], "exposure": 1.1, "anisotropy": 0.2},
-    "goldenhour": {"sky": "sky_golden",    "sun_energy": 1.3,  "sun_color": [1.0, 0.72, 0.45], "ambient_energy": 0.85, "cloud_coverage": 0.5, "cloud_density": 0.8, "hdri_strength": 1.0, "cloud_tint": [1.0, 0.78, 0.6], "shadow_tint": [0.4, 0.35, 0.42], "fog_density": 0.0012, "volumetric_density": 0.012, "rain": 0.0, "wetness": 0.1, "wind": 0.3, "horizon_fog": 0.3, "fog_color": [0.9, 0.7, 0.55], "exposure": 1.05, "anisotropy": 0.7, "sun_azimuth_offset": 0.0},
-    "night":      {"sky": "sky_night",     "sun_energy": 0.0,  "sun_color": [0.6, 0.7, 1.0],   "ambient_energy": 0.35, "cloud_coverage": 0.45, "cloud_density": 0.7, "hdri_strength": 0.6, "cloud_tint": [0.25, 0.28, 0.36], "shadow_tint": [0.08, 0.09, 0.12], "fog_density": 0.0012, "volumetric_density": 0.01, "rain": 0.0, "wetness": 0.15, "wind": 0.2, "horizon_fog": 0.25, "fog_color": [0.1, 0.12, 0.18], "exposure": 2.2, "anisotropy": 0.5, "sun_elevation_scale": 0.0}
+    "clear": {
+      "sky": "sky_clear",
+      "sun_energy": 1.55,
+      "sun_color": [
+        1.0,
+        0.96,
+        0.9
+      ],
+      "ambient_energy": 1.0,
+      "cloud_coverage": 0.38,
+      "cloud_density": 0.65,
+      "hdri_strength": 1.0,
+      "cloud_tint": [
+        1.0,
+        0.99,
+        0.97
+      ],
+      "shadow_tint": [
+        0.48,
+        0.5,
+        0.56
+      ],
+      "fog_density": 0.0006,
+      "volumetric_density": 0.004,
+      "rain": 0.0,
+      "wetness": 0.0,
+      "wind": 0.25,
+      "horizon_fog": 0.08,
+      "fog_color": [
+        0.72,
+        0.76,
+        0.84
+      ],
+      "exposure": 1.15,
+      "anisotropy": 0.6
+    },
+    "overcast": {
+      "sky": "sky_overcast",
+      "sun_energy": 0.55,
+      "sun_color": [
+        0.9,
+        0.92,
+        0.96
+      ],
+      "ambient_energy": 0.9,
+      "cloud_coverage": 0.92,
+      "cloud_density": 1.3,
+      "hdri_strength": 0.9,
+      "cloud_tint": [
+        0.86,
+        0.87,
+        0.9
+      ],
+      "shadow_tint": [
+        0.38,
+        0.4,
+        0.45
+      ],
+      "fog_density": 0.0016,
+      "volumetric_density": 0.012,
+      "rain": 0.0,
+      "wetness": 0.25,
+      "wind": 0.5,
+      "horizon_fog": 0.3,
+      "fog_color": [
+        0.68,
+        0.7,
+        0.75
+      ],
+      "exposure": 1.08,
+      "anisotropy": 0.4
+    },
+    "rain": {
+      "sky": "sky_overcast",
+      "sun_energy": 0.42,
+      "sun_color": [
+        0.86,
+        0.89,
+        0.95
+      ],
+      "ambient_energy": 0.8,
+      "cloud_coverage": 0.97,
+      "cloud_density": 1.6,
+      "hdri_strength": 0.75,
+      "cloud_tint": [
+        0.7,
+        0.72,
+        0.77
+      ],
+      "shadow_tint": [
+        0.3,
+        0.32,
+        0.37
+      ],
+      "fog_density": 0.0024,
+      "volumetric_density": 0.022,
+      "rain": 0.65,
+      "wetness": 0.85,
+      "wind": 0.7,
+      "horizon_fog": 0.45,
+      "fog_color": [
+        0.6,
+        0.63,
+        0.69
+      ],
+      "exposure": 1.15,
+      "anisotropy": 0.35
+    },
+    "storm": {
+      "sky": "sky_overcast",
+      "sun_energy": 0.3,
+      "sun_color": [
+        0.8,
+        0.84,
+        0.92
+      ],
+      "ambient_energy": 0.65,
+      "cloud_coverage": 1.0,
+      "cloud_density": 2.0,
+      "hdri_strength": 0.5,
+      "cloud_tint": [
+        0.5,
+        0.52,
+        0.58
+      ],
+      "shadow_tint": [
+        0.2,
+        0.22,
+        0.27
+      ],
+      "fog_density": 0.0035,
+      "volumetric_density": 0.034,
+      "rain": 1.0,
+      "wetness": 1.0,
+      "wind": 1.0,
+      "horizon_fog": 0.6,
+      "fog_color": [
+        0.45,
+        0.48,
+        0.54
+      ],
+      "exposure": 1.25,
+      "anisotropy": 0.3
+    },
+    "fog": {
+      "sky": "sky_overcast",
+      "sun_energy": 0.35,
+      "sun_color": [
+        0.9,
+        0.9,
+        0.92
+      ],
+      "ambient_energy": 0.75,
+      "cloud_coverage": 0.7,
+      "cloud_density": 0.9,
+      "hdri_strength": 0.6,
+      "cloud_tint": [
+        0.85,
+        0.86,
+        0.88
+      ],
+      "shadow_tint": [
+        0.6,
+        0.6,
+        0.62
+      ],
+      "fog_density": 0.02,
+      "volumetric_density": 0.07,
+      "rain": 0.0,
+      "wetness": 0.5,
+      "wind": 0.1,
+      "horizon_fog": 1.0,
+      "fog_color": [
+        0.78,
+        0.8,
+        0.83
+      ],
+      "exposure": 1.1,
+      "anisotropy": 0.2
+    },
+    "goldenhour": {
+      "sky": "sky_golden",
+      "sun_energy": 1.3,
+      "sun_color": [
+        1.0,
+        0.72,
+        0.45
+      ],
+      "ambient_energy": 0.85,
+      "cloud_coverage": 0.5,
+      "cloud_density": 0.8,
+      "hdri_strength": 1.0,
+      "cloud_tint": [
+        1.0,
+        0.78,
+        0.6
+      ],
+      "shadow_tint": [
+        0.4,
+        0.35,
+        0.42
+      ],
+      "fog_density": 0.0012,
+      "volumetric_density": 0.012,
+      "rain": 0.0,
+      "wetness": 0.1,
+      "wind": 0.3,
+      "horizon_fog": 0.3,
+      "fog_color": [
+        0.9,
+        0.7,
+        0.55
+      ],
+      "exposure": 1.1,
+      "anisotropy": 0.7,
+      "sun_azimuth_offset": 0.0
+    },
+    "night": {
+      "sky": "sky_night",
+      "sun_energy": 0.0,
+      "sun_color": [
+        0.6,
+        0.7,
+        1.0
+      ],
+      "ambient_energy": 0.35,
+      "cloud_coverage": 0.45,
+      "cloud_density": 0.7,
+      "hdri_strength": 0.6,
+      "cloud_tint": [
+        0.25,
+        0.28,
+        0.36
+      ],
+      "shadow_tint": [
+        0.08,
+        0.09,
+        0.12
+      ],
+      "fog_density": 0.0012,
+      "volumetric_density": 0.01,
+      "rain": 0.0,
+      "wetness": 0.15,
+      "wind": 0.2,
+      "horizon_fog": 0.25,
+      "fog_color": [
+        0.1,
+        0.12,
+        0.18
+      ],
+      "exposure": 2.2,
+      "anisotropy": 0.5,
+      "sun_elevation_scale": 0.0
+    }
   },
-  "suggested_time_of_day": {"clear": 14.0, "overcast": 12.0, "rain": 13.0, "storm": 15.0, "fog": 8.0, "goldenhour": 18.6, "night": 22.0}
+  "suggested_time_of_day": {
+    "clear": 14.0,
+    "overcast": 12.0,
+    "rain": 13.0,
+    "storm": 15.0,
+    "fog": 8.0,
+    "goldenhour": 18.6,
+    "night": 22.0
+  }
 }

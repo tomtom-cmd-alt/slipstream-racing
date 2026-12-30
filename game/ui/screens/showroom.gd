@@ -89,6 +89,11 @@ func show_car(car_id: String) -> void:
 	if car == null:
 		return
 	world.add_child(car)
+	if _track == null:
+		# every showroom view stands on a real circuit (never on an empty sky)
+		load_ground(
+			String(AssetDB.tracks[0].get("id", "")) if not AssetDB.tracks.is_empty() else ""
+		)
 	if _track != null and _track.count > 0:
 		var p := _track.position_at(2)
 		var h := _track.tangent_at(2)

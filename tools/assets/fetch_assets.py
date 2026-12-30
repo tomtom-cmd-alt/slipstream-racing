@@ -231,7 +231,11 @@ def main() -> int:
                 if p.exists():
                     p.unlink()
         changed = False
-        for e in entries:
+        # direct downloads first, repacks second: a repack reads files that other entries download
+        ordered = [e for e in entries if e.get("fetch", {}).get("method") != "repack"] + [
+            e for e in entries if e.get("fetch", {}).get("method") == "repack"
+        ]
+        for e in ordered:
             if not (ROOT / e["file"]).exists() or args.rebuild:
                 fetch_entry(e, args.rebuild)
                 changed = True

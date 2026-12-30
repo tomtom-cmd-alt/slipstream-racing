@@ -42,8 +42,13 @@ func build(p_prop_id: String, spec: Dictionary, instances: Array) -> bool:
 		_transforms.append(Transform3D(Basis(quat).scaled(Vector3(s, s, s)), pos))
 	_near = _make_mm(_lod_near)
 	_far = _make_mm(_lod_far)
-	_near.multimesh.visible_instance_count = 0
-	_far.multimesh.visible_instance_count = 0
+	# visible from the first frame: everything in the far field until the first LOD pass splits it
+	var all := PackedInt32Array()
+	all.resize(_transforms.size())
+	for i in all.size():
+		all[i] = i
+	_apply(_near, PackedInt32Array())
+	_apply(_far, all)
 	custom_aabb = _bounds()
 	return true
 
@@ -113,7 +118,7 @@ func _bounds() -> AABB:
 func update_lod(cameras: Array, force: bool = false) -> void:
 	## Reassign instances between the near and far multimeshes based on camera distances.
 	_ticker += 1
-	if _ticker % 6 != 0 and not force:
+	if _ticker % 6 != 0 and not force and _ticker > 1:
 		return
 	if cameras.is_empty():
 		return
