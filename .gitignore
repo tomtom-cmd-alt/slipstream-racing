@@ -1,0 +1,16 @@
+# Build artefacts
+game/assets/
+game/.godot/
+build/
+dist/
+*.tmp
+__pycache__/
+*.pyc
+.python-venv/
+# Local caches
+.cache/
+tmp/
+# Never commit credentials
+*.token
+token.txt
+.env
