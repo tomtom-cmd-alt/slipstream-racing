@@ -119,7 +119,7 @@
  "bbox_min_y": 0.0,
  "separate_wheel_nodes": [],
  "objects": 1,
- "source_file": "/tmp/ss/dl/oga/x/ggbot_billboard3d/Billboard.obj",
+ "source_file": "/tmp/ss/build_in/sign_start/_extracted_00_billboard3d_v1.1/Billboard.obj",
  "bbox_size_gltf": [
   3.5583,
   4.7884,

@@ -14,8 +14,10 @@ var post_layers: Array[Dictionary] = []
 
 
 static func is_compatibility() -> bool:
-	return RenderingServer.get_current_rendering_method() == "gl_compatibility" \
-			or RenderingServer.get_current_rendering_driver_name() == "opengl3"
+	return (
+		RenderingServer.get_current_rendering_method() == "gl_compatibility"
+		or RenderingServer.get_current_rendering_driver_name() == "opengl3"
+	)
 
 
 func build(settings: Dictionary) -> WorldEnvironment:
@@ -142,9 +144,15 @@ func attach_post(viewport: Viewport, settings: Dictionary) -> CanvasLayer:
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var mat := ShaderMaterial.new()
 	mat.shader = load(POST_SHADER)
-	mat.set_shader_parameter("chromatic_amount", 0.0025 if bool(settings.get("chromatic", true)) else 0.0)
-	mat.set_shader_parameter("grain_amount", 0.045 if bool(settings.get("film_grain", true)) else 0.0)
-	mat.set_shader_parameter("vignette_amount", 0.45 if bool(settings.get("vignette", true)) else 0.0)
+	mat.set_shader_parameter(
+		"chromatic_amount", 0.0025 if bool(settings.get("chromatic", true)) else 0.0
+	)
+	mat.set_shader_parameter(
+		"grain_amount", 0.045 if bool(settings.get("film_grain", true)) else 0.0
+	)
+	mat.set_shader_parameter(
+		"vignette_amount", 0.45 if bool(settings.get("vignette", true)) else 0.0
+	)
 	mat.set_shader_parameter("speed_blur", 0.0)
 	rect.material = mat
 	layer.add_child(rect)
@@ -155,7 +163,9 @@ func attach_post(viewport: Viewport, settings: Dictionary) -> CanvasLayer:
 
 func set_speed_blur(value: float) -> void:
 	for p in post_layers:
-		(p["material"] as ShaderMaterial).set_shader_parameter("speed_blur", clampf(value, 0.0, 1.0))
+		(p["material"] as ShaderMaterial).set_shader_parameter(
+			"speed_blur", clampf(value, 0.0, 1.0)
+		)
 
 
 func apply_aa(viewport: Viewport, settings: Dictionary) -> void:
@@ -164,10 +174,16 @@ func apply_aa(viewport: Viewport, settings: Dictionary) -> void:
 		viewport.set("use_taa_3d", taa)
 	elif "use_taa" in viewport:
 		viewport.set("use_taa", taa)
-	viewport.msaa_3d = Viewport.MSAA_4X if int(settings.get("msaa", 2)) >= 2 else Viewport.MSAA_DISABLED
+	viewport.msaa_3d = (
+		Viewport.MSAA_4X if int(settings.get("msaa", 2)) >= 2 else Viewport.MSAA_DISABLED
+	)
 	if taa:
 		viewport.msaa_3d = Viewport.MSAA_DISABLED
-	viewport.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if bool(settings.get("fxaa", true)) else Viewport.SCREEN_SPACE_AA_DISABLED
+	viewport.screen_space_aa = (
+		Viewport.SCREEN_SPACE_AA_FXAA
+		if bool(settings.get("fxaa", true))
+		else Viewport.SCREEN_SPACE_AA_DISABLED
+	)
 
 
 func set_dof(enabled: bool) -> void:

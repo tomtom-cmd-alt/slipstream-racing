@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import (ATTRIBUTION, M_PER_DEG, VERIFY, get_track, load_catalog, load_tracks,  # noqa: E402
+from common import (ATTRIBUTION, M_PER_DEG, load_catalog, load_tracks,  # noqa: E402
                     out_dir, raw_dir, stable_seed, unproject, utc_now_iso)
 from elevation import Terrarium, open_meteo  # noqa: E402
 from glb import Material, Mesh, write_glb  # noqa: E402
@@ -42,690 +42,12 @@ WALL_INNER = 6.0          # inner walls where another part of the track is close
 KERB_RADIUS = 250.0       # kerbs where the corner radius is below this
 TRAP_RADIUS = 200.0       # gravel/sand trap on the outside of corners below this radius
 WALL_RADIUS = 350.0       # outer walls on the outside of corners below this radius
-TURN_RADIUS = 300.0       # turn detection threshold
+TURN_RADIUS = 250.0       # turn detection threshold
 G = 9.81
 MU = 0.9                  # friction limit used for the friction-limited corner speed
 V_MAX = 85.0              # m/s (~306 km/h) cap on the friction-limited speed
 BANK_MAX_DEG = 10.0
-
-MATERIALS = {k: v for k, v in load_catalog()["materials"].items() if not k.startswith("_")}
-
-
-# ----------------------------------------------------------------------------- spline
-def clean_loop(pts: np.ndarray, min_sep: float = 1.0) -> np.ndarray:
-    out = [pts[0]]
-    for p in pts[1:]:
-        if np.linalg.norm(p - out[-1]) >= min_sep:
-            out.append(p)
-    if np.linalg.norm(out[-1] - out[0]) < min_sep and len(out) > 3:
-        out.pop()
-    return np.asarray(out)
-
-
-def catmull_rom_closed(pts: np.ndarray, ds: float = SPLINE_SPACING, fine: float = 0.25):
-    """Centripetal Catmull-Rom through a closed polyline, resampled at uniform arc length.
-
-    Returns (P, L, dsf): P has N+1 rows with P[-1] == P[0] exactly; dsf is the realised
-    spacing (L / N, within 1 % of `ds`)."""
-    m = len(pts)
-    dense = []
-    for i in range(m):
-        p0, p1, p2, p3 = pts[(i - 1) % m], pts[i], pts[(i + 1) % m], pts[(i + 2) % m]
-
-        def knot(a, b, t):
-            return t + max(float(np.linalg.norm(b - a)), 1e-3) ** 0.5
-
-        t0 = 0.0
-        t1 = knot(p0, p1, t0)
-        t2 = knot(p1, p2, t1)
-        t3 = knot(p2, p3, t2)
-        n_fine = max(2, int(math.ceil(float(np.linalg.norm(p2 - p1)) / fine)))
-        for k in range(n_fine):
-            t = t1 + (t2 - t1) * k / n_fine
-            a1 = (t1 - t) / (t1 - t0) * p0 + (t - t0) / (t1 - t0) * p1
-            a2 = (t2 - t) / (t2 - t1) * p1 + (t - t1) / (t2 - t1) * p2
-            a3 = (t3 - t) / (t3 - t2) * p2 + (t - t2) / (t3 - t2) * p3
-            b1 = (t2 - t) / (t2 - t0) * a1 + (t - t0) / (t2 - t0) * a2
-            b2 = (t3 - t) / (t3 - t1) * a2 + (t - t1) / (t3 - t1) * a3
-            dense.append((t2 - t) / (t2 - t1) * b1 + (t - t1) / (t2 - t1) * b2)
-    dense = np.asarray(dense)
-    closed = np.vstack([dense, dense[:1]])
-    seg = np.linalg.norm(np.diff(closed, axis=0), axis=1)
-    cum = np.concatenate([[0.0], np.cumsum(seg)])
-    L = float(cum[-1])
-    n = int(round(L / ds))
-    dsf = L / n
-    s = np.arange(n + 1) * dsf
-    x = np.interp(s, cum, closed[:, 0])
-    z = np.interp(s, cum, closed[:, 1])
-    P = np.column_stack([x, z])
-    P[-1] = P[0]
-    return P, L, dsf
-
-
-def catmull_rom_open(pts: np.ndarray, ds: float = SPLINE_SPACING, fine: float = 0.25):
-    """Centripetal Catmull-Rom through an open polyline (end points duplicated as phantoms)."""
-    ext = np.vstack([pts[:1], pts, pts[-1:]])
-    dense = []
-    for i in range(1, len(ext) - 2):
-        p0, p1, p2, p3 = ext[i - 1], ext[i], ext[i + 1], ext[i + 2]
-
-        def knot(a, b, t):
-            return t + max(float(np.linalg.norm(b - a)), 1e-3) ** 0.5
-
-        t0 = 0.0
-        t1 = knot(p0, p1, t0)
-        t2 = knot(p1, p2, t1)
-        t3 = knot(p2, p3, t2)
-        n_fine = max(2, int(math.ceil(float(np.linalg.norm(p2 - p1)) / fine)))
-        for k in range(n_fine):
-            t = t1 + (t2 - t1) * k / n_fine
-            a1 = (t1 - t) / (t1 - t0) * p0 + (t - t0) / (t1 - t0) * p1
-            a2 = (t2 - t) / (t2 - t1) * p1 + (t - t1) / (t2 - t1) * p2
-            a3 = (t3 - t) / (t3 - t2) * p2 + (t - t2) / (t3 - t2) * p3
-            b1 = (t2 - t) / (t2 - t0) * a1 + (t - t0) / (t2 - t0) * a2
-            b2 = (t3 - t) / (t3 - t1) * a2 + (t - t1) / (t3 - t1) * a3
-            dense.append((t2 - t) / (t2 - t1) * b1 + (t - t1) / (t2 - t1) * b2)
-    dense.append(ext[-2])
-    dense = np.asarray(dense)
-    seg = np.linalg.norm(np.diff(dense, axis=0), axis=1)
-    cum = np.concatenate([[0.0], np.cumsum(seg)])
-    L = float(cum[-1])
-    s = np.arange(0.0, L, ds)
-    x = np.interp(s, cum, dense[:, 0])
-    z = np.interp(s, cum, dense[:, 1])
-    return np.column_stack([x, z]), s
-
-
-# ----------------------------------------------------------------------------- curvature / features
-def circ_smooth(a: np.ndarray, half: int) -> np.ndarray:
-    """Circular moving average of a periodic array (window 2*half+1)."""
-    if half <= 0:
-        return a.copy()
-    ext = np.concatenate([a[-half:], a, a[:half]])
-    kernel = np.ones(2 * half + 1) / (2 * half + 1)
-    return np.convolve(ext, kernel, mode="valid")
-
-
-def curvature(P: np.ndarray, ds: float) -> np.ndarray:
-    """Signed curvature (1/m) of the closed loop on its uniform grid; + = left turn."""
-    x = P[:-1, 0]
-    y = -P[:-1, 1]                        # north-up plane
-    xp = (np.roll(x, -1) - np.roll(x, 1)) / (2 * ds)
-    yp = (np.roll(y, -1) - np.roll(y, 1)) / (2 * ds)
-    xpp = (np.roll(x, -1) - 2 * x + np.roll(x, 1)) / ds ** 2
-    ypp = (np.roll(y, -1) - 2 * y + np.roll(y, 1)) / ds ** 2
-    den = (xp ** 2 + yp ** 2) ** 1.5
-    return np.where(den > 1e-12, (xp * ypp - yp * xpp) / np.maximum(den, 1e-12), 0.0)
-
-
-def dilate(mask: np.ndarray, before: int, after: int) -> np.ndarray:
-    out = mask.copy()
-    for k in range(1, before + 1):
-        out |= np.roll(mask, k)
-    for k in range(1, after + 1):
-        out |= np.roll(mask, -k)
-    return out
-
-
-def runs(mask: np.ndarray):
-    """Contiguous index runs of a circular boolean mask -> list of (start, end_exclusive) with
-    end possibly > len(mask) for wrap-around runs."""
-    n = len(mask)
-    if mask.all():
-        return [(0, n)]
-    # find a start where mask flips
-    ext = np.concatenate([mask, mask])
-    out = []
-    k = 0
-    while k < 2 * n:
-        if ext[k] and (k == 0 or not ext[k - 1]):
-            j = k
-            while j < 2 * n and ext[j]:
-                j += 1
-            if j - k <= n:
-                out.append((k % n, k % n + (j - k)))
-            k = j
-        else:
-            k += 1
-        if k >= n and out and out[-1][0] > k:
-            break
-    # de-duplicate wrapped runs
-    uniq = {}
-    for a, b in out:
-        uniq[(a, b)] = True
-    return sorted(uniq)
-
-
-def detect_turns(kappa: np.ndarray, ds: float, radius: float = TURN_RADIUS, min_len_m: float = 12.0,
-                 merge_gap_m: float = 15.0) -> list:
-    """Turns = contiguous regions of same-sign curvature above 1/radius (>= min_len_m long);
-    same-sign regions closer than merge_gap_m are merged."""
-    k = circ_smooth(kappa, int(round(10.0 / ds)))
-    mask = np.abs(k) > 1.0 / radius
-    n = len(k)
-    regions = []
-    for a, b in runs(mask):
-        idx = [(i % n) for i in range(a, b)]
-        sign = 1 if np.sum(k[idx]) > 0 else -1
-        regions.append([a % n, (a % n + len(idx)) % n, len(idx), sign])
-    # split regions that contain a sign change
-    split = []
-    for a, b, ln, sign in regions:
-        cur = [a]
-        for i in range(1, ln):
-            s = 1 if k[(a + i) % n] > 0 else -1
-            if s != sign:
-                split.append([cur[0], (cur[0] + i - (cur[0] - a)) % n, len(cur), sign])
-                cur = [(a + i) % n]
-                sign = s
-            cur.append((a + i) % n)
-        split.append([cur[0], (cur[0] + len(cur)) % n, len(cur), sign])
-    # merge same-sign neighbours within merge_gap_m
-    merged = []
-    for r in split:
-        if merged and merged[-1][3] == r[3] and ((r[0] - merged[-1][1]) % n) * ds <= merge_gap_m:
-            merged[-1][1] = r[1]
-            merged[-1][2] += r[2]
-        else:
-            merged.append(list(r))
-    return [r for r in merged if r[2] * ds >= min_len_m]
-
-
-def banking_deg(kappa: np.ndarray, ds: float) -> np.ndarray:
-    """Banking angle per row (deg, + = right side raised) derived from the geometry only.
-
-    Let r be the local (smoothed) radius and v(r) = min(V_MAX, sqrt(MU*g*r)) the
-    friction-limited corner speed. The lateral acceleration at that speed is a = v^2/r, and
-    the ideal bank that would carry it fully is atan(a/g). Real circuits bank only a part of
-    it and never on straights, so:
-        theta = BANK_MAX * min(1, a/(MU*g)) * (v/V_MAX)^2 * deadband(r)
-    which is 0 on straights, small in hairpins and largest in fast sweepers.
-    (A pure friction-limit formula gives atan(MU) = 42 deg everywhere and is therefore not
-    used; this model is a heuristic, not a measurement.)"""
-    r0 = V_MAX ** 2 / (MU * G)
-    k = circ_smooth(kappa, int(round(15.0 / ds)))           # 30 m window
-    r = np.where(np.abs(k) > 1e-9, 1.0 / np.maximum(np.abs(k), 1e-9), 1e9)
-    v = np.minimum(V_MAX, np.sqrt(MU * G * r))
-    a_lat = v ** 2 / r
-    dead = np.clip((6000.0 - r) / 3000.0, 0.0, 1.0)
-    theta = BANK_MAX_DEG * np.minimum(1.0, a_lat / (MU * G)) * (v / V_MAX) ** 2 * dead
-    theta = np.sign(k) * theta
-    theta = circ_smooth(theta, int(round(20.0 / ds)))        # 40 m smoothing
-    return np.clip(theta, -12.0, 12.0)
-
-
-# ----------------------------------------------------------------------------- elevation
-def sample_terrain(terr: Terrarium, lats, lons) -> np.ndarray:
-    return terr.sample(lats, lons)
-
-
-# ----------------------------------------------------------------------------- mesh helpers
-def quad(a, b, c, d):
-    """Two triangles for the quad a-b-c-d (a,b,c,d index arrays); returns index pairs."""
-    return np.column_stack([a, b, c]), np.column_stack([a, c, d])
-
-
-def orient_up(idx: np.ndarray, pos: np.ndarray) -> np.ndarray:
-    n = np.cross(pos[idx[:, 1]] - pos[idx[:, 0]], pos[idx[:, 2]] - pos[idx[:, 0]])
-    if np.sum(n[:, 1]) < 0:
-        idx = idx[:, [0, 2, 1]]
-    return idx
-
-
-def lat_vecs(P: np.ndarray) -> np.ndarray:
-    """Unit horizontal left-of-travel vectors (lx, 0, lz) per row of the closed loop."""
-    t = np.zeros_like(P)
-    t[:-1] = P[1:] - P[:-1]
-    t[-1] = t[0]
-    t = np.column_stack([t[:, 0], np.zeros(len(t)), t[:, 1]])
-    t /= np.maximum(np.linalg.norm(t, axis=1), 1e-9)[:, None]
-    left = np.cross(np.array([0.0, 1.0, 0.0]), t)
-    return left, t
-
-
-# ----------------------------------------------------------------------------- build
-def build(t: dict, force: bool = False) -> dict:
-    tid = t["id"]
-    rdir = raw_dir(tid)
-    odir = out_dir(tid)
-    lat0, lon0 = float(t["center_lat"]), float(t["center_lon"])
-    fc = json.loads((rdir / "centerline.geojson").read_text(encoding="utf-8"))
-    cl = fc["properties"]
-    lats = np.array([c[1] for c in fc["geometry"]["coordinates"][:-1]])
-    lons = np.array([c[0] for c in fc["geometry"]["coordinates"][:-1]])
-    kx = M_PER_DEG * math.cos(math.radians(lat0))
-    pts = np.column_stack([(lons - lon0) * kx, -(lats - lat0) * M_PER_DEG])
-    pts = clean_loop(pts)
-
-    # 2. spline
-    P, L, ds = catmull_rom_closed(pts)
-    n = len(P) - 1
-    s = np.arange(n + 1) * ds
-    lat_s, lon_s = unproject(P[:, 0], P[:, 1], lat0, lon0)
-
-    # 3. elevation (terrarium bilinear, 40 m moving average) + cross-check
-    terr = Terrarium(rdir / "terrarium")
-    y_raw = sample_terrain(terr, lat_s, lon_s)
-    y = circ_smooth(y_raw[:-1], int(round(20.0 / ds)))
-    y = np.append(y, y[0])
-    om_cache = rdir / "open_meteo.json"
-    if om_cache.exists() and force:
-        om_cache.unlink()
-    om = open_meteo(lats, lons, om_cache)
-    tz = sample_terrain(terr, lats, lons)
-    diff = np.abs(tz - om)
-    elevation_check = {"mapzen_vs_open_meteo_max_diff_m": round(float(diff.max()), 2),
-                       "mapzen_vs_open_meteo_mean_abs_diff_m": round(float(diff.mean()), 2),
-                       "points": int(len(lats)), "open_meteo_fetched_at": json.loads(om_cache.read_text())["fetched_at"]}
-
-    # 4. curvature features
-    kappa = curvature(P, ds)
-    k_sm = circ_smooth(kappa, int(round(10.0 / ds)))
-    radius = np.where(np.abs(k_sm) > 1e-9, 1.0 / np.maximum(np.abs(k_sm), 1e-9), 1e9)
-    outside_side = np.where(k_sm > 0, -1, 1)      # left turn -> outside is the right (-1)
-    bank = banking_deg(kappa, ds)
-    turns = detect_turns(kappa, ds)
-
-    base_w = float(t.get("width_m", 12.0))
-    # longest straight (low curvature run) -> widen up to 13 m, grandstand / lights / poles
-    straight_mask = np.abs(k_sm) < 1.0 / 3000.0
-    best = (0, 0, 0)
-    for a, b, ln, _ in [(a, b, b - a if b >= a else len(straight_mask) + b - a, 0) for a, b in runs(straight_mask)]:
-        if ln > best[2]:
-            best = (a, b, ln)
-    main_a, main_b, main_len = best
-    if main_len * ds < 150.0:
-        # fall back: the straightest 150 m window
-        main_a, main_b, main_len = int(np.argmin(circ_smooth(np.abs(kappa), 75))), 0, 0
-        main_b, main_len = main_a + 75, 75
-    W = np.full(n + 1, base_w)
-    if base_w < 13.0:
-        widen = np.zeros(n)
-        idx = np.arange(main_a, main_a + main_len) % n
-        widen[idx] = 1.0
-        widen = circ_smooth(widen, int(round(25.0 / ds)))
-        W[:n] = base_w + widen * (13.0 - base_w)
-        W[n] = W[0]
-
-    kerb_mask = np.abs(k_sm) > 1.0 / KERB_RADIUS
-    kerb_mask = dilate(kerb_mask, int(round(15.0 / ds)), int(round(30.0 / ds)))
-    kerb_flag = circ_smooth(kerb_mask.astype(float), 2)
-    trap_side = np.where(np.abs(k_sm) > 1.0 / TRAP_RADIUS, outside_side, 0)
-    trap_side = circ_smooth(trap_side, 2)
-
-    left, tan = lat_vecs(P)
-    tanb = np.arctan2(tan[:, 0], -tan[:, 2])          # heading: 0 = -Z (north), +pi/2 = +X (east)
-
-    def row_point(k_idx, d):
-        """World position at lateral offset d (left positive) on row k_idx (banking applied)."""
-        p = P[k_idx]
-        l = left[k_idx]
-        yy = y[k_idx] - d * math.tan(math.radians(bank[k_idx]))
-        return np.array([p[0] + l[0] * d, yy, p[1] + l[2] * d])
-
-    rows = np.arange(n + 1)
-    # ---------------- Road mesh (4 vertices across)
-    kL = kerb_flag
-    kR = kerb_flag
-    d_off = np.column_stack([-W / 2 - KERB_W * kL, -W / 2, W / 2, W / 2 + KERB_W * kR])
-    road_pos = np.zeros((n + 1, 4, 3))
-    for j in range(4):
-        road_pos[:, j, 0] = P[:, 0] + left[:, 0] * d_off[:, j]
-        road_pos[:, j, 1] = y - d_off[:, j] * np.tan(np.radians(bank))
-        road_pos[:, j, 2] = P[:, 1] + left[:, 2] * d_off[:, j]
-    n_tiles = max(1, int(round(L / 6.0)))
-    tile_len = L / n_tiles
-    road_uv = np.zeros((n + 1, 4, 2))
-    road_uv[:, :, 0] = (d_off + W[:, None] / 2) / W[:, None]
-    road_uv[:, :, 1] = (s / tile_len)[:, None]
-    vid = np.arange((n + 1) * 4).reshape(n + 1, 4)
-    idx = []
-    for j in range(3):
-        a, b = vid[:-1, j], vid[:-1, j + 1]
-        c, d = vid[1:, j + 1], vid[1:, j]
-        t1, t2 = quad(a, b, c, d)
-        idx.append(t1)
-        idx.append(t2)
-    road_idx = orient_up(np.vstack(idx), road_pos.reshape(-1, 3))
-    road_nrm = np.zeros_like(road_pos.reshape(-1, 3))
-    road_nrm[:, 1] = 1.0
-    # tilt normals with the banking (left side lower when bank > 0)
-    for j in range(4):
-        for kk in range(n + 1):
-            pass
-    tanv = np.column_stack([np.gradient(P[:, 0]), np.gradient(y), np.gradient(P[:, 1])])
-    tanv /= np.maximum(np.linalg.norm(tanv, axis=1), 1e-9)[:, None]
-    latv = left.copy()
-    latv[:, 1] = -np.tan(np.radians(bank))
-    nrm = np.cross(latv, tanv)
-    nrm /= np.maximum(np.linalg.norm(nrm, axis=1), 1e-9)[:, None]
-    nrm[nrm[:, 1] < 0] *= -1
-    road_nrm = np.repeat(nrm[:, None, :], 4, axis=1).reshape(-1, 3)
-    road = Mesh("Road", road_pos.reshape(-1, 3).astype(np.float32), road_nrm.astype(np.float32),
-                road_uv.reshape(-1, 2).astype(np.float32), road_idx.astype(np.uint32))
-
-    # ---------------- Kerb mesh (independent quads, 1 m red/white stripes via COLOR_0)
-    kerb_pos, kerb_nrm, kerb_uv, kerb_col, kerb_idx = [], [], [], [], []
-    vb = 0
-    red = np.array([0.72, 0.06, 0.05, 1.0])
-    white = np.array([0.92, 0.92, 0.9, 1.0])
-    for side, flag in ((1, kL), (-1, kR)):
-        on = flag > 0.5
-        for a, b in runs(on):
-            for k in range(a, b):
-                k0, k1 = k % n, (k + 1) % n
-                if not (on[k0] and on[k1]):
-                    continue
-                for half in (0, 1):
-                    f0, f1 = half / 2.0, (half + 1) / 2.0
-                    # sub-row interpolation (positions between rows)
-                    def interp(j, f):
-                        return row_point(k0, d_off[k0, j]) * (1 - f) + row_point(k1, d_off[k1, j]) * f
-                    j_in = 1 if side > 0 else 2
-                    j_out = 0 if side > 0 else 3
-                    p_in0 = interp(j_in, f0)
-                    p_out0 = row_point(k0, side * (W[k0] / 2 + KERB_W)) * (1 - f0) + row_point(k1, side * (W[k1] / 2 + KERB_W)) * f0
-                    p_in1 = interp(j_in, f1)
-                    p_out1 = row_point(k0, side * (W[k0] / 2 + KERB_W)) * (1 - f1) + row_point(k1, side * (W[k1] / 2 + KERB_W)) * f1
-                    base_y_in = 0.015
-                    p_in0[1] += base_y_in
-                    p_in1[1] += base_y_in
-                    p_out0[1] += 0.045
-                    p_out1[1] += 0.045
-                    quadp = np.array([p_in0, p_out0, p_out1, p_in1])
-                    s_mid = (k + (f0 + f1) / 2) * ds
-                    col = red if int(math.floor(s_mid / 1.0)) % 2 == 0 else white
-                    kerb_pos.append(quadp)
-                    kerb_col.append(np.tile(col, (4, 1)))
-                    uvs = np.array([[0.0, s_mid], [1.0, s_mid], [1.0, s_mid], [0.0, s_mid]])
-                    kerb_uv.append(uvs)
-                    q = quad(np.array([vb]), np.array([vb + 1]), np.array([vb + 2]), np.array([vb + 3]))
-                    kerb_idx.append(q[0])
-                    kerb_idx.append(q[1])
-                    vb += 4
-    if kerb_pos:
-        kerb_pos = np.vstack(kerb_pos)
-        kerb_col = np.vstack(kerb_col)
-        kerb_uv = np.vstack(kerb_uv)
-        kerb_idx = orient_up(np.vstack(kerb_idx), kerb_pos)
-        kerb_nrm = np.tile(np.array([0.0, 1.0, 0.0]), (len(kerb_pos), 1))
-        kerb = Mesh("Kerb", kerb_pos.astype(np.float32), kerb_nrm.astype(np.float32), kerb_uv.astype(np.float32),
-                    kerb_idx.astype(np.uint32), colors=kerb_col.astype(np.float32))
-    else:
-        kerb = Mesh("Kerb", np.zeros((0, 3), np.float32), np.zeros((0, 3), np.float32), np.zeros((0, 2), np.float32),
-                    np.zeros((0, 3), np.uint32), colors=np.zeros((0, 4), np.float32))
-
-    # ---------------- Runoff (Grass everywhere, Sand/gravel trap on the outside of tight corners)
-    edge_out = W / 2 + KERB_W * kerb_flag
-    n_tiles8 = max(1, int(round(L / 8.0)))
-    tile8 = L / n_tiles8
-    grass_quads, sand_quads = [], []
-    for side in (1, -1):
-        for k in range(n):
-            k1 = k + 1
-            d_in0 = side * edge_out[k]
-            d_out0 = side * (edge_out[k] + RUNOFF_W)
-            d_in1 = side * edge_out[k1]
-            d_out1 = side * (edge_out[k1] + RUNOFF_W)
-            a = row_point(k, d_in0)
-            b = row_point(k, d_out0)
-            c = row_point(k1, d_out1)
-            d = row_point(k1, d_in1)
-            b[1] -= 0.12
-            c[1] -= 0.12
-            uvs = np.array([[(d_in0 * side) / tile8 * 8.0 / 8.0, 0.0]] * 4)
-            trap = trap_side[k] * side > 0.5
-            target = sand_quads if trap else grass_quads
-            target.append((np.array([a, b, c, d]), k, side, d_in0, d_out0))
-    gpos, guv, gidx = [], [], []
-    spos, suv, sidx = [], [], []
-
-    def build_strip(quads, pos_l, uv_l, idx_l):
-        vb = 0
-        for pts_, k, side, d_in, d_out in quads:
-            u0 = 0.0
-            u1 = RUNOFF_W / 8.0
-            uvs = np.array([[u0, (k * ds) / tile8], [u1, (k * ds) / tile8], [u1, ((k + 1) * ds) / tile8], [u0, ((k + 1) * ds) / tile8]])
-            pos_l.append(pts_)
-            uv_l.append(uvs)
-            t1, t2 = quad(np.array([vb]), np.array([vb + 1]), np.array([vb + 2]), np.array([vb + 3]))
-            idx_l.append(t1)
-            idx_l.append(t2)
-            vb += 4
-
-    build_strip(grass_quads, gpos, guv, gidx)
-    build_strip(sand_quads, spos, suv, sidx)
-
-    def finish_strip(pos_l, uv_l, idx_l, name):
-        if not pos_l:
-            return Mesh(name, np.zeros((0, 3), np.float32), np.zeros((0, 3), np.float32), np.zeros((0, 2), np.float32),
-                        np.zeros((0, 3), np.uint32))
-        pos = np.vstack(pos_l)
-        idx = orient_up(np.vstack(idx_l), pos)
-        nrm = np.tile([0.0, 1.0, 0.0], (len(pos), 1))
-        return Mesh(name, pos.astype(np.float32), nrm.astype(np.float32), np.vstack(uv_l).astype(np.float32), idx.astype(np.uint32))
-
-    grass = finish_strip(gpos, guv, gidx, "Grass")
-    sand = finish_strip(spos, suv, sidx, "Sand")
-
-    # ---------------- Walls
-    wall_flags = np.zeros((n, 2), dtype=bool)   # [:,0] left, [:,1] right
-    outer_mask = np.abs(k_sm) > 1.0 / WALL_RADIUS
-    outer_mask = dilate(outer_mask, int(round(10.0 / ds)), int(round(10.0 / ds)))
-    for k in range(n):
-        if outer_mask[k]:
-            side = outside_side[k]
-            wall_flags[k, 0 if side > 0 else 1] = True
-    # inner walls where another part of the track comes within (W + 2*WALL_INNER + 2) m
-    lim = base_w + 2 * WALL_INNER + 2.0
-    Pn = P[:n]
-    close = np.zeros(n, dtype=bool)
-    for k0 in range(0, n, 500):
-        blk = Pn[k0:k0 + 500]
-        d2 = ((blk[:, None, :] - Pn[None, :, :]) ** 2).sum(-1)
-        ds_, = np.where(np.abs(((np.arange(n) - k0) % n)) <= 50)
-        for i in range(len(blk)):
-            kk = k0 + i
-            far = np.abs(((np.arange(n) - kk + n // 2) % n) - n // 2) > 50
-            dist = np.sqrt(d2[i])
-            m = far & (dist < lim)
-            if m.any():
-                close[kk] = True
-                # the inner side is the side of the nearest other row
-                j = np.argmin(np.where(far, dist, np.inf))
-                side = 1 if np.dot(np.r_[Pn[j] - Pn[kk], 0.0], [left[kk, 0], left[kk, 2], 0.0]) > 0 else 1
-                # left vector dot (P_j - P_k): > 0 means the other part is on the left
-                dot = left[kk, 0] * (Pn[j, 0] - Pn[kk, 0]) + left[kk, 2] * (Pn[j, 1] - Pn[kk, 1])
-                wall_flags[kk, 0 if dot > 0 else 1] = True
-    # main straight: wall on the grandstand side
-    gs_side = grandstand_side(t, P, left, rdir, lat0, lon0, kx)
-    for k in range(main_a, main_a + main_len):
-        wall_flags[k % n, 0 if gs_side > 0 else 1] = True
-
-    wall_pos, wall_nrm, wall_uv, wall_idx = [], [], [], []
-    wvb = 0
-    for side_i, side in ((0, 1), (1, -1)):
-        for a, b in runs(wall_flags[:, side_i]):
-            ln = b - a
-            if ln * ds < 20.0:
-                continue
-            for k in range(a, b):
-                k0, k1 = k % n, (k + 1) % n
-                d = side * (edge_out[k0] + (WALL_OUTER if not close[k0] else WALL_INNER))
-                d1 = side * (edge_out[k1] + (WALL_OUTER if not close[k1] else WALL_INNER))
-                base0 = y[k0] - d * math.tan(math.radians(bank[k0]))
-                base1 = y[k1] - d1 * math.tan(math.radians(bank[k1]))
-                # inner face (track side), top, outer face; inner offset toward the track
-                inner0 = row_point(k0, d - side * 0.0)
-                inner1 = row_point(k1, d1 - side * 0.0)
-                base_y0 = inner0[1]
-                base_y1 = inner1[1]
-                inner0[1] = base_y0
-                outer0 = row_point(k0, d + side * WALL_T)
-                outer1 = row_point(k1, d1 + side * WALL_T)
-                if not close[k0]:
-                    outer0[1] = base_y0
-                outer1[1] = base_y1
-                # vertices: ib, it, ot, ob
-                q = np.array([inner0, inner0 + [0, WALL_H, 0], outer0 + [0, WALL_H, 0], outer0])
-                q1 = np.array([inner1, inner1 + [0, WALL_H, 0], outer1 + [0, WALL_H, 0], outer1])
-                v = np.vstack([q, q1])   # 8 vertices
-                vuv = np.array([[0, 0], [1, 0], [1, 0], [0, 0], [0, 1], [1, 1], [1, 1], [0, 1]], dtype=np.float64)
-                s0, s1 = k * ds / 4.0, (k + 1) * ds / 4.0
-                vuv[:, 1] = np.array([s0, s0, s0, s0, s1, s1, s1, s1])
-                # u across: inner face 0..1 over the height, top 0..WALL_T/4, outer 0..1
-                vuv[:, 0] = np.array([0, 1, 1, 0, 0, 1, 1, 0])
-                # per-face u ranges: inner 0..1 (height), top 0..0.075, outer 0..1
-                faces = [  # (i0, i1, i2, i3, u0, u1)
-                    (0, 4, 5, 1, 0.0, 1.0),    # inner face: bottom->top
-                    (1, 5, 6, 2, 0.0, WALL_T / 4.0),  # top
-                    (2, 6, 7, 3, 0.0, 1.0),    # outer face
-                ]
-                for i0, i1, i2, i3, u0, u1 in faces:
-                    nn = np.cross(v[i1] - v[i0], v[i2] - v[i0])
-                    if np.sum(nn * np.array([1.0, 0.0, 1.0])) < 0:
-                        i0, i1, i2, i3 = i0, i3, i2, i1
-                    # orient: inner face must point toward the track (-side*left)
-                    inner_dir = -side * np.array([left[k0, 0], 0.0, left[k0, 2]])
-                    want = inner_dir if i0 in (0, 1, 4, 5) else None
-                    if want is not None and np.dot(nn, want) < 0:
-                        i0, i1, i2, i3 = i0, i3, i2, i1
-                    t1, t2 = quad(np.array([wvb + i0]), np.array([wvb + i1]), np.array([wvb + i2]), np.array([wvb + i3]))
-                    wall_idx.append(t1)
-                    wall_idx.append(t2)
-                    nn2 = np.cross(v[i1] - v[i0], v[i2] - v[i0])
-                    nn2 = nn2 / max(np.linalg.norm(nn2), 1 want := 0.0)
-                    pass
-                wall_pos.append(v)
-                wall_uv.append(vuv)
-                wvb += 8
-    if wall_pos:
-        wall_pos = np.vstack(wall_pos)
-        wall_uv = np.vstack(wall_uv)
-        wall_idx = orient_up(np.vstack(wall_idx), wall_pos) if False else np.vstack(wall_idx)
-        wall_nrm = np.zeros_like(wall_pos)
-        # per-vertex normals by face: compute from the triangles (area weighted)
-        tri = wall_idx
-        e1 = wall_pos[tri[:, 1]] - wall_pos[tri[:, 0]]
-        e2 = wall_pos[tri[:, 2]] - wall_pos[tri[:, 0]]
-        fn = np.cross(e1, e2)
-        for c in range(3):
-            np.add.at(wall_nrm, tri[:, c], fn)
-        wall_nrm /= np.maximum(np.linalg.norm(wall_nrm, axis=1), 1e-9)[:, None]
-        wall = Mesh("Walls", wall_pos.astype(np.float32), wall_nrm.astype(np.asarray(wall_pos).dtype), wall_uv.astype(np.float32), wall_idx.astype(np.uint32))
-    if not wall_pos:
-        wall = Mesh("Walls", np.zeros((0, 1, 3), np.float32), np.zeros((0, 1, 3), np.float32), np.zeros((0, 1, 2), np.float32), np.zeros((0, 1, 3), np.uint32))
-
-    # ---------------- Pit lane (optional, only where OSM has one)
-    pit = build_pitlane(rdir, t, P, left, W, y, bank, edge_out, terr, lat0, lon0, kx)
-    pit_ids = cl["osm"].get("ptrail", [])
-    # ---------------- Terrain (DEM skirt, carved under the road corridor)
-    terrain, ground = build_terrain(t, P, W, edge_out, y, bank, left, terr, lat0, lon0, kx, rdir)
-    terrain_y_fn = ground
-
-    # ---------------- Props
-    props = place_props(t, P, W, y, bank, left, tanb, turns, k_sm, outside_side, main_a, main_len, gs_side,
-                        wall_flags, close, rdir, lat0, lon0, kx, ds, n, L, terrain_y_fn, edge_out, trap_side, cl)
-
-    # ---------------- track.json
-    spline = []
-    for i in range(n + 1):
-        spline.append([round(float(P[i, 0]), 3), round(float(y[i]), 2), round(float(P[i, 1]), 3),
-                       round(float(left[i, 0]), 4), 0.0, round(float(left[i, 2]), 4), round(float(bank[i]), 2)])
-    spline[-1] = list(spline[0])
-    off_km = float(t["official_length_km"])
-    length_err = (L - off_km * 1000.0) / (off_km * 1000.0) * 100.0
-    grid = []
-    for i in range(20):
-        r_, side = divmod(i, 2)
-        lat = 2.5 * (1 if side == 0 else -1)
-        s_off = -(8.0 + 8.0 * r_) - (4.0 if side == 1 else 0.0)
-        k = int(round((s_off % L) / ds)) % n
-        kk = k if k < n else 0
-        k2 = k
-        kk = min(k, n)
-        k2 = int(round((s_off % L) / s / 1)) if False else k
-        s_shift = (s_off % L)
-        # interpolate along the loop
-        fpos, fl = interp_row(s_shift, P, left, y, bank, W, ds, n)
-        fpos, fl = interp_row(s_shift, P, left, y, bank, W, ds, n)
-        fpos, fl = interp_row(s_shift, (
-            P, left, y, bank, W, ds, n))
-        fpos, fl = interp_row(s_shift, P, left, y, bank, W, ds,n)
-        fpos, fl = interp_row(s_shift, P, left, y, bank, W, ds, n)
-        fpos, fl = interp_row(s_shift, P, left, y, bank, W, ds, n)
-        fpos, fl = interp_row(s_shift, P,Edges left, y, bank, W, ds, n)
-        fpos, fl = interp_row(s_shift, P, left, y, bank, W, ds, n)
-        fpos, fl = interp_row(s_shift, P, left, y, bank, W, ds, n)
-        fpos, f" + ex[".."]
-
-It's clear I'm generating garbage again in the grid section (repeated lines). I need to stop, and rewrite the file cleanly and carefully, section by section, without the noise. The file hasn't been written (the tool call wasn't made — good, I was composing in thinking?). Actually the above is in my thinking block, not a tool call. Good. Let me now carefully write the actual file. I'll simplify where I was overcomplicating:
-
-Walls: simpler construction per segment (continuous strip, not per-row boxes): for a run of rows [a, b), create per row 4 vertices (ib, it, ot, ob) and faces between consecutive rows: inner (ib_k, ib_k1, it_k1, it_k), top (it_k, it_k1, ot_k1, ot_k), outer (ot_k, ot_k1, ob_k1, ob_k). Then fix winding per face type by checking the face normal against the desired direction (computed once from the first segment).
-
-Let me write the whole file properly now. I'll write helper `interp_row(s_pos)` that returns the interpolated row quantities (position, left, y, bank, W) at arc length s_pos (mod L) by linear interpolation between rows.
-
-For the terrain ground function: `ground_y(xq, zq)` vectorized:
- - compute nearest spline row distance d and index k (chunked).
- - y_dem = terr.sample(lat, lon of the query).
- - side = sign(dot(q − P_k, left_k)); edge_y = y_k − side·edge_out·tan(bank) (approx the runoff surface at the edge).
- - runoff_y = edge_y − 0.12·clamp((d − edge_out)/RUNOFF_W, 0, 1)
- - if d ≤ edge_out + RUNOFF_W: y = runoff_y; elif d < edge_out + RUNOFF_W + 25: blend to y_dem; else y_dem.
- Also apply a slight smoothing to y_dem on the grid (3×3) to avoid single-pixel spikes — optional. Skip.
-
-Terrain grid: cell size = max(8, ceil(max_extent / 450)); vertices (nx+1)(nz+1); triangles with consistent upward winding; normals from the grid gradient.
-
-Let me write it all now, cleanly.</think>That draft got tangled in the walls and grid sections, so I'm rewriting the build script cleanly with simpler strip constructions for walls, an interpolated row helper for grid/prop placement, and a shared ground-height function so props and the terrain mesh agree.<tool_call>Write<arg_key>content</arg_key><arg_value>"""Build a playable track (track.json + track.glb) from the cached OSM centerline.
-
-Usage:
-    python3 tools/trackgen/build_track.py --track monza [--force]
-    python3 tools/trackgen/build_track.py --all [--force]
-
-Pipeline per track (deterministic):
-  1. centerline.geojson (ordered, closed OSM loop) -> local plane (x east, z south, metres)
-  2. centripetal Catmull-Rom spline, resampled at 2 m, closed (first row == last row)
-  3. elevation from Mapzen Terrarium tiles (bilinear, 40 m moving average), cross-checked
-     against Open-Meteo (Copernicus DEM); the result is recorded in track.json
-  4. banking derived from the geometry (see banking_deg()), kerbs / gravel traps / walls
-     derived from curvature, deterministic props (seed = sha256 of the track id)
-  5. track.json (docs/ARCHITECTURE.md §3) + track.glb (meshes Road, Kerb, Grass, Sand, Walls,
-     PitLane, Terrain; textures referenced by relative URI)
-"""
-from __future__ import annotations
-
-import argparse
-import json
-import math
-import random
-import sys
-import time
-from pathlib import Path
-
-import numpy as np
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import (ATTRIBUTION, M_PER_DEG, get_track, load_catalog, load_tracks,  # noqa: E402
-                    out_dir, raw_dir, stable_seed, unproject, utc_now_iso)
-from elevation import Terrarium, open_meteo  # noqa: E402
-from glb import Material, Mesh, write_glb  # noqa: E402
-
-SPLINE_SPACING = 2.0
-KERB_W = 1.0
-RUNOFF_W = 8.0
-WALL_H = 1.1
-WALL_T = 0.3
-WALL_OUTER = 8.0          # outer wall: metres beyond the road (or kerb) edge
-WALL_INNER = 6.0          # inner wall (another part of the track close by)
-KERB_RADIUS = 250.0       # kerbs where the corner radius is below this
-TRAP_RADIUS = 200.0       # gravel/sand trap on the outside of corners below this radius
-WALL_RADIUS = 350.0       # outer wall on the outside of corners below this radius
-TURN_RADIUS = 300.0       # turn detection threshold
-G = 9.81
-MU = 0.9                  # friction limit for the friction-limited corner speed
-V_MAX = 85.0              # m/s (~306 km/h)
-BANK_MAX_DEG = 10.0
-TILE_ROAD, TILE_KERB, TILE_GROUND, TILE_WALL = 6.0, 1.0, 8.0, 4.0
+TILE_ROAD, TILE_KERB, TILE_GROUND, TILE_WALL = 6.0, 1.0, 8.0, 4.0   # metres per texture tile (art direction §4)
 PIT_W = 10.0
 MATERIALS = {k: v for k, v in load_catalog()["materials"].items() if not k.startswith("_")}
 PROP_IDS = ["barrier_concrete", "barrier_chainlink", "cone_traffic", "tire_stack", "tree_fir_01", "tree_pine_01",
@@ -765,7 +87,8 @@ def _cr_segment(p0, p1, p2, p3, fine):
 
 
 def _resample(dense: np.ndarray, ds: float, closed: bool):
-    seg = np.linalg.norm(np.diff(dense, axis=0, append=dense[:1] if closed else dense[-1:]), axis=1)
+    ext = np.vstack([dense, dense[:1]]) if closed else dense
+    seg = np.linalg.norm(np.diff(ext, axis=0), axis=1)
     cum = np.concatenate([[0.0], np.cumsum(seg)])
     L = float(cum[-1])
     if closed:
@@ -777,7 +100,7 @@ def _resample(dense: np.ndarray, ds: float, closed: bool):
         s = np.arange(0.0, L, ds)
         if s.size == 0:
             s = np.array([0.0])
-    P = np.column_stack([np.interp(s, cum, dense[:, 0]), np.interp(s, cum, dense[:, 1])])
+    P = np.column_stack([np.interp(s, cum, ext[:, 0]), np.interp(s, cum, ext[:, 1])])
     if closed:
         P[-1] = P[0]
     return P, L, dsf, s
@@ -848,23 +171,28 @@ def runs(mask: np.ndarray) -> list[tuple[int, int]]:
     return out
 
 
-def detect_turns(kappa: np.ndarray, ds: float, radius: float = TURN_RADIUS, min_len_m: float = 12.0,
-                 merge_gap_m: float = 15.0) -> list:
-    """Turns = same-sign regions of |curvature| > 1/radius (smoothed over 20 m), at least
-    min_len_m long; same-sign regions closer than merge_gap_m are merged."""
+def detect_turns(kappa: np.ndarray, ds: float, radius: float = TURN_RADIUS, min_len_m: float = 24.0,
+                 merge_gap_m: float = 40.0, gentle_radius: float = 600.0, gentle_len_m: float = 200.0) -> list:
+    """Turns = same-sign regions of |curvature| (smoothed over 30 m) above 1/radius, at least
+    min_len_m long; same-sign regions closer than merge_gap_m are merged. Long gentle sweeps
+    (|curvature| > 1/gentle_radius for > gentle_len_m, e.g. Monza's Curva Grande) count too.
+    Official turn counts are conventions, so this is an approximation (+-30 % is expected)."""
     n = len(kappa)
-    k = circ_smooth(kappa, int(round(10.0 / ds)))
-    mask = np.abs(k) > 1.0 / radius
+    k = circ_smooth(kappa, int(round(15.0 / ds)))
+    mask = (np.abs(k) > 1.0 / radius)
+    gentle = np.abs(k) > 1.0 / gentle_radius
+    for a, b in runs(gentle):
+        if (b - a) * ds >= gentle_len_m:
+            mask[a:b] = True
     turns = []
     for a, b in runs(mask):
-        sign = 0
-        start = None
+        sign, start = 0, None
         for i in range(a, b):
-            s = 1 if k[i % n] > 0 else -1
-            if s != sign:
+            sg = 1 if k[i % n] > 0 else -1
+            if sg != sign:
                 if sign and start is not None and (i - start) * ds >= min_len_m:
                     turns.append([start % n, i % n, i - start, sign])
-                sign, start = s, i
+                sign, start = sg, i
         if sign and start is not None and (b - start) * ds >= min_len_m:
             turns.append([start % n, b % n, b - start, sign])
     merged = []
@@ -982,6 +310,9 @@ def build(t: dict, force: bool = False) -> dict:
         W[n] = W[0]
     kerb_flag = circ_smooth(dilate(np.abs(k_sm) > 1.0 / KERB_RADIUS, int(round(15.0 / ds)), int(round(30.0 / ds))).astype(float), 2)
     trap_side = circ_smooth(np.where(np.abs(k_sm) > 1.0 / TRAP_RADIUS, outside_side, 0.0), 2)
+    # per-row feature arrays cover the n unique rows; the spline repeats row 0 at index n
+    wrap = lambda a: np.append(a, a[0])  # noqa: E731
+    kerb_flag, trap_side, outside_side, bank = wrap(kerb_flag), wrap(trap_side), wrap(outside_side), wrap(bank)
 
     left, tan = lat_vecs(P)
     heading = np.arctan2(tan[:, 0], -tan[:, 2])         # 0 = -Z (north), +pi/2 = +X (east)
@@ -1107,6 +438,8 @@ def build(t: dict, force: bool = False) -> dict:
             wall_flags[k, 0 if outside_side[k] > 0 else 1] = True
     lim = base_w + 2 * WALL_INNER + 2.0
     close = np.zeros(n, dtype=bool)
+    close_dist = np.full(n, np.inf)
+    crossing = np.zeros(n, dtype=bool)      # figure-eight crossover (Suzuka): sections intersect
     Pn = P[:n]
     for k0 in range(0, n, 400):
         blk = Pn[k0:k0 + 400]
@@ -1117,13 +450,27 @@ def build(t: dict, force: bool = False) -> dict:
             dist = np.sqrt(d2[i])
             m = far & (dist < lim)
             if m.any():
+                j = int(np.argmin(np.where(far, dist, np.inf)))
+                parallel = abs(float(np.dot(tan[kk], tan[j]))) > math.cos(math.radians(40.0))
+                if not parallel:
+                    crossing[kk] = True        # sections cross at a large angle: a bridge, not a hairpin
+                    continue
                 close[kk] = True
                 j = int(np.argmin(np.where(far, dist, np.inf)))
+                close_dist[kk] = float(dist[j])
                 dot = left[kk, 0] * (Pn[j, 0] - Pn[kk, 0]) + left[kk, 2] * (Pn[j, 1] - Pn[kk, 1])
                 wall_flags[kk, 0 if dot > 0 else 1] = True
+    crossing = dilate(crossing, int(round(16.0 / ds)), int(round(16.0 / ds)))
     gs_side = grandstand_side(rdir, P, left, lat0, lon0, kx)
     for k in range(main_len):
         wall_flags[(main_a + k) % n, 0 if gs_side > 0 else 1] = True
+    def inner_offset(k):
+        """Beyond the edge: WALL_OUTER normally; where another section is close, the two inner
+        walls split the space between the sections (never closer than 1.5 m to the edge)."""
+        if not close[k]:
+            return WALL_OUTER
+        return float(np.clip((close_dist[k] - W[k]) / 2.0 - 0.15, 1.5, WALL_INNER))
+
     wall_pos, wall_uv, wall_idx = [], [], []
     wvb = 0
     for side_i, side in ((0, 1.0), (1, -1.0)):
@@ -1132,8 +479,10 @@ def build(t: dict, force: bool = False) -> dict:
                 continue
             for k in range(a, b):
                 k0, k1 = k % n, (k + 1) % n
-                d0 = side * (edge_out[k0] + (WALL_INNER if close[k0] else WALL_OUTER))
-                d1 = side * (edge_out[k1] + (WALL_INNER if close[k1] else WALL_OUTER))
+                if crossing[k0] or crossing[k1]:
+                    continue
+                d0 = side * (edge_out[k0] + inner_offset(k0))
+                d1 = side * (edge_out[k1] + inner_offset(k1))
                 ib0, ib1 = world(k0, d0), world(k1, d1)
                 ob0, ob1 = world(k0, d0 + side * WALL_T), world(k1, d1 + side * WALL_T)
                 ob0[1], ob1[1] = ib0[1], ib1[1]
@@ -1188,7 +537,7 @@ def build(t: dict, force: bool = False) -> dict:
 
     # ---- Props
     props = place_props(t, P, left, heading, y, bank, W, edge_out, turns, outside_side, main_a, main_len, gs_side,
-                        wall_flags, close, rdir, lat0, lon0, kx, ds, n, L, ground_y, interp_row, terr)
+                        wall_flags, inner_offset, crossing, rdir, lat0, lon0, kx, ds, n, L, ground_y, interp_row, terr)
 
     # ---- track.json
     spline = []
@@ -1213,6 +562,9 @@ def build(t: dict, force: bool = False) -> dict:
     data = {
         "id": tid, "name": t["name"], "country": t["country"], "city": t["city"],
         "osm": {
+            "type": "relation" if t["osm"].get("relation_id") else "ways",
+            "id": t["osm"].get("relation_id"),
+            "tags": {"highway": "raceway"},
             "relation_id": t["osm"].get("relation_id"),
             "way_ids": cl["osm"]["way_ids"],
             "pit_lane_way_ids": cl["osm"].get("pit_lane_way_ids", []),
@@ -1311,14 +663,13 @@ def build_pitlane(rdir: Path, terr: Terrarium, lat0: float, lon0: float, kx: flo
 
 
 def build_terrain(t: dict, P, left, y, bank, edge_out, terr: Terrarium, lat0, lon0, kx):
-    """DEM skirt around the track (bbox + 150 m). Vertices inside the road corridor are
+    """DEM skirt around the track (spline extent + 200 m). Vertices inside the road corridor are
     lowered below the road surface so the skirt never pokes through the track; props use the
     same ground_y() so they sit exactly on it."""
-    s_, w_, n_, e_ = t["bbox"]
-    margin = 150.0
-    x0, x1 = (w_ - lon0) * kx - margin, (e_ - lon0) * kx + margin
-    z0, z1 = -(n_ - lat0) * M_PER_DEG - margin, -(s_ - lat0) * M_PER_DEG + margin
-    cell = max(8.0, math.ceil(max(x1 - x0, z1 - z0) / 250.0))   # <= ~62k vertices
+    margin = 200.0
+    x0, x1 = float(P[:, 0].min()) - margin, float(P[:, 0].max()) + margin
+    z0, z1 = float(P[:, 1].min()) - margin, float(P[:, 1].max()) + margin
+    cell = max(10.0, math.ceil(max(x1 - x0, z1 - z0) / 200.0))   # <= ~40k vertices
     nx, nz = int(math.ceil((x1 - x0) / cell)) + 1, int(math.ceil((z1 - z0) / cell)) + 1
     gx = x0 + np.arange(nx) * cell
     gz = z0 + np.arange(nz) * cell
@@ -1383,15 +734,18 @@ def grandstand_side(rdir: Path, P, left, lat0, lon0, kx) -> float:
 
 # ============================================================================ props
 def place_props(t, P, left, heading, y, bank, W, edge_out, turns, outside_side, main_a, main_len, gs_side,
-                wall_flags, close, rdir, lat0, lon0, kx, ds, n, L, ground_y, interp_row, terr) -> dict:
+                wall_flags, inner_offset, crossing, rdir, lat0, lon0, kx, ds, n, L, ground_y, interp_row, terr) -> dict:
     rng = random.Random(stable_seed(t["id"]))
     props = {pid: [] for pid in PROP_IDS}
     flora = t.get("flora", {"tree_fir_01": 0.25, "tree_pine_01": 0.25, "tree_island_01": 0.25, "tree_island_02": 0.25})
     tree_ids = [k for k in flora if k in PROP_IDS]
     tree_w = [flora[k] for k in tree_ids]
 
+    def sc(v):
+        return float(np.asarray(v).reshape(-1)[0])
+
     def add(pid, x, yy, z, yaw_dx, yaw_dz, scale):
-        props[pid].append([round(float(x), 3), round(float(yy), 3), round(float(z), 3)] + yaw_quat(yaw_dx, yaw_dz) + [round(float(scale), 3)])
+        props[pid].append([round(sc(x), 3), round(sc(yy), 3), round(sc(z), 3)] + yaw_quat(sc(yaw_dx), sc(yaw_dz)) + [round(sc(scale), 3)])
 
     def toward_track(k, side):
         return -side * np.array([left[k, 0], 0.0, left[k, 2]])
@@ -1454,7 +808,9 @@ def place_props(t, P, left, heading, y, bank, W, edge_out, turns, outside_side, 
                 barrier_rows.add((k % n, side))
                 k += 2                                   # every 4 m (2 m rows)
     for k, side in sorted(barrier_rows):
-        d = side * (edge_out[k] + (WALL_INNER if close[k] else WALL_OUTER) - 0.2)
+        if crossing[k]:
+            continue
+        d = side * (edge_out[k] + inner_offset(k) - 0.2)
         p = np.array([P[k, 0] + left[k, 0] * d, 0.0, P[k, 1] + left[k, 2] * d])
         p[1] = y[k] - d * math.tan(math.radians(bank[k]))
         f = toward_track(k, side)
@@ -1488,10 +844,10 @@ def place_props(t, P, left, heading, y, bank, W, edge_out, turns, outside_side, 
     # ---- start/finish gantry signs (both sides), flood lights and utility poles on the main straight
     p, l, yy, b, w = interp_row(0.0)
     for side in (1.0, -1.0):
-        d = side * (w / 2 + 2.5)
+        d = side * max(10.5, w / 2 + 2.0)             # clear of the 10 m corridor
         pos = np.array([p[0] + l[0] * d, 0.0, p[1] + l[2] * d])
         f = toward_track(0, side)
-        add("sign_start", pos[0], yy - d * math.tan(math.radians(b)), pos[2], f[0], f[2], 1.0)
+        add("sign_start", pos[0], ground_y(pos[0], pos[2]), pos[2], f[0], f[2], 1.0)
     light_s = 0.0
     poles = 0
     while light_s < main_len * ds and light_s < 2000.0:
@@ -1555,7 +911,7 @@ def place_props(t, P, left, heading, y, bank, W, edge_out, turns, outside_side, 
             k = int(j[0])
             side = 1.0 if (q[0] - P[k, 0]) * left[k, 0] + (q[1] - P[k, 1]) * left[k, 2] > 0 else -1.0
             for i in range(3):
-                dd = side * (edge_out[k] + 1.0 + i * 1.5)
+                dd = side * (edge_out[k] + RUNOFF_W + 1.0 + i * 1.5)
                 pos = np.array([P[k, 0] + left[k, 0] * dd, 0.0, P[k, 1] + left[k, 2] * dd])
                 ang = rng.uniform(0, 2 * math.pi)
                 add("cone_traffic", pos[0], ground_y(pos[0], pos[2]), pos[2], math.cos(ang), math.sin(ang), 1.0)

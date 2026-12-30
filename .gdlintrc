@@ -1,0 +1,9 @@
+# gdlint configuration for Slipstream (see https://github.com/Scony/godot-gdscript-toolkit)
+max-line-length: 120
+max-returns: 20
+function-arguments-number: 16
+disable:
+  - class-definitions-order        # GDScript allows member vars after functions; gdformat keeps them in place
+  - unused-argument                # callbacks and interface stubs legitimately ignore parameters
+  - unused-variable                # assigned-by-reference helpers; the compiler still warns on real bugs
+  - expression-not-assigned

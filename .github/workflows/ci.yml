@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: 4.7.2-stable
+
+jobs:
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "gdtoolkit==4.*"
+      - name: gdlint
+        run: gdlint game
+      - name: gdformat
+        run: gdformat --check game
+      - name: python syntax
+        run: python -m compileall -q tools
+
+  validate-assets:
+    name: validate-assets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow numpy
+      - name: manifest is up to date with its parts
+        run: |
+          python3 tools/assets/merge_manifest.py
+          git diff --exit-code tools/assets/manifest.json
+      - name: hashes and licences
+        run: python3 tools/assets/fetch_assets.py --verify
+      - name: validate-assets
+        run: python3 tools/assets/validate_assets.py
+      - name: credits are up to date
+        run: |
+          python3 tools/assets/generate_credits.py
+          git diff --exit-code CREDITS.md ASSETS.md game/data/credits.json
+
+  test:
+    name: headless import + unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pillow numpy
+      - uses: Chickensoft-Games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          use-dotnet: false
+          include-templates: true
+      - name: stage assets into the Godot project
+        run: python3 tools/assets/stage_assets.py
+      - name: import
+        run: godot --headless --path game --import || true
+      - name: re-import (second pass resolves glTF → texture dependencies)
+        run: godot --headless --path game --import
+      - name: unit + campaign playthrough tests
+        run: godot --headless --path game res://tests/TestRunner.tscn
+
+  build-web:
+    name: web export smoke test
+    runs-on: ubuntu-latest
+    needs: [test]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: Chickensoft-Games/setup-godot@v2
+        with:
+          version: ${{ env.GODOT_VERSION }}
+          use-dotnet: false
+          include-templates: true
+      - name: stage + import
+        run: |
+          python3 tools/assets/stage_assets.py
+          godot --headless --path game --import || true
+          godot --headless --path game --import
+      - name: export web
+        run: |
+          mkdir -p build/web
+          godot --headless --path game --export-release "Web" ../build/web/index.html
+          ls -la build/web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-build
+          path: build/web

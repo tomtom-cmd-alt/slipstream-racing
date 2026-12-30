@@ -18,7 +18,7 @@
    "images": [
     "diffuse.jpg",
     "normal.jpg",
-    "cone_orm.jpg"
+    "orm_pack"
    ],
    "orm_channels": {
     "ao": true,
@@ -37,7 +37,7 @@
  "bbox_min_y": 0.0,
  "separate_wheel_nodes": [],
  "objects": 1,
- "source_file": "/tmp/ss/dl/oga/x/calinou_cone01/cone01/model.obj",
+ "source_file": "/tmp/ss/build_in/cone_traffic/_extracted_00_cone01/cone01/model.obj",
  "bbox_size_gltf": [
   0.6818,
   0.75,

@@ -61,9 +61,13 @@ func update_engine(rpm: float, throttle: float, redline: float, speed: float) ->
 		(_engine as AudioStreamPlayer3D).position = Vector3(0, 0.6, 0)
 
 
-func update_tyres(skid: float, surface: String, speed: float, wetness: float, handbrake: bool) -> void:
+func update_tyres(
+	skid: float, surface: String, speed: float, wetness: float, handbrake: bool
+) -> void:
 	if _squeal != null:
-		var squeal := clampf((skid - 0.18) / 0.5, 0.0, 1.0) if surface == "road" and speed > 4.0 else 0.0
+		var squeal := (
+			clampf((skid - 0.18) / 0.5, 0.0, 1.0) if surface == "road" and speed > 4.0 else 0.0
+		)
 		squeal *= (1.0 - wetness * 0.5)
 		if handbrake and speed > 3.0:
 			squeal = maxf(squeal, 0.6)
@@ -73,7 +77,8 @@ func update_tyres(skid: float, surface: String, speed: float, wetness: float, ha
 		var stream_name := "road_noise"
 		var vol := clampf(speed / 60.0, 0.0, 1.0)
 		match surface:
-			"kerb": stream_name = "kerb"
+			"kerb":
+				stream_name = "kerb"
 			"grass", "sand":
 				stream_name = "gravel"
 				vol = clampf(speed / 40.0, 0.0, 1.0)

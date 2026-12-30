@@ -58,7 +58,15 @@ def parse_args():
     p = argparse.ArgumentParser(prog="blender_validate.py")
     p.add_argument("--glb", required=True, help="input .glb / .gltf")
     p.add_argument("--hull", action="store_true")
+    p.add_argument("--hull-out", default=None, help="write the hull to this path (default <stem>_hull.glb next to --save)")
     p.add_argument("--lod1", action="store_true")
+    p.add_argument("--lod1-out", default=None, help="write LOD1 to this path (default <stem>_lod1.glb next to --save)")
+    p.add_argument("--member", default=None,
+                   help="when --glb is a .zip: the archive member (model file) to import; the archive is extracted "
+                        "next to it and other path arguments may use the placeholder {zip_dir}")
+    p.add_argument("--resolve-flat", action="store_true",
+                   help="a .gltf whose relative buffers/textures are missing: look for '<prefix>_<basename>' files "
+                        "in the same directory (flat download layout) and link them to the expected relative paths")
     p.add_argument("--save", default=None, help="export converted scene to this .glb")
     p.add_argument("--json", default=None, help="write report JSON here")
     p.add_argument("--origin", choices=["base", "center", "keep"], default="keep")
@@ -101,6 +109,77 @@ def parse_args():
 # --------------------------------------------------------------------------- helpers
 def log(*a):
     print("[blender_validate]", *a)
+
+
+def resolve_flat_gltf(path, enabled):
+    """Make a .gltf importable when its relative buffers/images sit flat next to it under
+    '<index>_<basename>' names (the layout the fetch tool downloads into). Only missing
+    files are linked; an intact directory tree is left untouched."""
+    import glob
+    d = json.load(open(path))
+    uris = [b.get("uri") for b in d.get("buffers", [])] + [i.get("uri") for i in d.get("images", [])]
+    uris = [u for u in uris if u and not u.startswith("data:")]
+    missing = [u for u in uris if not os.path.exists(os.path.join(os.path.dirname(path), u))]
+    if not missing:
+        return 0
+    if not enabled:
+        log(f"WARNING: {len(missing)} relative files missing for {path}; use --resolve-flat for a flat download layout")
+        return 0
+    base = os.path.dirname(os.path.abspath(path))
+    linked = 0
+    for u in missing:
+        bn = os.path.basename(u)
+        cands = [c for c in glob.glob(os.path.join(base, "*_" + bn)) + glob.glob(os.path.join(base, "**", bn), recursive=True)
+                 if os.path.abspath(c) != os.path.abspath(os.path.join(base, u))]
+        if not cands:
+            sys.exit(f"resolve-flat: no candidate file for {u}")
+        dst = os.path.join(base, u)
+        os.makedirs(os.path.dirname(dst) or base, exist_ok=True)
+        if not os.path.exists(dst):
+            try:
+                os.symlink(os.path.abspath(cands[0]), dst)
+            except OSError:
+                import shutil
+                shutil.copyfile(cands[0], dst)
+        linked += 1
+    log(f"resolve-flat: linked {linked} relative files by basename")
+    return linked
+
+
+def build_orm_image(ao_path, rough_path, invert, out_path, quality=90):
+    """R = AO (or white), G = roughness (optionally 1-x), B = 0 — the same channel repack as
+    tools/assets/pack_orm.py, done with Blender's image API so it works inside this script."""
+    import numpy as np
+
+    def load(path, non_color=True):
+        img = bpy.data.images.load(path, check_existing=True)
+        if non_color:
+            img.colorspace_settings.name = "Non-Color"
+        w, h = img.size
+        buf = np.empty(w * h * 4, dtype=np.float32)
+        img.pixels.foreach_get(buf)
+        return buf.reshape(h, w, 4)[:, :, 0], (w, h)
+
+    rough, size = load(rough_path)
+    if invert:
+        rough = 1.0 - rough
+    if ao_path and ao_path.lower() != "none":
+        ao, size2 = load(ao_path)
+        if size2 != size:
+            sys.exit("pack: AO and roughness maps differ in size")
+    else:
+        ao = np.ones(size[::-1], dtype=np.float32)
+    metal = np.zeros_like(rough)
+    rgba = np.stack([ao, rough, metal, np.ones_like(rough)], axis=-1).reshape(-1)
+    out = bpy.data.images.new("orm_pack", size[0], size[1], alpha=True, float_buffer=False)
+    out.pixels.foreach_set(rgba)
+    out.filepath_raw = out_path
+    out.file_format = "JPEG"
+    sc = bpy.context.scene
+    sc.render.image_settings.quality = quality
+    out.save()
+    log(f"packed ORM {out_path} from AO={ao_path} rough={rough_path} invert={invert}")
+    return out_path
 
 
 def mesh_objects(objs=None):
@@ -430,6 +509,13 @@ def assign_material(objs, spec):
     paths = [f.strip() for f in files.split(",") if f.strip()]
     rx = re.compile(regex, re.I)
     albedo, normal, orm, emissive = (paths + [None, None, None, None])[:4]
+    if orm and orm.lower().startswith("pack:"):
+        parts = orm.split(":")
+        ao_p = parts[1] if len(parts) > 1 and parts[1] else "none"
+        rough_p = parts[2]
+        inv = len(parts) > 3 and parts[3].lower() == "invert"
+        tmp = os.path.join(os.path.dirname(os.path.abspath(albedo or rough_p)), "_packed_orm.jpg")
+        orm = build_orm_image(ao_p, rough_p, inv, tmp)
     mat = bpy.data.materials.new(os.path.splitext(os.path.basename(albedo or normal or orm))[0])
     mat.use_nodes = True
     nt = mat.node_tree
@@ -696,7 +782,27 @@ def render_preview(path, objs, top=False):
 def main():
     args = parse_args()
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    # {zip_dir} placeholder in path arguments is resolved once the archive is extracted
+    if args.glb.lower().endswith(".zip"):
+        zdir = os.path.join(os.path.dirname(os.path.abspath(args.glb)), "_extracted_" + os.path.basename(args.glb)[:-4])
+        if not os.path.isdir(zdir):
+            os.makedirs(zdir, exist_ok=True)
+            import zipfile
+            with zipfile.ZipFile(args.glb) as zf:
+                zf.extractall(zdir)
+            log(f"extracted {args.glb} -> {zdir}")
+        for name in ("assign_material", "alpha_clip", "keep", "drop", "join_name", "hull_drop"):
+            val = getattr(args, name)
+            if isinstance(val, str):
+                setattr(args, name, val.replace("{zip_dir}", zdir))
+            elif isinstance(val, list):
+                setattr(args, name, [v.replace("{zip_dir}", zdir) for v in val])
+        if not args.member:
+            sys.exit("--glb points to a zip: --member <path inside archive> is required")
+        args.glb = os.path.join(zdir, args.member)
     ext = os.path.splitext(args.glb)[1].lower()
+    if ext == ".gltf":
+        resolve_flat_gltf(args.glb, args.resolve_flat)
     if ext == ".obj":
         bpy.ops.wm.obj_import(filepath=args.glb, forward_axis="NEGATIVE_Z", up_axis="Y",
                               use_split_groups=args.obj_split_groups)
@@ -719,6 +825,15 @@ def main():
         n = delete_matching(imported, args.drop)
         imported = list(bpy.data.objects)
         log(f"--drop {args.drop}: removed {n} objects")
+    if args.keep or args.drop:
+        # free the mesh/image datablocks of everything that was just deleted (large multi-variant
+        # sources such as Poly Haven trees import every variant before --keep selects one)
+        import gc
+        gc.collect()
+        for _ in range(3):
+            bpy.data.orphans_purge(do_local_ids=True, do_linked_ids=True, do_recursive=True)
+        gc.collect()
+        log(f"purged orphan datablocks: {len(bpy.data.meshes)} meshes, {len(bpy.data.images)} images remain")
 
     apply_transforms(mesh_objects(imported))
 
@@ -879,7 +994,7 @@ def main():
     tris_lod0 = total_tris(imported)
     stem, _ = os.path.splitext(os.path.abspath(args.save or args.glb))
     if args.hull:
-        hull_path = stem + "_hull.glb"
+        hull_path = args.hull_out or (stem + "_hull.glb")
         hv, ht, vr = build_hull(imported, args.hull_drop, args.hull_max_verts, hull_path, args.hull_min_volume)
         extra["hull_file"] = hull_path
         extra["hull_verts"] = hv
@@ -889,7 +1004,7 @@ def main():
         select_only([bpy.data.objects["Hull"]])
         bpy.ops.object.delete()
     if args.lod1:
-        lod1_path = stem + "_lod1.glb"
+        lod1_path = args.lod1_out or (stem + "_lod1.glb")
         dups = lod1_objs
         for o in dups:
             o.hide_set(False)

@@ -4,13 +4,14 @@ extends Node
 ## formats (circuit, sprint, time_trial, elimination, endurance, reverse_grid),
 ## mid-race weather schedule, results and campaign objective evaluation.
 
-signal countdown_step(n: int)                 # 3, 2, 1, 0 (= GO)
+signal countdown_step(n: int)  # 3, 2, 1, 0 (= GO)
 signal lap_completed(entrant: Entrant, lap_time: float, best: bool)
 signal race_finished(results: Array)
 signal positions_changed(order: Array)
 signal eliminated(entrant: Entrant)
 signal race_clock_changed(t: float)
 signal player_message(text: String)
+
 
 class Entrant:
 	var car: Car
@@ -129,7 +130,12 @@ func _tick_entrant(e: Entrant) -> void:
 	if state == "racing":
 		e.total_time = race_clock
 	# lap crossing: from the last 10 % of the loop into the first 10 %, having passed the half-way checkpoint
-	if e.spline_idx > n * 0.9 and idx < n * 0.1 and e.passed_half and track.distance_between(e.spline_idx, idx) < n * 0.2 * track.spacing * 1.5:
+	if (
+		e.spline_idx > n * 0.9
+		and idx < n * 0.1
+		and e.passed_half
+		and track.distance_between(e.spline_idx, idx) < n * 0.2 * track.spacing * 1.5
+	):
 		e.passed_half = false
 		e.lap += 1
 		var lap_time := race_clock - e.lap_start if state == "racing" else 0.0
@@ -155,7 +161,7 @@ func _tick_entrant(e: Entrant) -> void:
 		e.offtrack_count += 1
 	e.was_offtrack = off
 	# wrong way
-	var dir := (new_progress - e._prev_progress)
+	var dir := new_progress - e._prev_progress
 	if absf(dir) > track.length_m * 0.5:
 		dir = 0.0
 	if dir < -0.01 and absf(car.speed_ms) > 3.0:
@@ -263,14 +269,16 @@ func _on_impact(e: Entrant) -> void:
 
 func _update_positions() -> void:
 	var order := entrants.duplicate()
-	order.sort_custom(func(a: Entrant, b: Entrant) -> bool:
-		if a.finished and b.finished:
-			return a.finish_order < b.finish_order
-		if a.finished != b.finished:
-			return a.finished
-		if a.eliminated != b.eliminated:
-			return b.eliminated
-		return a.progress_metric() > b.progress_metric())
+	order.sort_custom(
+		func(a: Entrant, b: Entrant) -> bool:
+			if a.finished and b.finished:
+				return a.finish_order < b.finish_order
+			if a.finished != b.finished:
+				return a.finished
+			if a.eliminated != b.eliminated:
+				return b.eliminated
+			return a.progress_metric() > b.progress_metric()
+	)
 	var i := 1
 	for e in order:
 		e.position = i
@@ -330,10 +338,12 @@ func _finish_race() -> void:
 		_finish_count += 1
 		e.total_time = race_clock
 	var order := entrants.duplicate()
-	order.sort_custom(func(a: Entrant, b: Entrant) -> bool:
-		if a.eliminated != b.eliminated:
-			return b.eliminated
-		return a.finish_order < b.finish_order)
+	order.sort_custom(
+		func(a: Entrant, b: Entrant) -> bool:
+			if a.eliminated != b.eliminated:
+				return b.eliminated
+			return a.finish_order < b.finish_order
+	)
 	results = []
 	for e in order:
 		var r := {
@@ -380,8 +390,17 @@ func player_result() -> Dictionary:
 func player_standings() -> Array:
 	var out: Array = []
 	for e in entrants:
-		out.append({"name": e.driver, "position": e.position, "lap": e.lap, "best_lap": e.best_lap,
-			"is_player": e.is_player, "finished": e.finished, "eliminated": e.eliminated})
+		out.append(
+			{
+				"name": e.driver,
+				"position": e.position,
+				"lap": e.lap,
+				"best_lap": e.best_lap,
+				"is_player": e.is_player,
+				"finished": e.finished,
+				"eliminated": e.eliminated
+			}
+		)
 	return out
 
 

@@ -10,7 +10,15 @@ var _controls_note: Label
 
 func _on_ready() -> void:
 	set_title("SETTINGS")
-	back_target = String(App.return_to) if App.return_to != "" and App.return_to.ends_with(".tscn") and not App.return_to.contains("RaceWorld") else "res://ui/screens/MainMenu.tscn"
+	back_target = (
+		String(App.return_to)
+		if (
+			App.return_to != ""
+			and App.return_to.ends_with(".tscn")
+			and not App.return_to.contains("RaceWorld")
+		)
+		else "res://ui/screens/MainMenu.tscn"
+	)
 	if App.return_to.contains("RaceWorld"):
 		back_target = "res://ui/screens/MainMenu.tscn"
 	var tabs := HBoxContainer.new()
@@ -29,9 +37,12 @@ func _on_ready() -> void:
 	_controls_note.text = "Keyboard: Esc back  •  Controllers: dpad/stick navigate, A confirm, B back"
 	content.add_child(_controls_note)
 	_set_tab(0)
-	if not InputManager.connected_devices().is_empty():
-		_controls_note.text = "Connected: " + ", ".join(InputManager.connected_devices().map(
-			func(d): return "%s (%s)" % [InputManager.device_name(d), InputManager.device_type(d)]))
+	var devs := InputManager.connected_devices()
+	if not devs.is_empty():
+		var names: Array[String] = []
+		for d in devs:
+			names.append("%s (%s)" % [InputManager.device_name(d), InputManager.device_type(d)])
+		_controls_note.text = "Connected: " + ", ".join(names)
 
 
 func _set_tab(i: int) -> void:
@@ -39,10 +50,14 @@ func _set_tab(i: int) -> void:
 	for c in _page.get_children():
 		c.queue_free()
 	match i:
-		0: _video()
-		1: _audio()
-		2: _gameplay()
-		3: _controls()
+		0:
+			_video()
+		1:
+			_audio()
+		2:
+			_gameplay()
+		3:
+			_controls()
 
 
 func _toggle(label: String, key: String) -> void:
@@ -54,9 +69,11 @@ func _toggle(label: String, key: String) -> void:
 	row.add_child(l)
 	var cb := CheckButton.new()
 	cb.button_pressed = bool(SaveSystem.settings().get(key, true))
-	cb.toggled.connect(func(on: bool):
-		SaveSystem.set_setting(key, on)
-		AudioDirector.play_ui("click"))
+	cb.toggled.connect(
+		func(on: bool):
+			SaveSystem.set_setting(key, on)
+			AudioDirector.play_ui("click")
+	)
 	row.add_child(cb)
 
 
@@ -72,14 +89,18 @@ func _choice(label: String, key: String, options: Array, values: Array) -> void:
 		ob.add_item(String(o))
 	var cur: Variant = SaveSystem.settings().get(key, values[0])
 	ob.select(maxi(0, values.find(cur)))
-	ob.item_selected.connect(func(idx: int):
-		SaveSystem.set_setting(key, values[idx])
-		AudioDirector.play_ui("click")
-		App.apply_display_settings())
+	ob.item_selected.connect(
+		func(idx: int):
+			SaveSystem.set_setting(key, values[idx])
+			AudioDirector.play_ui("click")
+			App.apply_display_settings()
+	)
 	row.add_child(ob)
 
 
-func _slider(label: String, key: String, minv: float, maxv: float, step: float, on_change := Callable()) -> void:
+func _slider(
+	label: String, key: String, minv: float, maxv: float, step: float, on_change := Callable()
+) -> void:
 	var row := HBoxContainer.new()
 	_page.add_child(row)
 	var l := Label.new()
@@ -93,11 +114,13 @@ func _slider(label: String, key: String, minv: float, maxv: float, step: float, 
 	s.step = step
 	s.value = float(SaveSystem.settings().get(key, (minv + maxv) * 0.5))
 	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	s.value_changed.connect(func(v: float):
-		SaveSystem.set_setting(key, v)
-		l.text = "%s  (%.2f)" % [label.split("  (")[0], v]
-		if on_change.is_valid():
-			on_change.call(v))
+	s.value_changed.connect(
+		func(v: float):
+			SaveSystem.set_setting(key, v)
+			l.text = "%s  (%.2f)" % [label.split("  (")[0], v]
+			if on_change.is_valid():
+				on_change.call(v)
+	)
 	row.add_child(s)
 
 
@@ -122,15 +145,22 @@ func _video() -> void:
 	_toggle("Shadows", "shadows")
 	var note := Label.new()
 	note.theme_type_variation = "MutedLabel"
-	note.text = "Web build uses the Compatibility renderer: SDFGI, volumetric fog, SSAO/SSIL and SSR are desktop-only (see docs/RENDERING.md)."
+	note.text = (
+		"Web build uses the Compatibility renderer: SDFGI, volumetric fog, SSAO/SSIL and SSR "
+		+ "are desktop-only (see docs/RENDERING.md)."
+	)
 	_page.add_child(note)
 
 
 func _audio() -> void:
-	_slider("Master volume", "master_volume", 0.0, 1.0, 0.05, func(_v): AudioDirector.apply_volumes())
+	_slider(
+		"Master volume", "master_volume", 0.0, 1.0, 0.05, func(_v): AudioDirector.apply_volumes()
+	)
 	_slider("Music volume", "music_volume", 0.0, 1.0, 0.05, func(_v): AudioDirector.apply_volumes())
 	_slider("SFX volume", "sfx_volume", 0.0, 1.0, 0.05, func(_v): AudioDirector.apply_volumes())
-	_slider("Engine volume", "engine_volume", 0.0, 1.0, 0.05, func(_v): AudioDirector.apply_volumes())
+	_slider(
+		"Engine volume", "engine_volume", 0.0, 1.0, 0.05, func(_v): AudioDirector.apply_volumes()
+	)
 
 
 func _gameplay() -> void:
@@ -140,9 +170,11 @@ func _gameplay() -> void:
 	_slider("HUD scale", "hud_scale", 0.7, 1.3, 0.05)
 	var reset := Button.new()
 	reset.text = "RESET CAMPAIGN PROFILE"
-	reset.pressed.connect(func():
-		SaveSystem.reset_profile()
-		AudioDirector.play_ui("back"))
+	reset.pressed.connect(
+		func():
+			SaveSystem.reset_profile()
+			AudioDirector.play_ui("back")
+	)
 	_page.add_child(reset)
 
 
@@ -158,24 +190,36 @@ func _controls() -> void:
 			_device_block(d)
 	var test := Button.new()
 	test.text = "OPEN CONTROLLER TEST"
-	test.pressed.connect(func():
-		AudioDirector.play_ui("click")
-		App.go_to("res://ui/screens/ControllerTest.tscn"))
+	test.pressed.connect(
+		func():
+			AudioDirector.play_ui("click")
+			App.go_to("res://ui/screens/ControllerTest.tscn")
+	)
 	_page.add_child(test)
 	var reset := Button.new()
 	reset.text = "RESET BINDINGS (all device types)"
-	reset.pressed.connect(func():
-		for t in [InputManager.TYPE_XBOX, InputManager.TYPE_PLAYSTATION, InputManager.TYPE_NINTENDO, InputManager.TYPE_GENERIC]:
-			InputManager.reset_bindings(t)
-		AudioDirector.play_ui("back")
-		_set_tab(3))
+	reset.pressed.connect(
+		func():
+			for t in [
+				InputManager.TYPE_XBOX,
+				InputManager.TYPE_PLAYSTATION,
+				InputManager.TYPE_NINTENDO,
+				InputManager.TYPE_GENERIC
+			]:
+				InputManager.reset_bindings(t)
+			AudioDirector.play_ui("back")
+			_set_tab(3)
+	)
 	_page.add_child(reset)
 
 
 func _device_block(d: int) -> void:
 	var title := Label.new()
 	title.theme_type_variation = "H2Label"
-	title.text = "%s  —  %s  (device %d)" % [InputManager.device_name(d), InputManager.device_type(d).to_upper(), d]
+	title.text = (
+		"%s  —  %s  (device %d)"
+		% [InputManager.device_name(d), InputManager.device_type(d).to_upper(), d]
+	)
 	_page.add_child(title)
 	_slider("Deadzone", "deadzone_%d" % d, 0.0, 0.5, 0.01, func(v): InputManager.set_deadzone(d, v))
 	# reflect the stored deadzone in the slider label
@@ -218,11 +262,27 @@ var _listening: Dictionary = {}
 func _input(event: InputEvent) -> void:
 	if _listening.is_empty():
 		return
-	if event is InputEventJoypadButton and event.pressed and event.device == int(_listening["device"]):
-		InputManager.set_binding(InputManager.device_type(event.device), String(_listening["action"]), {"kind": "button", "index": event.button_index})
+	if (
+		event is InputEventJoypadButton
+		and event.pressed
+		and event.device == int(_listening["device"])
+	):
+		InputManager.set_binding(
+			InputManager.device_type(event.device),
+			String(_listening["action"]),
+			{"kind": "button", "index": event.button_index}
+		)
 		_finish_rebind()
-	elif event is InputEventJoypadMotion and event.device == int(_listening["device"]) and absf(event.axis_value) > 0.6:
-		InputManager.set_binding(InputManager.device_type(event.device), String(_listening["action"]), {"kind": "axis", "index": event.axis, "sign": signf(event.axis_value)})
+	elif (
+		event is InputEventJoypadMotion
+		and event.device == int(_listening["device"])
+		and absf(event.axis_value) > 0.6
+	):
+		InputManager.set_binding(
+			InputManager.device_type(event.device),
+			String(_listening["action"]),
+			{"kind": "axis", "index": event.axis, "sign": signf(event.axis_value)}
+		)
 		_finish_rebind()
 
 

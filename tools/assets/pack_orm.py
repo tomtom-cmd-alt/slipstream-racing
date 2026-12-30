@@ -12,6 +12,8 @@ Usage:
   python3 tools/assets/pack_orm.py --ao <ao.jpg|none> --rough <rough.jpg> --out orm.jpg
                                  [--metal 0] [--metal-map <metal.jpg>] [--invert-rough]
                                  [--quality 90]
+  python3 tools/assets/pack_orm.py --inputs <ao.jpg> <rough.jpg> [<metal.jpg>] --out orm.jpg
+                                 [--quality 90]          (form used by fetch_assets.py "repack")
 Options:
   --ao none            use 255 (no occlusion) for the R channel
   --invert-rough       the source map is a *specular* map: G = 255 - specular
@@ -39,14 +41,25 @@ def load_gray(path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--ao", required=True, help="AO map (grayscale) or 'none'")
-    ap.add_argument("--rough", required=True, help="roughness map (grayscale)")
+    ap.add_argument("--ao", help="AO map (grayscale) or 'none'")
+    ap.add_argument("--rough", help="roughness map (grayscale)")
+    ap.add_argument("--inputs", nargs="+", default=None,
+                    help="<ao.jpg> <rough.jpg> [<metal.jpg>] — alternative to --ao/--rough/--metal-map")
     ap.add_argument("--out", required=True)
     ap.add_argument("--metal", type=int, default=0)
     ap.add_argument("--metal-map", default=None)
     ap.add_argument("--invert-rough", action="store_true")
     ap.add_argument("--quality", type=int, default=90)
     a = ap.parse_args()
+    if a.inputs:
+        if len(a.inputs) < 2:
+            sys.exit("--inputs needs <ao.jpg|none> <rough.jpg> [<metal.jpg>]")
+        a.ao = a.inputs[0]
+        a.rough = a.inputs[1]
+        if len(a.inputs) > 2:
+            a.metal_map = a.inputs[2]
+    if not a.rough:
+        sys.exit("--rough (or --inputs) is required")
 
     rough = load_gray(a.rough)
     size = rough.size

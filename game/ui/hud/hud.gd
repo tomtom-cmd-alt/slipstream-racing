@@ -170,9 +170,11 @@ func _build() -> void:
 			pts.append(Vector2(p.x, p.z))
 			mn = mn.min(Vector2(p.x, p.z))
 			mx = mx.max(Vector2(p.x, p.z))
-		var size := (mx - mn)
-		var sc := minf((_minimap.offset_right - _minimap.offset_left - 20) / maxf(size.x, 1.0),
-				(_minimap.offset_bottom - _minimap.offset_top - 20) / maxf(size.y, 1.0))
+		var size := mx - mn
+		var sc := minf(
+			(_minimap.offset_right - _minimap.offset_left - 20) / maxf(size.x, 1.0),
+			(_minimap.offset_bottom - _minimap.offset_top - 20) / maxf(size.y, 1.0)
+		)
 		var mapped := PackedVector2Array()
 		for p in pts:
 			mapped.append((p - mn) * sc + Vector2(10, 10))
@@ -190,7 +192,9 @@ func _build() -> void:
 		for i in race.entrants.size():
 			var m := ColorRect.new()
 			m.size = Vector2(7, 7)
-			m.color = Color(0.95, 0.8, 0.1) if race.entrants[i].is_player else Color(0.7, 0.75, 0.85)
+			m.color = (
+				Color(0.95, 0.8, 0.1) if race.entrants[i].is_player else Color(0.7, 0.75, 0.85)
+			)
 			m.z_index = 1
 			_minimap.add_child(m)
 			_markers.append(m)
@@ -318,7 +322,19 @@ func update_hud(delta: float) -> void:
 		return
 	var car := entrant.car
 	_speed.text = "%d" % int(round(App.speed_display(absf(car.speed_ms))))
-	var gear_text := "R" if car.gear == 0 else ("N" if car.speed_ms < 0.3 and absf(car.linear_velocity.length()) < 0.3 and car.throttle == 0.0 else str(car.gear))
+	var gear_text := (
+		"R"
+		if car.gear == 0
+		else (
+			"N"
+			if (
+				car.speed_ms < 0.3
+				and absf(car.linear_velocity.length()) < 0.3
+				and car.throttle == 0.0
+			)
+			else str(car.gear)
+		)
+	)
 	_gear.text = gear_text
 	_rpm.value = clampf(car.rpm / float(car.cls.get("redline_rpm", 8000.0)), 0.0, 1.0)
 	_rpm.modulate = Color(1, 1, 1) if _rpm.value < 0.95 else Color(1, 0.4, 0.4)
@@ -331,13 +347,19 @@ func update_hud(delta: float) -> void:
 		_lap.text = "LAP %d" % (entrant.lap + 1)
 	else:
 		_lap.text = "LAP %d / %d" % [mini(entrant.lap + 1, race.laps_target()), race.laps_target()]
-	var now := race.race_clock - entrant.lap_start if race.state == "racing" and not entrant.finished else 0.0
+	var now := (
+		race.race_clock - entrant.lap_start
+		if race.state == "racing" and not entrant.finished
+		else 0.0
+	)
 	_cur_time.text = App.format_time(now)
 	_best_time.text = "BEST   %s" % App.format_time(entrant.best_lap)
 	if _last_lap_shown != entrant.lap_times.size():
 		_last_lap_shown = entrant.lap_times.size()
 		if not entrant.lap_times.is_empty():
-			_last_time.text = "LAST   %s" % App.format_time(entrant.lap_times[entrant.lap_times.size() - 1])
+			_last_time.text = (
+				"LAST   %s" % App.format_time(entrant.lap_times[entrant.lap_times.size() - 1])
+			)
 	# clock / format panels
 	var clock_text := ""
 	if race.state == "countdown":

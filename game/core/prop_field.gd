@@ -19,7 +19,9 @@ var _mesh_aabb := AABB()
 
 func build(p_prop_id: String, spec: Dictionary, instances: Array) -> bool:
 	prop_id = p_prop_id
-	var lod0_path := String(spec.get("glb", "res://assets/models/props/%s/%s.glb" % [prop_id, prop_id]))
+	var lod0_path := String(
+		spec.get("glb", "res://assets/models/props/%s/%s.glb" % [prop_id, prop_id])
+	)
 	if not ResourceLoader.exists(lod0_path):
 		push_warning("PropField: missing %s" % lod0_path)
 		return false
@@ -59,7 +61,7 @@ func _merged_mesh(path: String) -> Mesh:
 		for s in mi.mesh.get_surface_count():
 			var st := SurfaceTool.new()
 			st.create_from(mi.mesh, s)
-			st.append_from(mi.mesh, s, Transform3D())   # keeps the surface's own arrays
+			st.append_from(mi.mesh, s, Transform3D())  # keeps the surface's own arrays
 			var xf := Transform3D()
 			# apply the node transform to every vertex by rebuilding via append_from
 			var tmp := st.commit(null)

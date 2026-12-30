@@ -3,6 +3,7 @@ class_name CarFactory
 ## VehicleWheel3D nodes (from named wheel meshes or derived from the body bounds),
 ## surface raycasts, audio and particle effects.
 
+
 static func create(car_id: String) -> Car:
 	var spec: Dictionary = AssetDB.car(car_id)
 	if spec.is_empty():
@@ -20,13 +21,17 @@ static func create(car_id: String) -> Car:
 	inst.name = "Body"
 
 	# --- wheels -------------------------------------------------------------------
-	var wheel_names: Dictionary = spec.get("wheel_nodes", {}) if spec.get("wheel_nodes") != null else {}
+	var wheel_names: Dictionary = (
+		spec.get("wheel_nodes", {}) if spec.get("wheel_nodes") != null else {}
+	)
 	var radius := float(spec.get("wheel_radius_m", 0.34))
 	var rest := float(cls.get("wheel_rest_length", 0.3))
 	var travel := float(cls.get("suspension_travel", 0.2))
 	var wheel_mesh_nodes: Dictionary = {}
 	for key in ["fl", "fr", "rl", "rr"]:
-		var n: Node3D = _find_node(inst, String(wheel_names.get(key, ""))) if wheel_names.has(key) else null
+		var n: Node3D = (
+			_find_node(inst, String(wheel_names.get(key, ""))) if wheel_names.has(key) else null
+		)
 		if n != null:
 			wheel_mesh_nodes[key] = n
 	var bbox := _combined_aabb(inst)
@@ -37,10 +42,14 @@ static func create(car_id: String) -> Car:
 		var fl: Node3D = wheel_mesh_nodes["fl"]
 		var fr: Node3D = wheel_mesh_nodes["fr"]
 		track_w = absf(_relative(fl, inst).origin.x - _relative(fr, inst).origin.x)
-		wheelbase = absf(_relative(fl, inst).origin.z - _relative(wheel_mesh_nodes["rl"], inst).origin.z)
+		wheelbase = absf(
+			_relative(fl, inst).origin.z - _relative(wheel_mesh_nodes["rl"], inst).origin.z
+		)
 		var wb: Node3D = wheel_mesh_nodes["fl"]
 		var mesh_aabb := _combined_aabb(wb)
-		radius = maxf(mesh_aabb.size.y, mesh_aabb.size.x) * 0.5 if mesh_aabb.size.y > 0.01 else radius
+		radius = (
+			maxf(mesh_aabb.size.y, mesh_aabb.size.x) * 0.5 if mesh_aabb.size.y > 0.01 else radius
+		)
 	var positions := {
 		"fl": Vector3(-track_w * 0.5, 0, -wheelbase * 0.5),
 		"fr": Vector3(track_w * 0.5, 0, -wheelbase * 0.5),
@@ -63,7 +72,9 @@ static func create(car_id: String) -> Car:
 		wheel.wheel_roll_influence = float(cls.get("wheel_roll_influence", 0.3))
 		wheel.wheel_friction_slip = float(cls.get("friction_slip_road", 2.4))
 		wheel.use_as_steering = key.begins_with("f")
-		wheel.use_as_traction = String(spec.get("drivetrain", "rwd")) == "awd" or not key.begins_with("f")
+		wheel.use_as_traction = (
+			String(spec.get("drivetrain", "rwd")) == "awd" or not key.begins_with("f")
+		)
 		var pos: Vector3 = positions[key]
 		pos.y = radius + rest * 0.72 + height
 		wheel.position = pos
@@ -74,7 +85,9 @@ static func create(car_id: String) -> Car:
 			# the wheel mesh spins with the physics wheel; keep only its rotation offset
 			mesh_node.get_parent().remove_child(mesh_node)
 			var spin_fix := float(spec.get("wheel_mesh_roll_deg", 0.0))
-			mesh_node.transform = Transform3D(Basis(Vector3(1, 0, 0), deg_to_rad(spin_fix)), Vector3.ZERO)
+			mesh_node.transform = Transform3D(
+				Basis(Vector3(1, 0, 0), deg_to_rad(spin_fix)), Vector3.ZERO
+			)
 			wheel.add_child(mesh_node)
 		# surface probe: raycast straight down from the wheel origin
 		var ray := RayCast3D.new()
@@ -94,7 +107,12 @@ static func create(car_id: String) -> Car:
 			shape = hm.mesh.create_convex_shape(true, true)
 		hull_inst.queue_free()
 	if shape == null:
-		push_warning("CarFactory: %s has no Blender hull; deriving a convex shape from the body mesh" % car_id)
+		push_warning(
+			(
+				"CarFactory: %s has no Blender hull; deriving a convex shape from the body mesh"
+				% car_id
+			)
+		)
 		var bm := _first_mesh(inst)
 		if bm != null:
 			shape = bm.mesh.create_convex_shape(true, true)

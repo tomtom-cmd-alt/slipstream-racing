@@ -16,8 +16,14 @@ func _on_ready() -> void:
 			pos = i + 1
 	var header := Label.new()
 	header.theme_type_variation = "H2Label"
-	header.text = "%d ★   •   %d pts   •   P%d in standings" % [SaveSystem.stars_for_championship(ch_id),
-		int(SaveSystem.profile["championship_points"].get(ch_id, 0)), pos]
+	header.text = (
+		"%d ★   •   %d pts   •   P%d in standings"
+		% [
+			SaveSystem.stars_for_championship(ch_id),
+			int(SaveSystem.profile["championship_points"].get(ch_id, 0)),
+			pos
+		]
+	)
 	content.add_child(header)
 	for ev in ch.get("events", []):
 		var eid := String(ev.get("id", ""))
@@ -26,13 +32,33 @@ func _on_ready() -> void:
 		var fmt := String(ev.get("format", "circuit"))
 		if bool(ev.get("reverse_grid", false)):
 			fmt = "reverse grid"
-		var track_name := String(AssetDB.track(String(ev.get("track", ""))).get("name", ev.get("track", "")))
-		var ev_name := String(ev.get("name", "")).replace("Round %d — " % int(ev.get("round", 0)), "")
-		var text := "R%d  %s\n     %s  •  %s  •  %s" % [int(ev.get("round", 0)), ev_name, track_name, fmt, String(ev.get("weather", "")).to_upper()]
+		var track_name := String(
+			AssetDB.track(String(ev.get("track", ""))).get("name", ev.get("track", ""))
+		)
+		var ev_name := String(ev.get("name", "")).replace(
+			"Round %d — " % int(ev.get("round", 0)), ""
+		)
+		var text := (
+			"R%d  %s\n     %s  •  %s  •  %s"
+			% [
+				int(ev.get("round", 0)),
+				ev_name,
+				track_name,
+				fmt,
+				String(ev.get("weather", "")).to_upper()
+			]
+		)
 		if res.is_empty():
 			text += "\n     not raced yet"
 		else:
-			text += "\n     %d ★   best P%d   best lap %s" % [int(res.get("stars", 0)), int(res.get("best_position", 99)), App.format_time(float(res.get("best_lap", 0.0)))]
+			text += (
+				"\n     %d ★   best P%d   best lap %s"
+				% [
+					int(res.get("stars", 0)),
+					int(res.get("best_position", 99)),
+					App.format_time(float(res.get("best_lap", 0.0)))
+				]
+			)
 		var b := add_button(text, _open.bind(eid))
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.custom_minimum_size = Vector2(0, 84)

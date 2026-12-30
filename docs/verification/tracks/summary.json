@@ -1,0 +1,1749 @@
+{
+ "tracks": [
+  {
+   "id": "monza",
+   "name": "Autodromo Nazionale Monza",
+   "country": "IT",
+   "osm": {
+    "relation_id": 284565,
+    "way_ids": [
+     19842206,
+     179968257,
+     179968234,
+     179968242,
+     179968264,
+     179968220,
+     179968262,
+     179968245,
+     179968263,
+     179968229,
+     179968251,
+     179968230,
+     179968252,
+     179968228,
+     1443867792,
+     1443867793,
+     179968254,
+     179968226,
+     179968249,
+     179968239
+    ],
+    "start_node_id": 1828499259,
+    "fetched_at": "2026-12-30T01:42:35Z",
+    "direction": "clockwise",
+    "osm_oneway_reversed": false
+   },
+   "length_m": 5801.1,
+   "official_length_km": 5.793,
+   "length_error_pct": 0.14,
+   "turns_detected": 11,
+   "official_turns": 11,
+   "turns_error_pct": 0.0,
+   "props_total": 1205,
+   "props_by_type": {
+    "barrier_concrete": 630,
+    "barrier_chainlink": 21,
+    "cone_traffic": 39,
+    "tire_stack": 44,
+    "tree_fir_01": 59,
+    "tree_pine_01": 55,
+    "tree_island_01": 25,
+    "tree_island_02": 29,
+    "grandstand_seat": 216,
+    "marshal_post": 17,
+    "sign_start": 2,
+    "flood_light": 8,
+    "boulder_01": 23,
+    "grass_medium_01": 29,
+    "electricity_pole": 8
+   },
+   "elevation_range_m": [
+    178.6,
+    197.2
+   ],
+   "elev_max_diff_vs_open_meteo": 9.78,
+   "elev_mean_abs_diff_vs_open_meteo": 2.08,
+   "banking_max_deg": 8.1,
+   "width_m": 12.0,
+   "spline_rows": 2902,
+   "glb_bytes": 3387456,
+   "glb_meshes": {
+    "Road": {
+     "vertices": 11608,
+     "triangles": 17406,
+     "material": "Road",
+     "texture_set": "asphalt_02"
+    },
+    "Kerb": {
+     "vertices": 11200,
+     "triangles": 5600,
+     "material": "Kerb",
+     "texture_set": "gravel_concrete"
+    },
+    "Grass": {
+     "vertices": 21596,
+     "triangles": 10798,
+     "material": "Grass",
+     "texture_set": "brown_mud_leaves_01"
+    },
+    "Sand": {
+     "vertices": 1612,
+     "triangles": 806,
+     "material": "Sand",
+     "texture_set": "gravelly_sand"
+    },
+    "Walls": {
+     "vertices": 9992,
+     "triangles": 7494,
+     "material": "Walls",
+     "texture_set": "concrete_wall_007"
+    },
+    "PitLane": {
+     "vertices": 744,
+     "triangles": 742,
+     "material": "PitLane",
+     "texture_set": "asphalt_pit_lane"
+    },
+    "Terrain": {
+     "vertices": 25671,
+     "triangles": 50688,
+     "material": "Terrain",
+     "texture_set": "brown_mud_leaves_01"
+    }
+   },
+   "reference_image": "docs/verification/tracks/monza_reference.png",
+   "osm_tiles": {
+    "zoom": 13,
+    "tiles": [
+     "13/4307/2926",
+     "13/4307/2927"
+    ],
+    "attribution": "\u00a9 OpenStreetMap contributors"
+   }
+  },
+  {
+   "id": "silverstone",
+   "name": "Silverstone Circuit",
+   "country": "GB",
+   "osm": {
+    "relation_id": 51160,
+    "way_ids": [
+     169848884,
+     169800225,
+     169848882,
+     1588401720,
+     169800224,
+     169800222,
+     169618242,
+     169618240,
+     169618241,
+     169618245,
+     169609611,
+     169730588,
+     3571477,
+     169730585,
+     169730587,
+     169733768,
+     169730586,
+     430075118,
+     169733766,
+     169733769,
+     169733770,
+     169848880,
+     169848881,
+     55224168,
+     55224167,
+     169854842,
+     169800226,
+     169800223
+    ],
+    "start_node_id": 17660126,
+    "fetched_at": "2026-12-30T01:43:47Z",
+    "direction": "clockwise",
+    "osm_oneway_reversed": false
+   },
+   "length_m": 5887.9,
+   "official_length_km": 5.891,
+   "length_error_pct": -0.05,
+   "turns_detected": 17,
+   "official_turns": 18,
+   "turns_error_pct": -5.6,
+   "props_total": 1706,
+   "props_by_type": {
+    "barrier_concrete": 792,
+    "barrier_chainlink": 21,
+    "cone_traffic": 57,
+    "tire_stack": 80,
+    "tree_fir_01": 129,
+    "tree_pine_01": 106,
+    "tree_island_01": 106,
+    "tree_island_02": 59,
+    "grandstand_seat": 216,
+    "marshal_post": 17,
+    "sign_start": 2,
+    "flood_light": 4,
+    "boulder_01": 40,
+    "grass_medium_01": 73,
+    "electricity_pole": 4
+   },
+   "elevation_range_m": [
+    145.4,
+    158.0
+   ],
+   "elev_max_diff_vs_open_meteo": 4.06,
+   "elev_mean_abs_diff_vs_open_meteo": 1.77,
+   "banking_max_deg": 8.56,
+   "width_m": 13.0,
+   "spline_rows": 2945,
+   "glb_bytes": 4090676,
+   "glb_meshes": {
+    "Road": {
+     "vertices": 11780,
+     "triangles": 17664,
+     "material": "Road",
+     "texture_set": "asphalt_02"
+    },
+    "Kerb": {
+     "vertices": 22704,
+     "triangles": 11352,
+     "material": "Kerb",
+     "texture_set": "gravel_concrete"
+    },
+    "Grass": {
+     "vertices": 19988,
+     "triangles": 9994,
+     "material": "Grass",
+     "texture_set": "brown_mud_leaves_01"
+    },
+    "Sand": {
+     "vertices": 3564,
+     "triangles": 1782,
+     "material": "Sand",
+     "texture_set": "gravelly_sand"
+    },
+    "Walls": {
+     "vertices": 12568,
+     "triangles": 9426,
+     "material": "Walls",
+     "texture_set": "concrete_wall_007"
+    },
+    "PitLane": {
+     "vertices": 1130,
+     "triangles": 1128,
+     "material": "PitLane",
+     "texture_set": "asphalt_pit_lane"
+    },
+    "Terrain": {
+     "vertices": 25414,
+     "triangles": 50180,
+     "material": "Terrain",
+     "texture_set": "brown_mud_leaves_01"
+    }
+   },
+   "reference_image": "docs/verification/tracks/silverstone_reference.png",
+   "osm_tiles": {
+    "zoom": 14,
+    "tiles": [
+     "14/8145/5406",
+     "14/8145/5407",
+     "14/8146/5406",
+     "14/8146/5407"
+    ],
+    "attribution": "\u00a9 OpenStreetMap contributors"
+   }
+  },
+  {
+   "id": "spa",
+   "name": "Circuit de Spa-Francorchamps",
+   "country": "BE",
+   "osm": {
+    "relation_id": 284560,
+    "way_ids": [
+     613486590,
+     175178448,
+     126807110,
+     126835639,
+     126835637,
+     126835638,
+     1430527230,
+     24449918,
+     126807113,
+     175195997,
+     126807111,
+     126807112,
+     1359025268,
+     126807106,
+     1359025267,
+     126807103,
+     126807101,
+     126807109,
+     126807116,
+     175371353,
+     175371365,
+     126807100,
+     176133746,
+     126807114,
+     176133745,
+     178964809,
+     126807105,
+     637268672,
+     126807099,
+     175178443
+    ],
+    "start_node_id": 258602622,
+    "fetched_at": "2026-12-30T01:43:50Z",
+    "direction": "clockwise",
+    "osm_oneway_reversed": false
+   },
+   "length_m": 7003.9,
+   "official_length_km": 7.004,
+   "length_error_pct": -0.0,
+   "turns_detected": 17,
+   "official_turns": 19,
+   "turns_error_pct": -10.5,
+   "props_total": 1642,
+   "props_by_type": {
+    "barrier_concrete": 871,
+    "barrier_chainlink": 21,
+    "cone_traffic": 57,
+    "tire_stack": 71,
+    "tree_fir_01": 121,
+    "tree_pine_01": 101,
+    "tree_island_01": 29,
+    "tree_island_02": 34,
+    "grandstand_seat": 216,
+    "marshal_post": 20,
+    "sign_start": 2,
+    "flood_light": 6,
+    "boulder_01": 40,
+    "grass_medium_01": 47,
+    "electricity_pole": 6
+   },
+   "elevation_range_m": [
+    364.3,
+    471.0
+   ],
+   "elev_max_diff_vs_open_meteo": 27.36,
+   "elev_mean_abs_diff_vs_open_meteo": 6.64,
+   "banking_max_deg": 8.08,
+   "width_m": 12.0,
+   "spline_rows": 3503,
+   "glb_bytes": 4344344,
+   "glb_meshes": {
+    "Road": {
+     "vertices": 14012,
+     "triangles": 21012,
+     "material": "Road",
+     "texture_set": "asphalt_02"
+    },
+    "Kerb": {
+     "vertices": 22768,
+     "triangles": 11384,
+     "material": "Kerb",
+     "texture_set": "gravel_concrete"
+    },
+    "Grass": {
+     "vertices": 24616,
+     "triangles": 12308,
+     "material": "Grass",
+     "texture_set": "brown_mud_leaves_01"
+    },
+    "Sand": {
+     "vertices": 3400,
+     "triangles": 1700,
+     "material": "Sand",
+     "texture_set": "gravelly_sand"
+    },
+    "Walls": {
+     "vertices": 13768,
+     "triangles": 10326,
+     "material": "Walls",
+     "texture_set": "concrete_wall_007"
+    },
+    "PitLane": {
+     "vertices": 722,
+     "triangles": 720,
+     "material": "PitLane",
+     "texture_set": "asphalt_pit_lane"
+    },
+    "Terrain": {
+     "vertices": 24830,
+     "triangles": 49020,
+     "material": "Terrain",
+     "texture_set": "brown_mud_leaves_01"
+    }
+   },
+   "reference_image": "docs/verification/tracks/spa_reference.png",
+   "osm_tiles": {
+    "zoom": 13,
+    "tiles": [
+     "13/4231/2762",
+     "13/4231/2763",
+     "13/4232/2762",
+     "13/4232/2763"
+    ],
+    "attribution": "\u00a9 OpenStreetMap contributors"
+   }
+  },
+  {
+   "id": "suzuka",
+   "name": "Suzuka International Racing Course",
+   "country": "JP",
+   "osm": {
+    "relation_id": 284570,
+    "way_ids": [
+     183391640,
+     183391643,
+     183391645,
+     183391644,
+     183391657,
+     183391636,
+     183391635,
+     183391628,
+     183391634,
+     183391629,
+     183391633,
+     183391631,
+     183391632,
+     183391630,
+     183391642,
+     411295349,
+     183391641,
+     183391656,
+     183391664,
+     183391655,
+     183391662,
+     183391658,
+     183391646,
+     183391659,
+     183391651,
+     411295347,
+     183391649,
+     183391647,
+     411295351,
+     183391648,
+     411295348,
+     175231434,
+     183391652,
+     183391660,
+     411289989,
+     183391637,
+     183391639,
+     183391638,
+     183391661,
+     183391665
+    ],
+    "start_node_id": 1936780223,
+    "fetched_at": "2026-12-30T01:43:57Z",
+    "direction": "clockwise",
+    "osm_oneway_reversed": false
+   },
+   "length_m": 5815.1,
+   "official_length_km": 5.807,
+   "length_error_pct": 0.14,
+   "turns_detected": 17,
+   "official_turns": 18,
+   "turns_error_pct": -5.6,
+   "props_total": 1753,
+   "props_by_type": {
+    "barrier_concrete": 939,
+    "barrier_chainlink": 21,
+    "cone_traffic": 57,
+    "tire_stack": 63,
+    "tree_fir_01": 89,
+    "tree_pine_01": 137,
+    "tree_island_01": 50,
+    "tree_island_02": 31,
+    "grandstand_seat": 216,
+    "marshal_post": 17,
+    "sign_start": 2,
+    "flood_light": 6,
+    "boulder_01": 40,
+    "grass_medium_01": 79,
+    "electricity_pole": 6
+   },
+   "elevation_range_m": [
+    15.8,
+    61.4
+   ],
+   "elev_max_diff_vs_open_meteo": 15.89,
+   "elev_mean_abs_diff_vs_open_meteo": 5.85,
+   "banking_max_deg": 9.43,
+   "width_m": 12.0,
+   "spline_rows": 2909,
+   "glb_bytes": 4265036,
+   "glb_meshes": {
+    "Road": {
+     "vertices": 11636,
+     "triangles": 17448,
+     "material": "Road",
+     "texture_set": "asphalt_02"
+    },
+    "Kerb": {
+     "vertices": 26016,
+     "triangles": 13008,
+     "material": "Kerb",
+     "texture_set": "gravel_concrete"
+    },
+    "Grass": {
+     "vertices": 19600,
+     "triangles": 9800,
+     "material": "Grass",
+     "texture_set": "brown_mud_leaves_01"
+    },
+    "Sand": {
+     "vertices": 3664,
+     "triangles": 1832,
+     "material": "Sand",
+     "texture_set": "gravelly_sand"
+    },
+    "Walls": {
+     "vertices": 14920,
+     "triangles": 11190,
+     "material": "Walls",
+     "texture_set": "concrete_wall_007"
+    },
+    "PitLane": {
+     "vertices": 890,
+     "triangles": 888,
+     "material": "PitLane",
+     "texture_set": "asphalt_pit_lane"
+    },
+    "Terrain": {
+     "vertices": 24156,
+     "triangles": 47674,
+     "material": "Terrain",
+     "texture_set": "brown_mud_leaves_01"
+    }
+   },
+   "reference_image": "docs/verification/tracks/suzuka_reference.png",
+   "osm_tiles": {
+    "zoom": 14,
+    "tiles": [
+     "14/14405/6498",
+     "14/14406/6498"
+    ],
+    "attribution": "\u00a9 OpenStreetMap contributors"
+   }
+  },
+  {
+   "id": "nurburgring",
+   "name": "N\u00fcrburgring Grand Prix Strecke",
+   "country": "DE",
+   "osm": {
+    "relation_id": 38567,
+    "way_ids": [
+     1149161210,
+     820679447,
+     820679448,
+     820679446,
+     1113009623,
+     820679445,
+     820330155,
+     820330154,
+     1113009624,
+     820330153,
+     820330152,
+     1079809245,
+     1443047845,
+     1443047844,
+     27852990,
+     820679450,
+     1149161208,
+     1443047846,
+     1443047847,
+     1079809244
+    ],
+    "start_node_id": 290934248,
+    "fetched_at": "2026-12-30T01:44:19Z",
+    "direction": "clockwise",
+    "osm_oneway_reversed": false
+   },
+   "length_m": 5122.1,
+   "official_length_km": 5.148,
+   "length_error_pct": -0.5,
+   "turns_detected": 15,
+   "official_turns": 15,
+   "turns_error_pct": 0.0,
+   "props_total": 1337,
+   "props_by_type": {
+    "barrier_concrete": 665,
+    "barrier_chainlink": 21,
+    "cone_traffic": 45,
+    "tire_stack": 58,
+    "tree_fir_01": 107,
+    "tree_pine_01": 62,
+    "tree_island_01": 29,
+    "tree_island_02": 18,
+    "grandstand_seat": 216,
+    "marshal_post": 15,
+    "sign_start": 2,
+    "flood_light": 6,
+    "boulder_01": 31,
+    "grass_medium_01": 57,
+    "electricity_pole": 5
+   },
+   "elevation_range_m": [
+    566.2,
+    621.9
+   ],
+   "elev_max_diff_vs_open_meteo": 18.65,
+   "elev_mean_abs_diff_vs_open_meteo": 3.05,
+   "banking_max_deg": 9.06,
+   "width_m": 12.0,
+   "spline_rows": 2562,
+   "glb_bytes": 3737644,
+   "glb_meshes": {
+    "Road": {
+     "vertices": 10248,
+     "triangles": 15366,
+     "material": "Road",
+     "texture_set": "asphalt_02"
+    },
+    "Kerb": {
+     "vertices": 17456,
+     "triangles": 8728,
+     "material": "Kerb",
+     "texture_set": "gravel_concrete"
+    },
+    "Grass": {
+     "vertices": 17496,
+     "triangles": 8748,
+     "material": "Grass",
+     "texture_set": "brown_mud_leaves_01"
+    },
+    "Sand": {
+     "vertices": 2992,
+     "triangles": 1496,
+     "material": "Sand",
+     "texture_set": "gravelly_sand"
+    },
+    "Walls": {
+     "vertices": 10544,
+     "triangles": 7908,
+     "material": "Walls",
+     "texture_set": "concrete_wall_007"
+    },
+    "Terrain": {
+     "vertices": 30030,
+     "triangles": 59364,
+     "material": "Terrain",
+     "texture_set": "brown_mud_leaves_01"
+    }
+   },
+   "reference_image": "docs/verification/tracks/nurburgring_reference.png",
+   "osm_tiles": {
+    "zoom": 14,
+    "tiles": [
+     "14/8507/5532",
+     "14/8507/5533",
+     "14/8508/5532",
+     "14/8508/5533"
+    ],
+    "attribution": "\u00a9 OpenStreetMap contributors"
+   }
+  },
+  {
+   "id": "interlagos",
+   "name": "Aut\u00f3dromo Jos\u00e9 Carlos Pace (Interlagos)",
+   "country": "BR",
+   "osm": {
+    "relation_id": null,
+    "way_ids": [
+     138567234,
+     138566995,
+     138567001,
+     138566996,
+     807691486,
+     138567000,
+     138566997,
+     138566994,
+     138567002,
+     190164735,
+     138566998,
+     138566993,
+     190164734,
+     138566999,
+     138567236,
+     189535472,
+     190164736,
+     138567242,
+     190164737,
+     138567239,
+     190164733,
+     138567241,
+     131439569,
+     189535473,
+     807691487
+    ],
+    "start_node_id": 386795212,
+    "fetched_at": "2026-12-30T01:42:56Z",
+    "direction": "counterclockwise",
+    "osm_oneway_reversed": false
+   },
+   "length_m": 4314.0,
+   "official_length_km": 4.309,
+   "length_error_pct": 0.12,
+   "turns_detected": 14,
+   "official_turns": 15,
+   "turns_error_pct": -6.7,
+   "props_total": 1623,
+   "props_by_type": {
+    "barrier_concrete": 683,
+    "barrier_chainlink": 21,
+    "cone_traffic": 48,
+    "tire_stack": 53,
+    "tree_fir_01": 20,
+    "tree_pine_01": 124,
+    "tree_island_01": 174,
+    "tree_island_02": 82,
+    "grandstand_seat": 216,
+    "marshal_post": 12,
+    "sign_start": 2,
+    "flood_light": 4,
+    "boulder_01": 40,
+    "grass_medium_01": 140,
+    "electricity_pole": 4
+   },
+   "elevation_range_m": [
+    744.4,
+    788.8
+   ],
+   "elev_max_diff_vs_open_meteo": 14.27,
+   "elev_mean_abs_diff_vs_open_meteo": 4.2,
+   "banking_max_deg": 7.65,
+   "width_m": 12.0,
+   "spline_rows": 2158,
+   "glb_bytes": 3097772,
+   "glb_meshes": {
+    "Road": {
+     "vertices": 8632,
+     "triangles": 12942,
+     "material": "Road",
+     "texture_set": "asphalt_02"
+    },
+    "Kerb": {
+     "vertices": 19344,
+     "triangles": 9672,
+     "material": "Kerb",
+     "texture_set": "gravel_concrete"
+    },
+    "Grass": {
+     "vertices": 14044,
+     "triangles": 7022,
+     "material": "Grass",
+     "texture_set": "brown_mud_leaves_01"
+    },
+    "Sand": {
+     "vertices": 3212,
+     "triangles": 1606,
+     "material": "Sand",
+     "texture_set": "gravelly_sand"
+    },
+    "Walls": {
+     "vertices": 10848,
+     "triangles": 8136,
+     "material": "Walls",
+     "texture_set": "concrete_wall_007"
+    },
+    "PitLane": {
+     "vertices": 1380,
+     "triangles": 1378,
+     "material": "PitLane",
+     "texture_set": "asphalt_pit_lane"
+    },
+    "Terrain": {
+     "vertices": 15876,
+     "triangles": 31244,
+     "material": "Terrain",
+     "texture_set": "brown_mud_leaves_01"
+    }
+   },
+   "reference_image": "docs/verification/tracks/interlagos_reference.png",
+   "osm_tiles": {
+    "zoom": 15,
+    "tiles": [
+     "15/12133/18605",
+     "15/12133/18606"
+    ],
+    "attribution": "\u00a9 OpenStreetMap contributors"
+   }
+  },
+  {
+   "id": "laguna_seca",
+   "name": "WeatherTech Raceway Laguna Seca",
+   "country": "US",
+   "osm": {
+    "relation_id": null,
+    "way_ids": [
+     1315957507,
+     1315957503,
+     1315957506,
+     1315957502,
+     1315957508,
+     10464852,
+     1315957505,
+     1315957504
+    ],
+    "start_node_id": 89865318,
+    "fetched_at": "2026-12-30T01:44:32Z",
+    "direction": "clockwise",
+    "osm_oneway_reversed": true
+   },
+   "length_m": 3605.9,
+   "official_length_km": 3.602,
+   "length_error_pct": 0.11,
+   "turns_detected": 13,
+   "official_turns": 11,
+   "turns_error_pct": 18.2,
+   "props_total": 1373,
+   "props_by_type": {
+    "barrier_concrete": 491,
+    "barrier_chainlink": 21,
+    "cone_traffic": 45,
+    "tire_stack": 46,
+    "tree_fir_01": 40,
+    "tree_pine_01": 157,
+    "tree_island_01": 159,
+    "tree_island_02": 44,
+    "grandstand_seat": 216,
+    "marshal_post": 10,
+    "sign_start": 2,
+    "flood_light": 2,
+    "boulder_01": 40,
+    "grass_medium_01": 98,
+    "electricity_pole": 2
+   },
+   "elevation_range_m": [
+    229.1,
+    283.9
+   ],
+   "elev_max_diff_vs_open_meteo": 19.98,
+   "elev_mean_abs_diff_vs_open_meteo": 4.63,
+   "banking_max_deg": 8.38,
+   "width_m": 11.0,
+   "spline_rows": 1804,
+   "glb_bytes": 2617968,
+   "glb_meshes": {
+    "Road": {
+     "vertices": 7216,
+     "triangles": 10818,
+     "material": "Road",
+     "texture_set": "asphalt_02"
+    },
+    "Kerb": {
+     "vertices": 14800,
+     "triangles": 7400,
+     "material": "Kerb",
+     "texture_set": "gravel_concrete"
+    },
+    "Grass": {
+     "vertices": 12488,
+     "triangles": 6244,
+     "material": "Grass",
+     "texture_set": "brown_mud_leaves_01"
+    },
+    "Sand": {
+     "vertices": 1936,
+     "triangles": 968,
+     "material": "Sand",
+     "texture_set": "gravelly_sand"
+    },
+    "Walls": {
+     "vertices": 7784,
+     "triangles": 5838,
+     "material": "Walls",
+     "texture_set": "concrete_wall_007"
+    },
+    "PitLane": {
+     "vertices": 1002,
+     "triangles": 1000,
+     "material": "PitLane",
+     "texture_set": "asphalt_pit_lane"
+    },
+    "Terrain": {
+     "vertices": 16680,
+     "triangles": 32844,
+     "material": "Terrain",
+     "texture_set": "brown_mud_leaves_01"
+    }
+   },
+   "reference_image": "docs/verification/tracks/laguna_seca_reference.png",
+   "osm_tiles": {
+    "zoom": 15,
+    "tiles": [
+     "15/5301/12801",
+     "15/5301/12802",
+     "15/5302/12801",
+     "15/5302/12802"
+    ],
+    "attribution": "\u00a9 OpenStreetMap contributors"
+   }
+  },
+  {
+   "id": "bathurst",
+   "name": "Mount Panorama Circuit",
+   "country": "AU",
+   "osm": {
+    "relation_id": 6942508,
+    "way_ids": [
+     30111085,
+     414156373,
+     306192511,
+     306192514,
+     306192513,
+     30111107,
+     306192502,
+     306192501,
+     414156366,
+     306192504,
+     414156376,
+     306192503,
+     306192500,
+     30111102,
+     414156370,
+     1115461019,
+     306192512
+    ],
+    "start_node_id": 440697134,
+    "fetched_at": "2026-12-30T01:44:36Z",
+    "direction": "clockwise",
+    "osm_oneway_reversed": true
+   },
+   "length_m": 6204.2,
+   "official_length_km": 6.213,
+   "length_error_pct": -0.14,
+   "turns_detected": 22,
+   "official_turns": 23,
+   "turns_error_pct": -4.3,
+   "props_total": 1575,
+   "props_by_type": {
+    "barrier_concrete": 756,
+    "barrier_chainlink": 21,
+    "cone_traffic": 72,
+    "tire_stack": 78,
+    "tree_fir_01": 15,
+    "tree_pine_01": 60,
+    "tree_island_01": 153,
+    "tree_island_02": 59,
+    "grandstand_seat": 216,
+    "marshal_post": 18,
+    "sign_start": 2,
+    "flood_light": 8,
+    "boulder_01": 40,
+    "grass_medium_01": 69,
+    "electricity_pole": 8
+   },
+   "elevation_range_m": [
+    697.0,
+    875.4
+   ],
+   "elev_max_diff_vs_open_meteo": 22.73,
+   "elev_mean_abs_diff_vs_open_meteo": 4.74,
+   "banking_max_deg": 8.5,
+   "width_m": 9.0,
+   "spline_rows": 3103,
+   "glb_bytes": 4006704,
+   "glb_meshes": {
+    "Road": {
+     "vertices": 12412,
+     "triangles": 18612,
+     "material": "Road",
+     "texture_set": "asphalt_02"
+    },
+    "Kerb": {
+     "vertices": 19120,
+     "triangles": 9560,
+     "material": "Kerb",
+     "texture_set": "gravel_concrete"
+    },
+    "Grass": {
+     "vertices": 21856,
+     "triangles": 10928,
+     "material": "Grass",
+     "texture_set": "brown_mud_leaves_01"
+    },
+    "Sand": {
+     "vertices": 2960,
+     "triangles": 1480,
+     "material": "Sand",
+     "texture_set": "gravelly_sand"
+    },
+    "Walls": {
+     "vertices": 12008,
+     "triangles": 9006,
+     "material": "Walls",
+     "texture_set": "concrete_wall_007"
+    },
+    "PitLane": {
+     "vertices": 746,
+     "triangles": 744,
+     "material": "PitLane",
+     "texture_set": "asphalt_pit_lane"
+    },
+    "Terrain": {
+     "vertices": 26865,
+     "triangles": 53064,
+     "material": "Terrain",
+     "texture_set": "brown_mud_leaves_01"
+    }
+   },
+   "reference_image": "docs/verification/tracks/bathurst_reference.png",
+   "osm_tiles": {
+    "zoom": 14,
+    "tiles": [
+     "14/14998/9808",
+     "14/14998/9809"
+    ],
+    "attribution": "\u00a9 OpenStreetMap contributors"
+   }
+  },
+  {
+   "id": "cota",
+   "name": "Circuit of the Americas",
+   "country": "US",
+   "osm": {
+    "relation_id": 6537729,
+    "way_ids": [
+     118258939,
+     118258950,
+     118258954,
+     118258956,
+     514758200,
+     514820043,
+     514820041,
+     118258930,
+     118258958,
+     118258962,
+     118258931,
+     118258929,
+     118258946,
+     118258935,
+     118258951,
+     118258940,
+     1571489343,
+     118258942,
+     118258947,
+     118258943,
+     118258961,
+     118258928,
+     514836010,
+     118258933,
+     118258937,
+     118258952,
+     514836011,
+     118256423,
+     118258957,
+     118258959
+    ],
+    "start_node_id": 7909207460,
+    "fetched_at": "2026-12-30T01:44:40Z",
+    "direction": "counterclockwise",
+    "osm_oneway_reversed": false
+   },
+   "length_m": 5509.1,
+   "official_length_km": 5.513,
+   "length_error_pct": -0.07,
+   "turns_detected": 18,
+   "official_turns": 20,
+   "turns_error_pct": -10.0,
+   "props_total": 1429,
+   "props_by_type": {
+    "barrier_concrete": 718,
+    "barrier_chainlink": 21,
+    "cone_traffic": 60,
+    "tire_stack": 74,
+    "tree_fir_01": 13,
+    "tree_pine_01": 73,
+    "tree_island_01": 88,
+    "tree_island_02": 44,
+    "grandstand_seat": 216,
+    "marshal_post": 16,
+    "sign_start": 2,
+    "flood_light": 6,
+    "boulder_01": 40,
+    "grass_medium_01": 52,
+    "electricity_pole": 6
+   },
+   "elevation_range_m": [
+    146.3,
+    182.6
+   ],
+   "elev_max_diff_vs_open_meteo": 12.33,
+   "elev_mean_abs_diff_vs_open_meteo": 2.23,
+   "banking_max_deg": 9.07,
+   "width_m": 13.0,
+   "spline_rows": 2756,
+   "glb_bytes": 3707932,
+   "glb_meshes": {
+    "Road": {
+     "vertices": 11024,
+     "triangles": 16530,
+     "material": "Road",
+     "texture_set": "asphalt_02"
+    },
+    "Kerb": {
+     "vertices": 20064,
+     "triangles": 10032,
+     "material": "Kerb",
+     "texture_set": "gravel_concrete"
+    },
+    "Grass": {
+     "vertices": 18696,
+     "triangles": 9348,
+     "material": "Grass",
+     "texture_set": "brown_mud_leaves_01"
+    },
+    "Sand": {
+     "vertices": 3344,
+     "triangles": 1672,
+     "material": "Sand",
+     "texture_set": "gravelly_sand"
+    },
+    "Walls": {
+     "vertices": 11384,
+     "triangles": 8538,
+     "material": "Walls",
+     "texture_set": "concrete_wall_007"
+    },
+    "PitLane": {
+     "vertices": 952,
+     "triangles": 950,
+     "material": "PitLane",
+     "texture_set": "asphalt_pit_lane"
+    },
+    "Terrain": {
+     "vertices": 22814,
+     "triangles": 45012,
+     "material": "Terrain",
+     "texture_set": "brown_mud_leaves_01"
+    }
+   },
+   "reference_image": "docs/verification/tracks/cota_reference.png",
+   "osm_tiles": {
+    "zoom": 14,
+    "tiles": [
+     "14/3748/6752",
+     "14/3749/6752"
+    ],
+    "attribution": "\u00a9 OpenStreetMap contributors"
+   }
+  },
+  {
+   "id": "road_america",
+   "name": "Road America",
+   "country": "US",
+   "osm": {
+    "relation_id": 6432758,
+    "way_ids": [
+     122090289,
+     122090268,
+     122090299,
+     122090258,
+     122090260,
+     122090240,
+     122090275,
+     122090272,
+     122090284,
+     122090298,
+     110527567,
+     122090265,
+     122090279,
+     122090248,
+     122090267,
+     122090239,
+     122090291,
+     122090276,
+     122090286,
+     122090295,
+     122090252,
+     122090243,
+     122090251,
+     122090282,
+     122090297,
+     122090270,
+     122090263
+    ],
+    "start_node_id": 4317202676,
+    "fetched_at": "2026-12-30T01:44:44Z",
+    "direction": "clockwise",
+    "osm_oneway_reversed": false
+   },
+   "length_m": 6446.5,
+   "official_length_km": 6.515,
+   "length_error_pct": -1.05,
+   "turns_detected": 12,
+   "official_turns": 14,
+   "turns_error_pct": -14.3,
+   "props_total": 1712,
+   "props_by_type": {
+    "barrier_concrete": 833,
+    "barrier_chainlink": 21,
+    "cone_traffic": 36,
+    "tire_stack": 51,
+    "tree_fir_01": 115,
+    "tree_pine_01": 151,
+    "tree_island_01": 87,
+    "tree_island_02": 47,
+    "grandstand_seat": 216,
+    "marshal_post": 18,
+    "sign_start": 2,
+    "flood_light": 10,
+    "boulder_01": 40,
+    "grass_medium_01": 77,
+    "electricity_pole": 8
+   },
+   "elevation_range_m": [
+    269.3,
+    324.8
+   ],
+   "elev_max_diff_vs_open_meteo": 15.71,
+   "elev_mean_abs_diff_vs_open_meteo": 2.91,
+   "banking_max_deg": 8.8,
+   "width_m": 12.0,
+   "spline_rows": 3224,
+   "glb_bytes": 4015272,
+   "glb_meshes": {
+    "Road": {
+     "vertices": 12896,
+     "triangles": 19338,
+     "material": "Road",
+     "texture_set": "asphalt_02"
+    },
+    "Kerb": {
+     "vertices": 16464,
+     "triangles": 8232,
+     "material": "Kerb",
+     "texture_set": "gravel_concrete"
+    },
+    "Grass": {
+     "vertices": 23156,
+     "triangles": 11578,
+     "material": "Grass",
+     "texture_set": "brown_mud_leaves_01"
+    },
+    "Sand": {
+     "vertices": 2628,
+     "triangles": 1314,
+     "material": "Sand",
+     "texture_set": "gravelly_sand"
+    },
+    "Walls": {
+     "vertices": 13248,
+     "triangles": 9936,
+     "material": "Walls",
+     "texture_set": "concrete_wall_007"
+    },
+    "Terrain": {
+     "vertices": 28564,
+     "triangles": 56448,
+     "material": "Terrain",
+     "texture_set": "brown_mud_leaves_01"
+    }
+   },
+   "reference_image": "docs/verification/tracks/road_america_reference.png",
+   "osm_tiles": {
+    "zoom": 14,
+    "tiles": [
+     "14/4186/5969",
+     "14/4186/5970",
+     "14/4187/5969",
+     "14/4187/5970"
+    ],
+    "attribution": "\u00a9 OpenStreetMap contributors"
+   }
+  },
+  {
+   "id": "brands_hatch",
+   "name": "Brands Hatch Grand Prix Circuit",
+   "country": "GB",
+   "osm": {
+    "relation_id": 7218462,
+    "way_ids": [
+     25804641,
+     25804999,
+     25805047,
+     171570163,
+     25805049,
+     171570165,
+     25805072,
+     171570251,
+     171570252,
+     820329315,
+     171570166,
+     25805012,
+     25804653,
+     171570161,
+     25804669,
+     171570167,
+     25804846,
+     25804824,
+     25804875,
+     820329314,
+     171570164,
+     25804935,
+     171570162,
+     4906929,
+     25804993
+    ],
+    "start_node_id": 1825805772,
+    "fetched_at": "2026-12-30T01:44:48Z",
+    "direction": "clockwise",
+    "osm_oneway_reversed": false
+   },
+   "length_m": 3901.2,
+   "official_length_km": 3.916,
+   "length_error_pct": -0.38,
+   "turns_detected": 12,
+   "official_turns": 9,
+   "turns_error_pct": 33.3,
+   "props_total": 1553,
+   "props_by_type": {
+    "barrier_concrete": 541,
+    "barrier_chainlink": 21,
+    "cone_traffic": 42,
+    "tire_stack": 47,
+    "tree_fir_01": 93,
+    "tree_pine_01": 126,
+    "tree_island_01": 125,
+    "tree_island_02": 56,
+    "grandstand_seat": 216,
+    "marshal_post": 11,
+    "sign_start": 2,
+    "flood_light": 4,
+    "boulder_01": 40,
+    "grass_medium_01": 226,
+    "electricity_pole": 3
+   },
+   "elevation_range_m": [
+    114.5,
+    149.1
+   ],
+   "elev_max_diff_vs_open_meteo": 21.99,
+   "elev_mean_abs_diff_vs_open_meteo": 5.92,
+   "banking_max_deg": 8.0,
+   "width_m": 10.0,
+   "spline_rows": 1952,
+   "glb_bytes": 2822588,
+   "glb_meshes": {
+    "Road": {
+     "vertices": 7808,
+     "triangles": 11706,
+     "material": "Road",
+     "texture_set": "asphalt_02"
+    },
+    "Kerb": {
+     "vertices": 17088,
+     "triangles": 8544,
+     "material": "Kerb",
+     "texture_set": "gravel_concrete"
+    },
+    "Grass": {
+     "vertices": 13236,
+     "triangles": 6618,
+     "material": "Grass",
+     "texture_set": "brown_mud_leaves_01"
+    },
+    "Sand": {
+     "vertices": 2372,
+     "triangles": 1186,
+     "material": "Sand",
+     "texture_set": "gravelly_sand"
+    },
+    "Walls": {
+     "vertices": 8616,
+     "triangles": 6462,
+     "material": "Walls",
+     "texture_set": "concrete_wall_007"
+    },
+    "PitLane": {
+     "vertices": 562,
+     "triangles": 560,
+     "material": "PitLane",
+     "texture_set": "asphalt_pit_lane"
+    },
+    "Terrain": {
+     "vertices": 16875,
+     "triangles": 33232,
+     "material": "Terrain",
+     "texture_set": "brown_mud_leaves_01"
+    }
+   },
+   "reference_image": "docs/verification/tracks/brands_hatch_reference.png",
+   "osm_tiles": {
+    "zoom": 15,
+    "tiles": [
+     "15/16407/10917",
+     "15/16407/10918",
+     "15/16408/10917",
+     "15/16408/10918"
+    ],
+    "attribution": "\u00a9 OpenStreetMap contributors"
+   }
+  },
+  {
+   "id": "zandvoort",
+   "name": "Circuit Zandvoort",
+   "country": "NL",
+   "osm": {
+    "relation_id": 13545573,
+    "way_ids": [
+     1311522211,
+     1311522212,
+     1313671989,
+     1311522213,
+     1313671990,
+     1311522214,
+     1311522215,
+     1311522216,
+     1311522217,
+     1311522218,
+     1311566938,
+     1311566937,
+     1313671991,
+     1311566939,
+     1313671992,
+     1311566940,
+     1311710253,
+     24626850,
+     1311765615,
+     1311802779,
+     1311822339,
+     1311822340,
+     1311822341,
+     1311879069
+    ],
+    "start_node_id": 12148116709,
+    "fetched_at": "2026-12-30T01:44:51Z",
+    "direction": "clockwise",
+    "osm_oneway_reversed": false
+   },
+   "length_m": 4259.4,
+   "official_length_km": 4.259,
+   "length_error_pct": 0.01,
+   "turns_detected": 13,
+   "official_turns": 14,
+   "turns_error_pct": -7.1,
+   "props_total": 1597,
+   "props_by_type": {
+    "barrier_concrete": 763,
+    "barrier_chainlink": 21,
+    "cone_traffic": 39,
+    "tire_stack": 50,
+    "tree_fir_01": 63,
+    "tree_pine_01": 198,
+    "tree_island_01": 47,
+    "tree_island_02": 37,
+    "grandstand_seat": 216,
+    "marshal_post": 12,
+    "sign_start": 2,
+    "flood_light": 6,
+    "boulder_01": 40,
+    "grass_medium_01": 97,
+    "electricity_pole": 6
+   },
+   "elevation_range_m": [
+    3.4,
+    8.6
+   ],
+   "elev_max_diff_vs_open_meteo": 3.25,
+   "elev_mean_abs_diff_vs_open_meteo": 1.15,
+   "banking_max_deg": 9.0,
+   "width_m": 12.0,
+   "spline_rows": 2131,
+   "glb_bytes": 3230580,
+   "glb_meshes": {
+    "Road": {
+     "vertices": 8524,
+     "triangles": 12780,
+     "material": "Road",
+     "texture_set": "asphalt_02"
+    },
+    "Kerb": {
+     "vertices": 21024,
+     "triangles": 10512,
+     "material": "Kerb",
+     "texture_set": "gravel_concrete"
+    },
+    "Grass": {
+     "vertices": 13908,
+     "triangles": 6954,
+     "material": "Grass",
+     "texture_set": "brown_mud_leaves_01"
+    },
+    "Sand": {
+     "vertices": 3132,
+     "triangles": 1566,
+     "material": "Sand",
+     "texture_set": "gravelly_sand"
+    },
+    "Walls": {
+     "vertices": 12136,
+     "triangles": 9102,
+     "material": "Walls",
+     "texture_set": "concrete_wall_007"
+    },
+    "Terrain": {
+     "vertices": 17375,
+     "triangles": 34224,
+     "material": "Terrain",
+     "texture_set": "brown_mud_leaves_01"
+    }
+   },
+   "reference_image": "docs/verification/tracks/zandvoort_reference.png",
+   "osm_tiles": {
+    "zoom": 15,
+    "tiles": [
+     "15/16797/10765",
+     "15/16797/10766",
+     "15/16798/10765",
+     "15/16798/10766"
+    ],
+    "attribution": "\u00a9 OpenStreetMap contributors"
+   }
+  },
+  {
+   "id": "indianapolis",
+   "name": "Indianapolis Motor Speedway Road Course",
+   "country": "US",
+   "osm": {
+    "relation_id": 20573734,
+    "way_ids": [
+     588780271,
+     992135043,
+     588780307,
+     297115178,
+     1213055864,
+     1213055866
+    ],
+    "start_node_id": 654491877,
+    "fetched_at": "2026-12-30T01:44:59Z",
+    "direction": "counterclockwise",
+    "osm_oneway_reversed": true
+   },
+   "length_m": 3916.9,
+   "official_length_km": 3.925,
+   "length_error_pct": -0.21,
+   "turns_detected": 15,
+   "official_turns": 14,
+   "turns_error_pct": 7.1,
+   "props_total": 1255,
+   "props_by_type": {
+    "barrier_concrete": 626,
+    "barrier_chainlink": 21,
+    "cone_traffic": 45,
+    "tire_stack": 61,
+    "tree_fir_01": 29,
+    "tree_pine_01": 62,
+    "tree_island_01": 57,
+    "tree_island_02": 27,
+    "grandstand_seat": 216,
+    "marshal_post": 11,
+    "sign_start": 2,
+    "flood_light": 6,
+    "boulder_01": 36,
+    "grass_medium_01": 50,
+    "electricity_pole": 6
+   },
+   "elevation_range_m": [
+    220.6,
+    224.3
+   ],
+   "elev_max_diff_vs_open_meteo": 5.04,
+   "elev_mean_abs_diff_vs_open_meteo": 0.9,
+   "banking_max_deg": 6.76,
+   "width_m": 12.0,
+   "spline_rows": 1959,
+   "glb_bytes": 2937232,
+   "glb_meshes": {
+    "Road": {
+     "vertices": 7836,
+     "triangles": 11748,
+     "material": "Road",
+     "texture_set": "asphalt_02"
+    },
+    "Kerb": {
+     "vertices": 15584,
+     "triangles": 7792,
+     "material": "Kerb",
+     "texture_set": "gravel_concrete"
+    },
+    "Grass": {
+     "vertices": 13152,
+     "triangles": 6576,
+     "material": "Grass",
+     "texture_set": "brown_mud_leaves_01"
+    },
+    "Sand": {
+     "vertices": 2512,
+     "triangles": 1256,
+     "material": "Sand",
+     "texture_set": "gravelly_sand"
+    },
+    "Walls": {
+     "vertices": 9952,
+     "triangles": 7464,
+     "material": "Walls",
+     "texture_set": "concrete_wall_007"
+    },
+    "Terrain": {
+     "vertices": 20570,
+     "triangles": 40548,
+     "material": "Terrain",
+     "texture_set": "brown_mud_leaves_01"
+    }
+   },
+   "reference_image": "docs/verification/tracks/indianapolis_reference.png",
+   "osm_tiles": {
+    "zoom": 14,
+    "tiles": [
+     "14/4267/6214",
+     "14/4267/6215"
+    ],
+    "attribution": "\u00a9 OpenStreetMap contributors"
+   }
+  },
+  {
+   "id": "imola",
+   "name": "Autodromo Internazionale Enzo e Dino Ferrari (Imola)",
+   "country": "IT",
+   "osm": {
+    "relation_id": 9291096,
+    "way_ids": [
+     1021771403,
+     1025616649,
+     1025616645,
+     1025616644,
+     1025616638,
+     1025616639,
+     1021771405,
+     1021771398,
+     1025616640,
+     1021771397,
+     1021771396,
+     1021771395,
+     1025616642,
+     1021771394,
+     1025616643,
+     1025616641,
+     7920430,
+     1021771393,
+     1025616657,
+     1021771400,
+     1025616656,
+     1021771399,
+     1021771402,
+     1025616655,
+     1025616653,
+     1025616654,
+     1021771401,
+     1025616652,
+     1025616651,
+     1025616650,
+     1021771404,
+     1025616648
+    ],
+    "start_node_id": 5106325593,
+    "fetched_at": "2026-12-30T01:45:04Z",
+    "direction": "counterclockwise",
+    "osm_oneway_reversed": false
+   },
+   "length_m": 4910.6,
+   "official_length_km": 4.909,
+   "length_error_pct": 0.03,
+   "turns_detected": 18,
+   "official_turns": 19,
+   "turns_error_pct": -5.3,
+   "props_total": 1528,
+   "props_by_type": {
+    "barrier_concrete": 525,
+    "barrier_chainlink": 21,
+    "cone_traffic": 60,
+    "tire_stack": 76,
+    "tree_fir_01": 67,
+    "tree_pine_01": 127,
+    "tree_island_01": 145,
+    "tree_island_02": 61,
+    "grandstand_seat": 216,
+    "marshal_post": 14,
+    "sign_start": 2,
+    "flood_light": 4,
+    "boulder_01": 40,
+    "grass_medium_01": 166,
+    "electricity_pole": 4
+   },
+   "elevation_range_m": [
+    38.4,
+    72.5
+   ],
+   "elev_max_diff_vs_open_meteo": 18.98,
+   "elev_mean_abs_diff_vs_open_meteo": 3.88,
+   "banking_max_deg": 8.29,
+   "width_m": 12.0,
+   "spline_rows": 2456,
+   "glb_bytes": 3150308,
+   "glb_meshes": {
+    "Road": {
+     "vertices": 9824,
+     "triangles": 14730,
+     "material": "Road",
+     "texture_set": "asphalt_02"
+    },
+    "Kerb": {
+     "vertices": 15072,
+     "triangles": 7536,
+     "material": "Kerb",
+     "texture_set": "gravel_concrete"
+    },
+    "Grass": {
+     "vertices": 17872,
+     "triangles": 8936,
+     "material": "Grass",
+     "texture_set": "brown_mud_leaves_01"
+    },
+    "Sand": {
+     "vertices": 1768,
+     "triangles": 884,
+     "material": "Sand",
+     "texture_set": "gravelly_sand"
+    },
+    "Walls": {
+     "vertices": 8312,
+     "triangles": 6234,
+     "material": "Walls",
+     "texture_set": "concrete_wall_007"
+    },
+    "PitLane": {
+     "vertices": 1032,
+     "triangles": 1030,
+     "material": "PitLane",
+     "texture_set": "asphalt_pit_lane"
+    },
+    "Terrain": {
+     "vertices": 21432,
+     "triangles": 42262,
+     "material": "Terrain",
+     "texture_set": "brown_mud_leaves_01"
+    }
+   },
+   "reference_image": "docs/verification/tracks/imola_reference.png",
+   "osm_tiles": {
+    "zoom": 14,
+    "tiles": [
+     "14/8724/5935",
+     "14/8724/5936",
+     "14/8725/5935",
+     "14/8725/5936"
+    ],
+    "attribution": "\u00a9 OpenStreetMap contributors"
+   }
+  }
+ ],
+ "generated_at": "2026-12-30T02:13:58Z",
+ "attribution": "\u00a9 OpenStreetMap contributors (ODbL 1.0); terrain: Mapzen Terrain Tiles (AWS Open Data) / Copernicus DEM",
+ "notes": {
+  "length_error_pct": "100 * (spline length - official length) / official length; official lengths are measured on the racing line",
+  "turns_detected": "same-sign curvature regions (radius < 250 m, >= 24 m) plus long gentle sweeps; official counts are conventions",
+  "elev_max_diff_vs_open_meteo": "max |Mapzen terrarium z14 - Open-Meteo Copernicus DEM| over the OSM centerline nodes"
+ }
+}

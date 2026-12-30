@@ -28,13 +28,31 @@ func default_profile() -> Dictionary:
 
 func default_settings() -> Dictionary:
 	return {
-		"fullscreen": false, "vsync": true, "quality": "high",
-		"taa": true, "msaa": 2, "fxaa": true,
-		"ssao": true, "ssil": true, "ssr": true, "sdfgi": true, "volumetric_fog": true,
-		"bloom": true, "motion_blur": true, "dof": true, "chromatic": true,
-		"film_grain": true, "vignette": true, "shadows": true,
-		"master_volume": 1.0, "music_volume": 0.8, "sfx_volume": 1.0, "engine_volume": 1.0,
-		"camera_shake": true, "hud_scale": 1.0, "units": "kmh",
+		"fullscreen": false,
+		"vsync": true,
+		"quality": "high",
+		"taa": true,
+		"msaa": 2,
+		"fxaa": true,
+		"ssao": true,
+		"ssil": true,
+		"ssr": true,
+		"sdfgi": true,
+		"volumetric_fog": true,
+		"bloom": true,
+		"motion_blur": true,
+		"dof": true,
+		"chromatic": true,
+		"film_grain": true,
+		"vignette": true,
+		"shadows": true,
+		"master_volume": 1.0,
+		"music_volume": 0.8,
+		"sfx_volume": 1.0,
+		"engine_volume": 1.0,
+		"camera_shake": true,
+		"hud_scale": 1.0,
+		"units": "kmh",
 		"splitscreen_layout_2": "2v",
 		"trigger_curve": 1.5,
 		"deadzones": {},
@@ -79,7 +97,12 @@ func save() -> bool:
 		return false
 	f.store_string(JSON.stringify(profile, "  "))
 	f.close()
-	return DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(PATH)) == OK
+	return (
+		DirAccess.rename_absolute(
+			ProjectSettings.globalize_path(tmp), ProjectSettings.globalize_path(PATH)
+		)
+		== OK
+	)
 
 
 func settings() -> Dictionary:
@@ -93,17 +116,36 @@ func set_setting(key: String, value: Variant) -> void:
 
 # --- campaign -------------------------------------------------------------------
 
+
 func event_result(event_id: String) -> Dictionary:
 	return profile["events"].get(event_id, {})
 
 
-func record_result(event_id: String, stars: int, best_lap: float, position: int, total_time: float, points: int, championship_id: String) -> void:
+func record_result(
+	event_id: String,
+	stars: int,
+	best_lap: float,
+	position: int,
+	total_time: float,
+	points: int,
+	championship_id: String
+) -> void:
 	var prev: Dictionary = profile["events"].get(event_id, {})
 	var rec := {
 		"stars": maxi(stars, int(prev.get("stars", 0))),
-		"best_lap": best_lap if best_lap <= 0.0 or not prev.has("best_lap") else minf(best_lap, float(prev.get("best_lap", INF))),
+		"best_lap":
+		(
+			best_lap
+			if best_lap <= 0.0 or not prev.has("best_lap")
+			else minf(best_lap, float(prev.get("best_lap", INF)))
+		),
 		"best_position": mini(position, int(prev.get("best_position", 99))),
-		"best_total_time": total_time if not prev.has("best_total_time") else minf(total_time, float(prev.get("best_total_time", INF))),
+		"best_total_time":
+		(
+			total_time
+			if not prev.has("best_total_time")
+			else minf(total_time, float(prev.get("best_total_time", INF)))
+		),
 		"plays": int(prev.get("plays", 0)) + 1,
 	}
 	if prev.is_empty():

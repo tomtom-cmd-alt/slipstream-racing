@@ -37,7 +37,7 @@
  "bbox_min_y": 0.0,
  "separate_wheel_nodes": [],
  "objects": 1,
- "source_file": "/tmp/ss/dl/ph/concrete_road_barrier_02/concrete_road_barrier_02_1k.gltf",
+ "source_file": "/tmp/ss/build_in/barrier_concrete/00_concrete_road_barrier_02_1k.gltf",
  "bbox_size_gltf": [
   1.5654,
   1.112,

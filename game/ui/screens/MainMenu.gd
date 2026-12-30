@@ -30,7 +30,10 @@ func _on_ready() -> void:
 	add_button("CREDITS", func(): App.go_to("res://ui/screens/CreditsScreen.tscn"))
 	add_button("QUIT", func(): get_tree().quit())
 	var v := Label.new()
-	v.text = "v%s  •  circuits © OpenStreetMap contributors (ODbL)" % ProjectSettings.get_setting("application/config/version", "1.0")
+	v.text = (
+		"v%s  •  circuits © OpenStreetMap contributors (ODbL)"
+		% ProjectSettings.get_setting("application/config/version", "1.0")
+	)
 	v.theme_type_variation = "MutedLabel"
 	content.add_child(v)
 	AudioDirector.play_music("music_menu_01")

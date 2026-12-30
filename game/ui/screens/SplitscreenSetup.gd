@@ -4,7 +4,7 @@ extends MenuScreen
 ## for joining or racing here. Shows the layout that will be used (2v / 2h / 1+2 / 2×2)
 ## and the per-device glyphs.
 
-var _joined: Dictionary = {}   # device -> {name, car_idx, ready}
+var _joined: Dictionary = {}  # device -> {name, car_idx, ready}
 var _track_idx := 0
 var _laps := 3
 var _weather_idx := 0
@@ -26,7 +26,12 @@ func _on_ready() -> void:
 	var settings_row := HBoxContainer.new()
 	content.add_child(settings_row)
 	settings_row.add_child(_make_hint(JOY_BUTTON_DPAD_LEFT, ""))
-	settings_row.add_child(_make_hint(JOY_BUTTON_DPAD_RIGHT, "track / laps / weather / AI (use any pad: LT/RT = AI, stick = track)"))
+	settings_row.add_child(
+		_make_hint(
+			JOY_BUTTON_DPAD_RIGHT,
+			"track / laps / weather / AI (use any pad: LT/RT = AI, stick = track)"
+		)
+	)
 	add_button("START RACE (needs 2+ joined pads)", _start)
 	add_button("CANCEL", func(): App.quit_to_menu())
 	InputManager.device_list_changed.connect(_refresh)
@@ -39,14 +44,32 @@ func _refresh() -> void:
 	var devs := InputManager.connected_devices()
 	var layout := "—"
 	match _joined.size():
-		2: layout = "side by side" if String(SaveSystem.settings().get("splitscreen_layout_2", "2v")) == "2v" else "stacked"
-		3: layout = "1 top + 2 bottom"
-		4: layout = "2 × 2"
+		2:
+			layout = (
+				"side by side"
+				if String(SaveSystem.settings().get("splitscreen_layout_2", "2v")) == "2v"
+				else "stacked"
+			)
+		3:
+			layout = "1 top + 2 bottom"
+		4:
+			layout = "2 × 2"
 	var l := Label.new()
 	l.theme_type_variation = "H2Label"
-	l.text = "Layout: %s      Track: %s      Laps: %d      Weather: %s      AI cars: %d" % [layout,
-		String(AssetDB.tracks[_track_idx % maxi(1, AssetDB.tracks.size())].get("name", "?")) if not AssetDB.tracks.is_empty() else "?",
-		_laps, _weathers[_weather_idx].to_upper(), _ai_count]
+	l.text = (
+		"Layout: %s      Track: %s      Laps: %d      Weather: %s      AI cars: %d"
+		% [
+			layout,
+			(
+				String(AssetDB.tracks[_track_idx % maxi(1, AssetDB.tracks.size())].get("name", "?"))
+				if not AssetDB.tracks.is_empty()
+				else "?"
+			),
+			_laps,
+			_weathers[_weather_idx].to_upper(),
+			_ai_count
+		]
+	)
 	_panel.add_child(l)
 	var i := 0
 	for d in devs:
@@ -58,11 +81,26 @@ func _refresh() -> void:
 		t.theme_type_variation = "H2Label"
 		if _joined.has(d):
 			var j: Dictionary = _joined[d]
-			var car: Dictionary = AssetDB.cars[j["car_idx"] % maxi(1, AssetDB.cars.size())] if not AssetDB.cars.is_empty() else {}
-			t.text = "P%d  %s  •  %s  •  car: %s  •  %s" % [j["index"], InputManager.device_name(d), InputManager.device_type(d).to_upper(),
-				String(car.get("display_name", "?")), "READY (press START)" if j["ready"] else "press START when ready"]
+			var car: Dictionary = (
+				AssetDB.cars[j["car_idx"] % maxi(1, AssetDB.cars.size())]
+				if not AssetDB.cars.is_empty()
+				else {}
+			)
+			t.text = (
+				"P%d  %s  •  %s  •  car: %s  •  %s"
+				% [
+					j["index"],
+					InputManager.device_name(d),
+					InputManager.device_type(d).to_upper(),
+					String(car.get("display_name", "?")),
+					"READY (press START)" if j["ready"] else "press START when ready"
+				]
+			)
 		else:
-			t.text = "      %s  •  %s  •  press A / × / B to join" % [InputManager.device_name(d), InputManager.device_type(d).to_upper()]
+			t.text = (
+				"      %s  •  %s  •  press A / × / B to join"
+				% [InputManager.device_name(d), InputManager.device_type(d).to_upper()]
+			)
 		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(t)
 		# glyphs for this device family
@@ -121,7 +159,10 @@ func _process(_dt: float) -> void:
 	if settings_dev >= 0:
 		var track_axis := InputManager.nav_axis(settings_dev, true)
 		if absf(track_axis) > 0.5 and _axis_cooldown <= 0.0:
-			_track_idx = (_track_idx + int(signf(track_axis)) + maxi(1, AssetDB.tracks.size())) % maxi(1, AssetDB.tracks.size())
+			_track_idx = (
+				(_track_idx + int(signf(track_axis)) + maxi(1, AssetDB.tracks.size()))
+				% maxi(1, AssetDB.tracks.size())
+			)
 			_axis_cooldown = 0.3
 			_refresh()
 		if InputManager.trigger(settings_dev, "brake") > 0.7 and _axis_cooldown <= 0.0:
@@ -142,10 +183,27 @@ func _start() -> void:
 	for d in _joined.keys():
 		var j: Dictionary = _joined[d]
 		var car: Dictionary = AssetDB.cars[j["car_idx"] % maxi(1, AssetDB.cars.size())]
-		players.append({"car_id": String(car.get("car_id", "")), "device": d, "name": "P%d (%s)" % [j["index"] + 1, InputManager.device_type(d)],
-			"use_keyboard": false, "player_index": j["index"]})
+		players.append(
+			{
+				"car_id": String(car.get("car_id", "")),
+				"device": d,
+				"name": "P%d (%s)" % [j["index"] + 1, InputManager.device_type(d)],
+				"use_keyboard": false,
+				"player_index": j["index"]
+			}
+		)
 	players.sort_custom(func(a, b): return int(a["player_index"]) < int(b["player_index"]))
-	var tod := float(AssetDB.weather.get("suggested_time_of_day", {}).get(_weathers[_weather_idx], 14.0))
+	var tod := float(
+		AssetDB.weather.get("suggested_time_of_day", {}).get(_weathers[_weather_idx], 14.0)
+	)
 	AudioDirector.play_ui("confirm")
-	App.start_race(RaceConfigBuilder.splitscreen(players, String(AssetDB.tracks[_track_idx % AssetDB.tracks.size()].get("id", "")),
-		_laps, _weathers[_weather_idx], tod, _ai_count))
+	App.start_race(
+		RaceConfigBuilder.splitscreen(
+			players,
+			String(AssetDB.tracks[_track_idx % AssetDB.tracks.size()].get("id", "")),
+			_laps,
+			_weathers[_weather_idx],
+			tod,
+			_ai_count
+		)
+	)

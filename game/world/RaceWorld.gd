@@ -68,7 +68,13 @@ func _ready() -> void:
 	weather = WeatherController.new()
 	weather.name = "Weather"
 	add_child(weather)
-	weather.setup(world_env.environment, sun, (world_env.environment.sky.sky_material as ShaderMaterial), track, all_cars)
+	weather.setup(
+		world_env.environment,
+		sun,
+		world_env.environment.sky.sky_material as ShaderMaterial,
+		track,
+		all_cars
+	)
 	weather.set_time_of_day(float(_cfg.get("time_of_day", 14.0)))
 	weather.set_schedule(_cfg.get("weather_schedule", []))
 	weather.set_preset(String(_cfg.get("weather", "clear")), 0.1)
@@ -121,7 +127,9 @@ func _spawn_cars() -> void:
 		e.player_index = car.player_index
 		e.device = int(p.get("device", -1))
 		e.grid_slot = slot
-		car.input = PlayerInput.new(e.device, bool(p.get("use_keyboard", false)) and players_cfg.size() == 1)
+		car.input = PlayerInput.new(
+			e.device, bool(p.get("use_keyboard", false)) and players_cfg.size() == 1
+		)
 		_add_headlights(car)
 		entrants.append(e)
 		player_entrants.append(e)
@@ -169,22 +177,35 @@ func _spawn_cars() -> void:
 		for i in n:
 			var t := mm.get_instance_transform(i)
 			var l := SpotLight3D.new()
-			l.position = t.origin + Vector3.UP * float(AssetDB.prop("flood_light").get("height_m", 9.0))
+			l.position = (
+				t.origin + Vector3.UP * float(AssetDB.prop("flood_light").get("height_m", 9.0))
+			)
 			l.spot_range = 55.0
 			l.spot_angle = 55.0
 			l.light_energy = 0.0
 			l.light_color = Color(1.0, 0.97, 0.9)
 			l.shadow_enabled = false
 			l.light_volumetric_fog_energy = 1.2
-			l.look_at_from_position(l.position, t.origin + Vector3(0, 0, 1) * 0.0 + (t.basis.z * 12.0), Vector3.UP)
+			l.look_at_from_position(
+				l.position, t.origin + Vector3(0, 0, 1) * 0.0 + (t.basis.z * 12.0), Vector3.UP
+			)
 			add_child(l)
 			_floodlights.append(l)
 
 
 func _rival_color(i: int) -> Color:
-	var palette := [Color(0.75, 0.1, 0.12), Color(0.1, 0.25, 0.7), Color(0.95, 0.75, 0.1), Color(0.15, 0.5, 0.25),
-		Color(0.6, 0.6, 0.65), Color(0.85, 0.4, 0.05), Color(0.5, 0.1, 0.6), Color(0.9, 0.9, 0.92), Color(0.1, 0.6, 0.65),
-		Color(0.4, 0.4, 0.1)]
+	var palette := [
+		Color(0.75, 0.1, 0.12),
+		Color(0.1, 0.25, 0.7),
+		Color(0.95, 0.75, 0.1),
+		Color(0.15, 0.5, 0.25),
+		Color(0.6, 0.6, 0.65),
+		Color(0.85, 0.4, 0.05),
+		Color(0.5, 0.1, 0.6),
+		Color(0.9, 0.9, 0.92),
+		Color(0.1, 0.6, 0.65),
+		Color(0.4, 0.4, 0.1)
+	]
 	return palette[i % palette.size()]
 
 
@@ -197,7 +218,13 @@ func _tint_body(car: Car, color: Color) -> void:
 			if mat is BaseMaterial3D:
 				var m: BaseMaterial3D = (mat as BaseMaterial3D).duplicate()
 				var name := m.resource_name.to_lower()
-				if name.contains("paint") or name.contains("body") or name.contains("carpaint") or name.contains("colour") or name.contains("color"):
+				if (
+					name.contains("paint")
+					or name.contains("body")
+					or name.contains("carpaint")
+					or name.contains("colour")
+					or name.contains("color")
+				):
 					m.albedo_color = m.albedo_color.lerp(color, 0.75)
 				mi.set_surface_override_material(s, m)
 
@@ -243,7 +270,9 @@ func _process(delta: float) -> void:
 		rig.follow(e.car, delta)
 		split.huds[i].update_hud(delta)
 	# weather + LOD
-	var cam_pos: Vector3 = split.rigs[0].camera.global_position if not split.rigs.is_empty() else Vector3.ZERO
+	var cam_pos: Vector3 = (
+		split.rigs[0].camera.global_position if not split.rigs.is_empty() else Vector3.ZERO
+	)
 	weather.update(delta, race.race_clock, cam_pos)
 	_lod_tick += 1
 	if _lod_tick % 10 == 0:
@@ -254,9 +283,13 @@ func _process(delta: float) -> void:
 	var n := split.viewports.size()
 	for i in n:
 		if i < player_entrants.size():
-			var sp: float = clampf((absf(player_entrants[i].car.speed_ms) - 40.0) / 80.0, 0.0, 1.0) * 0.6
+			var sp: float = (
+				clampf((absf(player_entrants[i].car.speed_ms) - 40.0) / 80.0, 0.0, 1.0) * 0.6
+			)
 			if bool(SaveSystem.settings().get("motion_blur", true)):
-				(post_fx.post_layers[i]["material"] as ShaderMaterial).set_shader_parameter("speed_blur", sp)
+				(post_fx.post_layers[i]["material"] as ShaderMaterial).set_shader_parameter(
+					"speed_blur", sp
+				)
 	# pause / restart
 	for e in player_entrants:
 		if e.car.input is PlayerInput:
@@ -269,7 +302,12 @@ func _process(delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("pause") and not _paused and race != null and race.state != "finished":
+	if (
+		event.is_action_pressed("pause")
+		and not _paused
+		and race != null
+		and race.state != "finished"
+	):
 		_set_paused(true)
 
 
@@ -293,7 +331,14 @@ func _on_race_finished(results: Array) -> void:
 		if not pr.is_empty():
 			var stars := int(pr.get("stars", 0))
 			var ch := Campaign.championship_of_event(String(event.get("id", "")))
-			SaveSystem.record_result(String(event.get("id", "")), stars, float(pr.get("best_lap", 0.0)),
-				int(pr.get("position", 99)), float(pr.get("total_time", 0.0)), int(pr.get("points", 0)), String(ch.get("id", "")))
+			SaveSystem.record_result(
+				String(event.get("id", "")),
+				stars,
+				float(pr.get("best_lap", 0.0)),
+				int(pr.get("position", 99)),
+				float(pr.get("total_time", 0.0)),
+				int(pr.get("points", 0)),
+				String(ch.get("id", ""))
+			)
 			SaveSystem.add_credits(Campaign.reward_credits(event, stars))
 	App.race_finished(results)

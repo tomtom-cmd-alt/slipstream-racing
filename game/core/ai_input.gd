@@ -48,7 +48,7 @@ func read() -> Dictionary:
 	var look_i := track.index_at_distance(idx, look_m)
 	var target := track.position_at(look_i)
 	# racing line: move toward the inside of the upcoming corner
-	var curv := track.curvature_ahead(idx, look_m + 20.0, 2.0)   # + = right turn → inside is right
+	var curv := track.curvature_ahead(idx, look_m + 20.0, 2.0)  # + = right turn → inside is right
 	var line_offset := -clampf(curv * 22.0, -1.0, 1.0) * 3.2 + _avoid_offset
 	target += track.lateral_at(look_i) * line_offset
 
@@ -66,7 +66,9 @@ func read() -> Dictionary:
 			var side := rel.dot(fwd.cross(Vector3.UP).normalized())
 			if ahead > 0.0 and absf(side) < 2.6 and absf(ahead) < 12.0 + speed * 0.3:
 				throttle = minf(throttle, 0.35) if absf(side) < 1.6 else 0.7
-				_avoid_offset = move_toward(_avoid_offset, -signf(side) * 3.0, get_physics_delta() * 6.0)
+				_avoid_offset = move_toward(
+					_avoid_offset, -signf(side) * 3.0, get_physics_delta() * 6.0
+				)
 
 	# steering
 	var to_target := target - pos
@@ -74,8 +76,11 @@ func read() -> Dictionary:
 	var fwd2 := car.forward()
 	fwd2.y = 0.0
 	var angle := fwd2.normalized().signed_angle_to(to_target.normalized(), Vector3.UP)
-	var max_deg := lerpf(float(car.cls.get("steer_max_deg_low", 34.0)), float(car.cls.get("steer_max_deg_high", 7.0)),
-			clampf(speed * 3.6 / float(car.cls.get("steer_high_speed_kmh", 260.0)), 0.0, 1.0))
+	var max_deg := lerpf(
+		float(car.cls.get("steer_max_deg_low", 34.0)),
+		float(car.cls.get("steer_max_deg_high", 7.0)),
+		clampf(speed * 3.6 / float(car.cls.get("steer_high_speed_kmh", 260.0)), 0.0, 1.0)
+	)
 	var steer := clampf(angle / deg_to_rad(max_deg), -1.0, 1.0)
 
 	# speed plan
@@ -105,7 +110,12 @@ func read() -> Dictionary:
 		throttle *= 0.5
 	if not car.on_all_wheels:
 		throttle = 0.0
-	return {"throttle": throttle, "brake": brake, "steer": steer, "handbrake": absf(angle) > 1.3 and speed > 8.0 and speed < 18.0}
+	return {
+		"throttle": throttle,
+		"brake": brake,
+		"steer": steer,
+		"handbrake": absf(angle) > 1.3 and speed > 8.0 and speed < 18.0
+	}
 
 
 func get_physics_delta() -> float:

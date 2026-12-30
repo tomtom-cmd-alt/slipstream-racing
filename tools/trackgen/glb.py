@@ -109,21 +109,21 @@ def write_glb(path: Path, meshes: list[tuple[Mesh, Material]], texture_rel_prefi
         T = len(mesh.indices)
         if V == 0 or T == 0:
             continue
-        prim = {}
+        prim = {"attributes": {}}
         v = add_view(mesh.positions, 34962)
         accessors.append({"bufferView": v, "componentType": COMPONENT_FLOAT, "count": V, "type": "VEC3",
                           "min": mesh.positions.min(axis=0).tolist(), "max": mesh.positions.max(axis=0).tolist()})
-        prim["POSITION"] = len(accessors) - 1
+        prim["attributes"]["POSITION"] = len(accessors) - 1
         v = add_view(mesh.normals, 34962)
         accessors.append({"bufferView": v, "componentType": COMPONENT_FLOAT, "count": V, "type": "VEC3"})
-        prim["NORMAL"] = len(accessors) - 1
+        prim["attributes"]["NORMAL"] = len(accessors) - 1
         v = add_view(mesh.uvs, 34962)
         accessors.append({"bufferView": v, "componentType": COMPONENT_FLOAT, "count": V, "type": "VEC2"})
-        prim["TEXCOORD_0"] = len(accessors) - 1
+        prim["attributes"]["TEXCOORD_0"] = len(accessors) - 1
         if mesh.colors is not None:
             v = add_view(mesh.colors, 34962)
             accessors.append({"bufferView": v, "componentType": COMPONENT_FLOAT, "count": V, "type": "VEC4"})
-            prim["COLOR_0"] = len(accessors) - 1
+            prim["attributes"]["COLOR_0"] = len(accessors) - 1
         idx = np.ascontiguousarray(mesh.indices.astype(np.uint32))
         if V < 65536:
             idx = idx.astype(np.uint16)

@@ -17,10 +17,12 @@ func _on_ready() -> void:
 	content.add_child(footer)
 	var rumble := Button.new()
 	rumble.text = "RUMBLE TEST (all pads)"
-	rumble.pressed.connect(func():
-		for d in InputManager.connected_devices():
-			InputManager.rumble(d, 0.8, 0.6, 0.6)
-		AudioDirector.play_ui("confirm"))
+	rumble.pressed.connect(
+		func():
+			for d in InputManager.connected_devices():
+				InputManager.rumble(d, 0.8, 0.6, 0.6)
+			AudioDirector.play_ui("confirm")
+	)
 	footer.add_child(rumble)
 	InputManager.device_list_changed.connect(_rebuild)
 	InputManager.device_type_changed.connect(func(_d, _t): _rebuild())
@@ -35,7 +37,10 @@ func _rebuild() -> void:
 	var devs := InputManager.connected_devices()
 	if devs.is_empty():
 		var l := Label.new()
-		l.text = "No controller detected. Keyboard is accepted for the single-player campaign only; splitscreen requires controllers."
+		l.text = (
+			"No controller detected. Keyboard is accepted for the single-player campaign only; "
+			+ "splitscreen requires controllers."
+		)
 		l.theme_type_variation = "H2Label"
 		content.add_child(l)
 		l.name = "EmptyNote"
@@ -52,7 +57,12 @@ func _rebuild() -> void:
 		var axes := HBoxContainer.new()
 		v.add_child(axes)
 		var bars: Dictionary = {}
-		for a in [["steer", JOY_AXIS_LEFT_X], ["throttle", JOY_AXIS_TRIGGER_RIGHT], ["brake", JOY_AXIS_TRIGGER_LEFT], ["look", JOY_AXIS_RIGHT_X]]:
+		for a in [
+			["steer", JOY_AXIS_LEFT_X],
+			["throttle", JOY_AXIS_TRIGGER_RIGHT],
+			["brake", JOY_AXIS_TRIGGER_LEFT],
+			["look", JOY_AXIS_RIGHT_X]
+		]:
 			var col := VBoxContainer.new()
 			axes.add_child(col)
 			var al := Label.new()
@@ -78,15 +88,27 @@ func _rebuild() -> void:
 		dzs.step = 0.01
 		dzs.value = InputManager.deadzone_for(d)
 		dzs.custom_minimum_size = Vector2(200, 0)
-		dzs.value_changed.connect(func(val: float):
-			InputManager.set_deadzone(d, val)
-			dzl.text = "Deadzone  %.2f" % val)
+		dzs.value_changed.connect(
+			func(val: float):
+				InputManager.set_deadzone(d, val)
+				dzl.text = "Deadzone  %.2f" % val
+		)
 		dz.add_child(dzs)
 		var glyphs := HBoxContainer.new()
 		v.add_child(glyphs)
 		var slots: Dictionary = {}
-		for b in [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER,
-				JOY_BUTTON_BACK, JOY_BUTTON_START, JOY_BUTTON_LEFT_STICK, JOY_BUTTON_RIGHT_STICK]:
+		for b in [
+			JOY_BUTTON_A,
+			JOY_BUTTON_B,
+			JOY_BUTTON_X,
+			JOY_BUTTON_Y,
+			JOY_BUTTON_LEFT_SHOULDER,
+			JOY_BUTTON_RIGHT_SHOULDER,
+			JOY_BUTTON_BACK,
+			JOY_BUTTON_START,
+			JOY_BUTTON_LEFT_STICK,
+			JOY_BUTTON_RIGHT_STICK
+		]:
 			var tr := TextureRect.new()
 			tr.texture = InputManager.glyph_texture(b, InputManager.device_type(d))
 			tr.custom_minimum_size = Vector2(40, 40)
@@ -108,15 +130,27 @@ func _process(_dt: float) -> void:
 			continue
 		var row: Dictionary = _rows[d]
 		var b: Dictionary = row["bars"]
-		(b["steer"] as ProgressBar).value = InputManager.apply_deadzone(Input.get_joy_axis(d, JOY_AXIS_LEFT_X), InputManager.deadzone_for(d))
+		(b["steer"] as ProgressBar).value = InputManager.apply_deadzone(
+			Input.get_joy_axis(d, JOY_AXIS_LEFT_X), InputManager.deadzone_for(d)
+		)
 		(b["throttle"] as ProgressBar).value = InputManager.trigger(d, "throttle") * 2.0 - 1.0
 		(b["brake"] as ProgressBar).value = InputManager.trigger(d, "brake") * 2.0 - 1.0
 		(b["look"] as ProgressBar).value = Input.get_joy_axis(d, JOY_AXIS_RIGHT_X)
 		var slots: Dictionary = row["slots"]
 		for button in slots.keys():
 			var on := Input.is_joy_button_pressed(d, button)
-			(slots[button] as TextureRect).modulate = Color(1.0, 0.9, 0.3, 1.0) if on else Color(1, 1, 1, 0.35)
-		var s: String = "%s   •   %s family → %s glyphs   •   steer %.2f   throttle %.2f   brake %.2f" % [
-			InputManager.device_name(d), InputManager.device_type(d).to_upper(), InputManager.device_type(d),
-			InputManager.axis(d, "steer"), InputManager.trigger(d, "throttle"), InputManager.trigger(d, "brake")]
+			(slots[button] as TextureRect).modulate = (
+				Color(1.0, 0.9, 0.3, 1.0) if on else Color(1, 1, 1, 0.35)
+			)
+		var s: String = (
+			"%s   •   %s family → %s glyphs   •   steer %.2f   throttle %.2f   brake %.2f"
+			% [
+				InputManager.device_name(d),
+				InputManager.device_type(d).to_upper(),
+				InputManager.device_type(d),
+				InputManager.axis(d, "steer"),
+				InputManager.trigger(d, "throttle"),
+				InputManager.trigger(d, "brake")
+			]
+		)
 		(row["title"] as Label).text = s

@@ -4,15 +4,40 @@ extends RefCounted
 
 
 func run(t) -> void:
-	t.ok(Campaign.objective_met({"type": "win", "value": 1}, {"position": 1}), "win objective met at P1")
-	t.ok(not Campaign.objective_met({"type": "win", "value": 1}, {"position": 2}), "win objective not met at P2")
+	t.ok(
+		Campaign.objective_met({"type": "win", "value": 1}, {"position": 1}),
+		"win objective met at P1"
+	)
+	t.ok(
+		not Campaign.objective_met({"type": "win", "value": 1}, {"position": 2}),
+		"win objective not met at P2"
+	)
 	t.ok(Campaign.objective_met({"type": "podium", "value": 3}, {"position": 3}), "podium at P3")
-	t.ok(Campaign.objective_met({"type": "beat_time", "value": 90.0}, {"best_lap": 85.0}), "beat_time met")
-	t.ok(not Campaign.objective_met({"type": "beat_time", "value": 90.0}, {"best_lap": 0.0}), "beat_time needs a lap")
-	t.ok(Campaign.objective_met({"type": "clean", "value": 4}, {"collisions": 4}), "clean ≤ 4 collisions")
-	t.ok(not Campaign.objective_met({"type": "clean", "value": 4}, {"collisions": 5}), "clean fails at 5")
+	t.ok(
+		Campaign.objective_met({"type": "beat_time", "value": 90.0}, {"best_lap": 85.0}),
+		"beat_time met"
+	)
+	t.ok(
+		not Campaign.objective_met({"type": "beat_time", "value": 90.0}, {"best_lap": 0.0}),
+		"beat_time needs a lap"
+	)
+	t.ok(
+		Campaign.objective_met({"type": "clean", "value": 4}, {"collisions": 4}),
+		"clean ≤ 4 collisions"
+	)
+	t.ok(
+		not Campaign.objective_met({"type": "clean", "value": 4}, {"collisions": 5}),
+		"clean fails at 5"
+	)
 	t.ok(Campaign.objective_met({"type": "finish"}, {"finished": true}), "finish objective")
-	t.ok(Campaign.points_for(1) == 25 and Campaign.points_for(10) == 1 and Campaign.points_for(11) == 0, "points table")
+	t.ok(
+		(
+			Campaign.points_for(1) == 25
+			and Campaign.points_for(10) == 1
+			and Campaign.points_for(11) == 0
+		),
+		"points table"
+	)
 
 	# save system round trip (isolated profile in memory)
 	SaveSystem.profile = SaveSystem.default_profile()
@@ -28,10 +53,20 @@ func run(t) -> void:
 
 	# input math
 	t.ok(InputManager.apply_deadzone(0.1, 0.15) == 0.0, "inside deadzone → 0")
-	t.ok(t.approxf(InputManager.apply_deadzone(1.0, 0.15), 1.0, 0.0001), "full deflection stays 1.0")
-	t.ok(t.approxf(InputManager.apply_deadzone(-0.575, 0.15), -0.5, 0.001), "rescaled beyond deadzone")
-	t.ok(InputManager.glyph_name(InputManager.TYPE_PLAYSTATION, 0) == "cross", "PS south button is cross")
-	t.ok(InputManager.glyph_name(InputManager.TYPE_NINTENDO, 0) == "b", "Nintendo south button is B")
+	t.ok(
+		t.approxf(InputManager.apply_deadzone(1.0, 0.15), 1.0, 0.0001), "full deflection stays 1.0"
+	)
+	t.ok(
+		t.approxf(InputManager.apply_deadzone(-0.575, 0.15), -0.5, 0.001),
+		"rescaled beyond deadzone"
+	)
+	t.ok(
+		InputManager.glyph_name(InputManager.TYPE_PLAYSTATION, 0) == "cross",
+		"PS south button is cross"
+	)
+	t.ok(
+		InputManager.glyph_name(InputManager.TYPE_NINTENDO, 0) == "b", "Nintendo south button is B"
+	)
 	t.ok(InputManager.glyph_name(InputManager.TYPE_XBOX, 2) == "x", "Xbox west button is X")
 
 	# race manager lap logic on a synthetic 400 m loop
@@ -72,16 +107,29 @@ func run(t) -> void:
 	e.track = track
 	car.global_position = track.points[0]
 	var entrants: Array[RaceManager.Entrant] = [e]
-	rm.setup(track, {"format": "circuit", "laps": 2, "event": {"id": "evx", "objectives": [{"type": "finish"}, {"type": "win", "value": 1}, {"type": "clean", "value": 0}]}}, entrants)
+	rm.setup(
+		track,
+		{
+			"format": "circuit",
+			"laps": 2,
+			"event":
+			{
+				"id": "evx",
+				"objectives":
+				[{"type": "finish"}, {"type": "win", "value": 1}, {"type": "clean", "value": 0}]
+			}
+		},
+		entrants
+	)
 	rm.state = "racing"
-	var finished := {"res": []}   # lambdas capture by value, so capture a container
+	var finished := {"res": []}  # lambdas capture by value, so capture a container
 	rm.race_finished.connect(func(res): finished["res"] = res)
 	# move the car around the loop twice, 4 m per tick, through the public manager tick
 	var ticks := 0
 	while finished["res"].is_empty() and ticks < 1000:
 		var idx := (ticks * 2) % n
 		car.global_position = track.points[idx]
-		rm._physics_process(0.1)   # 4 m per 0.1 s = 40 m/s, driven synchronously
+		rm._physics_process(0.1)  # 4 m per 0.1 s = 40 m/s, driven synchronously
 		ticks += 1
 	t.ok(not finished["res"].is_empty(), "race finished after 2 laps")
 	if not finished["res"].is_empty():
@@ -106,7 +154,9 @@ func _check_data(t) -> void:
 	var classes: Dictionary = AssetDB.classes
 	t.ok(classes.size() >= 3, "at least 3 car classes")
 	for cls in classes.values():
-		for key in ["gear_ratios", "final_drive", "redline_rpm", "friction_slip_road", "brake_force_total"]:
+		for key in [
+			"gear_ratios", "final_drive", "redline_rpm", "friction_slip_road", "brake_force_total"
+		]:
 			t.ok(cls.has(key), "class has %s" % key)
 	var presets: Dictionary = AssetDB.weather.get("presets", {})
 	for id in ["clear", "overcast", "rain", "storm", "fog", "night"]:
@@ -116,13 +166,34 @@ func _check_data(t) -> void:
 	var total := 0
 	var formats := {}
 	for ch in chs:
-		t.ok(Campaign.is_championship_unlocked(ch) if int(ch.get("index", 0)) == 0 else true, "first championship unlocked")
+		t.ok(
+			Campaign.is_championship_unlocked(ch) if int(ch.get("index", 0)) == 0 else true,
+			"first championship unlocked"
+		)
 		for ev in ch.get("events", []):
 			total += 1
 			formats[String(ev.get("format", ""))] = true
-			t.ok(AssetDB.track(String(ev.get("track", ""))).size() > 0, "event track exists: %s" % ev.get("track", ""))
+			t.ok(
+				AssetDB.track(String(ev.get("track", ""))).size() > 0,
+				"event track exists: %s" % ev.get("track", "")
+			)
 			for o in ev.get("objectives", []):
-				t.ok(Campaign.objective_met(o, {"position": 1, "finished": true, "best_lap": 30.0, "collisions": 0, "laps_led": 5}) or o.get("type", "") in ["beat_time"], "objective type known: %s" % o.get("type", ""))
+				t.ok(
+					(
+						Campaign.objective_met(
+							o,
+							{
+								"position": 1,
+								"finished": true,
+								"best_lap": 30.0,
+								"collisions": 0,
+								"laps_led": 5
+							}
+						)
+						or o.get("type", "") in ["beat_time"]
+					),
+					"objective type known: %s" % o.get("type", "")
+				)
 	t.ok(total >= 24, "24+ events (got %d)" % total)
 	for f in ["circuit", "sprint", "time_trial", "elimination", "endurance"]:
 		t.ok(formats.has(f), "format present: %s" % f)
@@ -136,7 +207,9 @@ func _check_data(t) -> void:
 	for ch in chs:
 		for ev in ch.get("events", []):
 			weather_set[String(ev.get("weather", ""))] = true
-	t.ok(weather_set.size() >= 4, "4+ weather presets used in campaign (got %d)" % weather_set.size())
+	t.ok(
+		weather_set.size() >= 4, "4+ weather presets used in campaign (got %d)" % weather_set.size()
+	)
 	t.ok(AssetDB.tracks.size() >= 8, "8+ tracks (got %d)" % AssetDB.tracks.size())
 	for tr in AssetDB.tracks:
 		var spline: Array = tr.get("spline", [])
@@ -144,10 +217,29 @@ func _check_data(t) -> void:
 		if spline.size() > 2:
 			var a: Array = spline[0]
 			var b: Array = spline[spline.size() - 1]
-			t.ok(Vector3(a[0], a[1], a[2]).distance_to(Vector3(b[0], b[1], b[2])) < 2.5, "%s spline closed" % tr.get("id", ""))
+			t.ok(
+				Vector3(a[0], a[1], a[2]).distance_to(Vector3(b[0], b[1], b[2])) < 2.5,
+				"%s spline closed" % tr.get("id", "")
+			)
 			t.ok(a.size() == 7, "%s spline rows have 7 numbers" % tr.get("id", ""))
-		t.ok(String(tr.get("attribution", "")).contains("OpenStreetMap"), "%s has OSM attribution" % tr.get("id", ""))
+		t.ok(
+			String(tr.get("attribution", "")).contains("OpenStreetMap"),
+			"%s has OSM attribution" % tr.get("id", "")
+		)
 	t.ok(AssetDB.cars.size() >= 1, "at least one car spec")
 	for c in AssetDB.cars:
-		for key in ["car_id", "display_name", "class", "mass_kg", "power_hp", "torque_nm", "top_speed_kmh", "drivetrain", "wheelbase_m", "track_width_m", "wheel_radius_m", "body_size"]:
+		for key in [
+			"car_id",
+			"display_name",
+			"class",
+			"mass_kg",
+			"power_hp",
+			"torque_nm",
+			"top_speed_kmh",
+			"drivetrain",
+			"wheelbase_m",
+			"track_width_m",
+			"wheel_radius_m",
+			"body_size"
+		]:
 			t.ok(c.has(key), "car %s has %s" % [c.get("car_id", "?"), key])

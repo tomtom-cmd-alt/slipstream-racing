@@ -14,8 +14,22 @@ const TYPE_GENERIC := "generic"
 
 ## Logical actions a controller can drive. Bindings map these to raw JoyButton/JoyAxis
 ## indices (SDL ordering: 0 = south/bottom button, 1 = east/right, 2 = west/left, 3 = north/top).
-const ACTIONS := ["throttle", "brake", "steer", "handbrake", "camera", "look_back", "pause",
-	"confirm", "back", "nav_up", "nav_down", "nav_left", "nav_right", "restart"]
+const ACTIONS := [
+	"throttle",
+	"brake",
+	"steer",
+	"handbrake",
+	"camera",
+	"look_back",
+	"pause",
+	"confirm",
+	"back",
+	"nav_up",
+	"nav_down",
+	"nav_left",
+	"nav_right",
+	"restart"
+]
 
 const DEFAULT_BINDINGS := {
 	"throttle": {"kind": "axis", "index": JOY_AXIS_TRIGGER_RIGHT, "sign": 1.0},
@@ -37,17 +51,87 @@ const DEFAULT_BINDINGS := {
 ## Physical button → glyph file name per device family (Nintendo labels its bottom
 ## button "B" and its right button "A"; PlayStation uses shapes).
 const GLYPH_NAMES := {
-	TYPE_XBOX: {0: "a", 1: "b", 2: "x", 3: "y", 4: "back", 5: "guide", 6: "start", 7: "l3", 8: "r3",
-		9: "lb", 10: "rb", 11: "dpad_up", 12: "dpad_down", 13: "dpad_left", 14: "dpad_right"},
-	TYPE_PLAYSTATION: {0: "cross", 1: "circle", 2: "square", 3: "triangle", 4: "back", 5: "guide", 6: "start",
-		7: "l3", 8: "r3", 9: "lb", 10: "rb", 11: "dpad_up", 12: "dpad_down", 13: "dpad_left", 14: "dpad_right"},
-	TYPE_NINTENDO: {0: "b", 1: "a", 2: "y", 3: "x", 4: "back", 5: "guide", 6: "start", 7: "l3", 8: "r3",
-		9: "lb", 10: "rb", 11: "dpad_up", 12: "dpad_down", 13: "dpad_left", 14: "dpad_right"},
-	TYPE_GENERIC: {0: "a", 1: "b", 2: "x", 3: "y", 4: "back", 5: "guide", 6: "start", 7: "l3", 8: "r3",
-		9: "lb", 10: "rb", 11: "dpad_up", 12: "dpad_down", 13: "dpad_left", 14: "dpad_right"},
+	TYPE_XBOX:
+	{
+		0: "a",
+		1: "b",
+		2: "x",
+		3: "y",
+		4: "back",
+		5: "guide",
+		6: "start",
+		7: "l3",
+		8: "r3",
+		9: "lb",
+		10: "rb",
+		11: "dpad_up",
+		12: "dpad_down",
+		13: "dpad_left",
+		14: "dpad_right"
+	},
+	TYPE_PLAYSTATION:
+	{
+		0: "cross",
+		1: "circle",
+		2: "square",
+		3: "triangle",
+		4: "back",
+		5: "guide",
+		6: "start",
+		7: "l3",
+		8: "r3",
+		9: "lb",
+		10: "rb",
+		11: "dpad_up",
+		12: "dpad_down",
+		13: "dpad_left",
+		14: "dpad_right"
+	},
+	TYPE_NINTENDO:
+	{
+		0: "b",
+		1: "a",
+		2: "y",
+		3: "x",
+		4: "back",
+		5: "guide",
+		6: "start",
+		7: "l3",
+		8: "r3",
+		9: "lb",
+		10: "rb",
+		11: "dpad_up",
+		12: "dpad_down",
+		13: "dpad_left",
+		14: "dpad_right"
+	},
+	TYPE_GENERIC:
+	{
+		0: "a",
+		1: "b",
+		2: "x",
+		3: "y",
+		4: "back",
+		5: "guide",
+		6: "start",
+		7: "l3",
+		8: "r3",
+		9: "lb",
+		10: "rb",
+		11: "dpad_up",
+		12: "dpad_down",
+		13: "dpad_left",
+		14: "dpad_right"
+	},
 }
-const AXIS_GLYPHS := {JOY_AXIS_TRIGGER_LEFT: "lt", JOY_AXIS_TRIGGER_RIGHT: "rt",
-	JOY_AXIS_LEFT_X: "lstick", JOY_AXIS_LEFT_Y: "lstick", JOY_AXIS_RIGHT_X: "rstick", JOY_AXIS_RIGHT_Y: "rstick"}
+const AXIS_GLYPHS := {
+	JOY_AXIS_TRIGGER_LEFT: "lt",
+	JOY_AXIS_TRIGGER_RIGHT: "rt",
+	JOY_AXIS_LEFT_X: "lstick",
+	JOY_AXIS_LEFT_Y: "lstick",
+	JOY_AXIS_RIGHT_X: "rstick",
+	JOY_AXIS_RIGHT_Y: "rstick"
+}
 
 const VENDOR_MICROSOFT := 0x045E
 const VENDOR_SONY := 0x054C
@@ -85,14 +169,30 @@ func detect_type(device: int) -> String:
 	var info: Dictionary = Input.get_joy_info(device)
 	var name := String(Input.get_joy_name(device)).to_lower()
 	var vendor := int(info.get("vendor_id", 0))
-	if vendor == VENDOR_SONY or name.contains("dualshock") or name.contains("dualsense") \
-			or name.contains("wireless controller") or name.contains("playstation"):
+	if (
+		vendor == VENDOR_SONY
+		or name.contains("dualshock")
+		or name.contains("dualsense")
+		or name.contains("wireless controller")
+		or name.contains("playstation")
+	):
 		return TYPE_PLAYSTATION
-	if vendor == VENDOR_NINTENDO or name.contains("nintendo") or name.contains("pro controller") \
-			or name.contains("switch") or name.contains("joy"):
+	if (
+		vendor == VENDOR_NINTENDO
+		or name.contains("nintendo")
+		or name.contains("pro controller")
+		or name.contains("switch")
+		or name.contains("joy")
+	):
 		return TYPE_NINTENDO
-	if vendor == VENDOR_MICROSOFT or name.contains("xbox") or name.contains("xinput") \
-			or name.contains("x-Box".to_lower()) or name.contains("series x") or name.contains("controller"):
+	if (
+		vendor == VENDOR_MICROSOFT
+		or name.contains("xbox")
+		or name.contains("xinput")
+		or name.contains("x-Box".to_lower())
+		or name.contains("series x")
+		or name.contains("controller")
+	):
 		return TYPE_XBOX
 	if info.has("vendor_id") and vendor != 0:
 		return TYPE_GENERIC
@@ -117,6 +217,7 @@ func device_name(device: int) -> String:
 
 
 # --- bindings -------------------------------------------------------------------
+
 
 func bindings_for(device: int) -> Dictionary:
 	var t := device_type(device)
@@ -155,6 +256,7 @@ func set_deadzone(device: int, value: float) -> void:
 
 
 # --- raw reads ------------------------------------------------------------------
+
 
 static func apply_deadzone(value: float, deadzone: float) -> float:
 	var v := absf(value)
@@ -212,6 +314,7 @@ func nav_axis(device: int, horizontal: bool) -> float:
 
 # --- glyphs ---------------------------------------------------------------------
 
+
 func glyph_name(device_type_name: String, button_index: int) -> String:
 	return GLYPH_NAMES.get(device_type_name, GLYPH_NAMES[TYPE_GENERIC]).get(button_index, "a")
 
@@ -240,6 +343,7 @@ func axis_glyph_texture(axis_index: int, device_type_name: String) -> Texture2D:
 
 
 # --- rumble ---------------------------------------------------------------------
+
 
 func rumble(device: int, weak: float, strong: float, duration: float = 0.15) -> void:
 	if device < 0 or not device_types.has(device):

@@ -12,9 +12,9 @@ var cls: Dictionary = {}
 var driver_name := "Driver"
 var is_player := false
 var player_index := -1
-var input: RefCounted = null   # PlayerInput or AIInput — anything with read() -> Dictionary
+var input: RefCounted = null  # PlayerInput or AIInput — anything with read() -> Dictionary
 
-var wheels: Array[VehicleWheel3D] = []      # FL, FR, RL, RR
+var wheels: Array[VehicleWheel3D] = []  # FL, FR, RL, RR
 var surface_rays: Array[RayCast3D] = []
 var body_root: Node3D = null
 var wheel_meshes: Array[Node3D] = []
@@ -46,7 +46,15 @@ var _steer_target := 0.0
 var _flip_timer := 0.0
 var _ray_tickers := 0
 
-const SURFACE_GRIP := {"road": 1.0, "pit": 1.0, "grass": 0.55, "gravel": 0.62, "sand": 0.4, "kerb": 0.95, "concrete": 0.9}
+const SURFACE_GRIP := {
+	"road": 1.0,
+	"pit": 1.0,
+	"grass": 0.55,
+	"gravel": 0.62,
+	"sand": 0.4,
+	"kerb": 0.95,
+	"concrete": 0.9
+}
 
 
 func setup(p_spec: Dictionary, p_cls: Dictionary) -> void:
@@ -55,7 +63,9 @@ func setup(p_spec: Dictionary, p_cls: Dictionary) -> void:
 	name = "Car_" + String(spec.get("car_id", "car"))
 	mass = float(spec.get("mass_kg", 1300.0))
 	center_of_mass_mode = RigidBody3D.CENTER_OF_MASS_MODE_CUSTOM
-	center_of_mass = Vector3(0.0, float(spec.get("com_height_m", 0.42)), float(spec.get("com_offset_z_m", 0.0)))
+	center_of_mass = Vector3(
+		0.0, float(spec.get("com_height_m", 0.42)), float(spec.get("com_offset_z_m", 0.0))
+	)
 	can_sleep = false
 	contact_monitor = true
 	max_contacts_reported = 6
@@ -136,7 +146,9 @@ func _update_drivetrain(delta: float, inp: Dictionary) -> void:
 		wheel_rpm /= contacts
 	else:
 		wheel_rpm = absf(speed_ms) / (TAU * float(spec.get("wheel_radius_m", 0.34))) * 60.0
-	var target_rpm := absf(wheel_rpm) * float(ratios[clampi(gear - 1, 0, ratios.size() - 1)]) * final_drive
+	var target_rpm := (
+		absf(wheel_rpm) * float(ratios[clampi(gear - 1, 0, ratios.size() - 1)]) * final_drive
+	)
 	rpm = lerpf(rpm, maxf(idle, target_rpm), clampf(delta * 9.0, 0.0, 1.0))
 
 	# automatic gearbox
@@ -147,11 +159,24 @@ func _update_drivetrain(delta: float, inp: Dictionary) -> void:
 
 	var torque := _torque_at(rpm, redline)
 	var ratio := float(ratios[clampi(gear - 1, 0, ratios.size() - 1)])
-	var force := throttle * torque * ratio * final_drive * float(cls.get("drivetrain_efficiency", 0.85)) \
-			/ float(spec.get("wheel_radius_m", 0.34))
+	var force := (
+		throttle
+		* torque
+		* ratio
+		* final_drive
+		* float(cls.get("drivetrain_efficiency", 0.85))
+		/ float(spec.get("wheel_radius_m", 0.34))
+	)
 	# reverse gear when stopped and braking
 	if speed_ms < 0.5 and float(inp.get("brake", 0.0)) > 0.5 and absf(target_rpm) < idle * 1.5:
-		force = -float(inp.get("brake", 0.0)) * torque * 3.2 * final_drive * 0.85 / float(spec.get("wheel_radius_m", 0.34))
+		force = (
+			-float(inp.get("brake", 0.0))
+			* torque
+			* 3.2
+			* final_drive
+			* 0.85
+			/ float(spec.get("wheel_radius_m", 0.34))
+		)
 		gear = 0
 	elif gear == 0 and (throttle > 0.1 or speed_ms > 0.5):
 		gear = 1
@@ -163,7 +188,12 @@ func _update_drivetrain(delta: float, inp: Dictionary) -> void:
 	for i in driven:
 		if wheels[i].is_in_contact():
 			skid_min = minf(skid_min, wheels[i].get_skid_info())
-	if bool(cls.get("traction_control", true)) and skid_min < 0.86 and absf(speed_ms) > 3.0 and force > 0.0:
+	if (
+		bool(cls.get("traction_control", true))
+		and skid_min < 0.86
+		and absf(speed_ms) > 3.0
+		and force > 0.0
+	):
 		force *= 0.45
 		tc_active = true
 
@@ -179,28 +209,43 @@ func _update_drivetrain(delta: float, inp: Dictionary) -> void:
 
 func _driven_wheels() -> Array:
 	match String(spec.get("drivetrain", "rwd")):
-		"awd": return [0, 1, 2, 3]
-		"fwd": return [0, 1]
-		_: return [2, 3]
+		"awd":
+			return [0, 1, 2, 3]
+		"fwd":
+			return [0, 1]
+		_:
+			return [2, 3]
 
 
 func _torque_at(r: float, redline: float) -> float:
 	var peak := float(spec.get("torque_nm", 450.0))
 	var x := clampf(r / redline, 0.0, 1.0)
 	# smooth curve peaking around 62 % of redline
-	var shape := sin(clampf(x / 0.62, 0.0, 1.0) * PI * 0.5) if x < 0.62 else 1.0 - 0.35 * pow((x - 0.62) / 0.38, 1.5)
+	var shape := (
+		sin(clampf(x / 0.62, 0.0, 1.0) * PI * 0.5)
+		if x < 0.62
+		else 1.0 - 0.35 * pow((x - 0.62) / 0.38, 1.5)
+	)
 	return peak * maxf(0.18, shape)
 
 
 func _update_steering(delta: float, inp: Dictionary) -> void:
-	var max_deg := lerpf(float(cls.get("steer_max_deg_low", 34.0)), float(cls.get("steer_max_deg_high", 7.0)),
-			clampf(absf(speed_ms) * 3.6 / float(cls.get("steer_high_speed_kmh", 260.0)), 0.0, 1.0))
+	var max_deg := lerpf(
+		float(cls.get("steer_max_deg_low", 34.0)),
+		float(cls.get("steer_max_deg_high", 7.0)),
+		clampf(absf(speed_ms) * 3.6 / float(cls.get("steer_high_speed_kmh", 260.0)), 0.0, 1.0)
+	)
 	_steer_target = clampf(float(inp.get("steer", 0.0)), -1.0, 1.0)
-	var rate := 4.5 if signf(_steer_target) != signf(steer) or absf(_steer_target) < absf(steer) else 3.0
+	var rate := (
+		4.5 if signf(_steer_target) != signf(steer) or absf(_steer_target) < absf(steer) else 3.0
+	)
 	steer = move_toward(steer, _steer_target, rate * delta)
 	# mild speed-scaled counter-steer assist to keep the rear planted
 	var yaw := angular_velocity.y
-	var assist := clampf(-yaw * 0.08 * clampf(absf(speed_ms) / 40.0, 0.0, 1.0), -0.25, 0.25) * float(cls.get("steering_assist", 1.0))
+	var assist := (
+		clampf(-yaw * 0.08 * clampf(absf(speed_ms) / 40.0, 0.0, 1.0), -0.25, 0.25)
+		* float(cls.get("steering_assist", 1.0))
+	)
 	var angle := (steer + assist) * deg_to_rad(max_deg)
 	wheels[0].steering = angle
 	wheels[1].steering = angle
@@ -232,11 +277,21 @@ func _update_brakes(inp: Dictionary) -> void:
 
 func _update_aero() -> void:
 	var v := linear_velocity.length()
-	var drag := 0.5 * 1.225 * float(cls.get("cd_a", 0.75)) * v * v + float(cls.get("rolling_resistance", 14.0))
+	var drag := (
+		0.5 * 1.225 * float(cls.get("cd_a", 0.75)) * v * v
+		+ float(cls.get("rolling_resistance", 14.0))
+	)
 	if v > 0.5:
 		apply_central_force(-linear_velocity.normalized() * drag)
 	# downforce along the car's own up axis (keeps the tyre load realistic in banking)
-	var df := 0.5 * 1.225 * float(cls.get("downforce_coeff", 1.6)) * float(spec.get("downforce", 1.0)) * v * v
+	var df := (
+		0.5
+		* 1.225
+		* float(cls.get("downforce_coeff", 1.6))
+		* float(spec.get("downforce", 1.0))
+		* v
+		* v
+	)
 	apply_central_force(-global_transform.basis.y * df)
 
 
@@ -247,7 +302,15 @@ func _update_surface(delta: float) -> void:
 	var surfaces: Dictionary = {}
 	for i in 4:
 		var ray := surface_rays[i]
-		ray.target_position = Vector3(0, -(float(spec.get("wheel_radius_m", 0.34)) + float(cls.get("suspension_travel", 0.2)) + 0.6), 0)
+		ray.target_position = Vector3(
+			0,
+			-(
+				float(spec.get("wheel_radius_m", 0.34))
+				+ float(cls.get("suspension_travel", 0.2))
+				+ 0.6
+			),
+			0
+		)
 		if wheels[i].is_in_contact():
 			contacts += 1
 		var s := "road"
@@ -304,12 +367,27 @@ func place_on_track(pos: Vector3, heading: Vector3, up: Vector3 = Vector3.UP) ->
 
 
 func _on_body_entered(body: Node) -> void:
-	var rel := (linear_velocity - (body as RigidBody3D).linear_velocity).length() if body is RigidBody3D else linear_velocity.length()
+	var rel := (
+		(linear_velocity - (body as RigidBody3D).linear_velocity).length()
+		if body is RigidBody3D
+		else linear_velocity.length()
+	)
 	if rel > 2.0:
 		impacted.emit(rel, body)
 
 
 func state() -> Dictionary:
-	return {"speed_ms": speed_ms, "rpm": rpm, "gear": gear, "throttle": throttle, "brake": brake_input,
-		"steer": steer, "skid": skid, "surface": surface, "tc": tc_active, "abs": abs_active,
-		"top_speed_ms": max_speed_seen, "on_all_wheels": on_all_wheels}
+	return {
+		"speed_ms": speed_ms,
+		"rpm": rpm,
+		"gear": gear,
+		"throttle": throttle,
+		"brake": brake_input,
+		"steer": steer,
+		"skid": skid,
+		"surface": surface,
+		"tc": tc_active,
+		"abs": abs_active,
+		"top_speed_ms": max_speed_seen,
+		"on_all_wheels": on_all_wheels
+	}

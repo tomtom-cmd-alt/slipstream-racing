@@ -22,14 +22,22 @@ func _on_ready() -> void:
 		var unlocked := Campaign.is_championship_unlocked(ch)
 		var stars := SaveSystem.stars_for_championship(String(ch.get("id", "")))
 		var b := add_button("", _open.bind(String(ch.get("id", ""))))
-		b.text = "%s   %s\n%s\n%d / %d ★" % [
-			"" if unlocked else "[LOCKED]  ",
-			String(ch.get("name", "")),
-			String(ch.get("description", "")),
-			stars, int(ch.get("events", []).size()) * 3]
+		b.text = (
+			"%s   %s\n%s\n%d / %d ★"
+			% [
+				"" if unlocked else "[LOCKED]  ",
+				String(ch.get("name", "")),
+				String(ch.get("description", "")),
+				stars,
+				int(ch.get("events", []).size()) * 3
+			]
+		)
 		if not unlocked:
 			var prev: Dictionary = Campaign.championships()[int(ch.get("index", 1)) - 1]
-			b.text += "   — earn %d ★ in %s" % [int(prev.get("unlock_next_stars", 10)), prev.get("name", "")]
+			b.text += (
+				"   — earn %d ★ in %s"
+				% [int(prev.get("unlock_next_stars", 10)), prev.get("name", "")]
+			)
 			b.disabled = true
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.custom_minimum_size = Vector2(0, 92)

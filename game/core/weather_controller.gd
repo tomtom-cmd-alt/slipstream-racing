@@ -31,19 +31,58 @@ var _rng := RandomNumberGenerator.new()
 var _last_wetness := -1.0
 var hdri_cache: Dictionary = {}
 
-const PARAMS := ["sun_energy", "sun_color", "ambient_energy", "cloud_coverage", "cloud_density", "hdri_strength",
-	"cloud_tint", "shadow_tint", "fog_density", "volumetric_density", "rain", "wetness", "wind", "horizon_fog",
-	"fog_color", "exposure", "anisotropy", "sun_azimuth_offset", "sun_elevation_scale"]
+const PARAMS := [
+	"sun_energy",
+	"sun_color",
+	"ambient_energy",
+	"cloud_coverage",
+	"cloud_density",
+	"hdri_strength",
+	"cloud_tint",
+	"shadow_tint",
+	"fog_density",
+	"volumetric_density",
+	"rain",
+	"wetness",
+	"wind",
+	"horizon_fog",
+	"fog_color",
+	"exposure",
+	"anisotropy",
+	"sun_azimuth_offset",
+	"sun_elevation_scale"
+]
 const DEFAULTS := {
-	"sun_energy": 1.5, "sun_color": [1.0, 0.96, 0.9], "ambient_energy": 1.0, "cloud_coverage": 0.45,
-	"cloud_density": 0.7, "hdri_strength": 1.0, "cloud_tint": [1, 1, 1], "shadow_tint": [0.45, 0.47, 0.52],
-	"fog_density": 0.0008, "volumetric_density": 0.006, "rain": 0.0, "wetness": 0.0, "wind": 0.3,
-	"horizon_fog": 0.1, "fog_color": [0.7, 0.73, 0.78], "exposure": 1.0, "anisotropy": 0.55,
-	"sun_azimuth_offset": 0.0, "sun_elevation_scale": 1.0, "sky": "sky_clear",
+	"sun_energy": 1.5,
+	"sun_color": [1.0, 0.96, 0.9],
+	"ambient_energy": 1.0,
+	"cloud_coverage": 0.45,
+	"cloud_density": 0.7,
+	"hdri_strength": 1.0,
+	"cloud_tint": [1, 1, 1],
+	"shadow_tint": [0.45, 0.47, 0.52],
+	"fog_density": 0.0008,
+	"volumetric_density": 0.006,
+	"rain": 0.0,
+	"wetness": 0.0,
+	"wind": 0.3,
+	"horizon_fog": 0.1,
+	"fog_color": [0.7, 0.73, 0.78],
+	"exposure": 1.0,
+	"anisotropy": 0.55,
+	"sun_azimuth_offset": 0.0,
+	"sun_elevation_scale": 1.0,
+	"sky": "sky_clear",
 }
 
 
-func setup(p_env: Environment, p_sun: DirectionalLight3D, p_sky: ShaderMaterial, p_track: Track, p_cars: Array) -> void:
+func setup(
+	p_env: Environment,
+	p_sun: DirectionalLight3D,
+	p_sky: ShaderMaterial,
+	p_track: Track,
+	p_cars: Array
+) -> void:
 	environment = p_env
 	sun = p_sun
 	sky_mat = p_sky
@@ -92,7 +131,10 @@ func set_time_of_day(hours: float) -> void:
 func update(delta: float, race_time: float, camera_pos: Vector3) -> void:
 	while _schedule_idx < schedule.size():
 		if race_time >= float(schedule[_schedule_idx].get("at_s", 0.0)):
-			set_preset(String(schedule[_schedule_idx].get("preset", "clear")), float(schedule[_schedule_idx].get("transition_s", 20.0)))
+			set_preset(
+				String(schedule[_schedule_idx].get("preset", "clear")),
+				float(schedule[_schedule_idx].get("transition_s", 20.0))
+			)
 			_schedule_idx += 1
 		else:
 			break
@@ -123,7 +165,9 @@ func update(delta: float, race_time: float, camera_pos: Vector3) -> void:
 	if _flash > 0.0:
 		_flash = maxf(0.0, _flash - delta * 3.5)
 		sky_mat.set_shader_parameter("flash", _flash)
-		sun.light_energy = float(current.get("sun_energy", 1.5)) * _sun_daylight_factor() + _flash * 2.0
+		sun.light_energy = (
+			float(current.get("sun_energy", 1.5)) * _sun_daylight_factor() + _flash * 2.0
+		)
 	# rain follows the active camera
 	for e in rain_emitters:
 		e.global_position = camera_pos + Vector3(0, 14, 0)

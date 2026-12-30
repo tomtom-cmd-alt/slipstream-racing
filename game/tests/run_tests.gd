@@ -31,6 +31,9 @@ func _run() -> void:
 		if script == null:
 			fail("could not load " + f)
 			continue
+		if not script.can_instantiate():
+			fail("script did not compile: " + f)
+			continue
 		var inst = script.new()
 		current = f
 		inst.run(self)
@@ -41,7 +44,15 @@ func _run() -> void:
 
 
 func _check_scripts() -> void:
-	for base in ["res://autoload", "res://core", "res://ui", "res://world", "res://shaders", "res://tests", "res://tools"]:
+	for base in [
+		"res://autoload",
+		"res://core",
+		"res://ui",
+		"res://world",
+		"res://shaders",
+		"res://tests",
+		"res://tools"
+	]:
 		_scan(base)
 	print("loaded %d scripts/shaders" % _loaded)
 

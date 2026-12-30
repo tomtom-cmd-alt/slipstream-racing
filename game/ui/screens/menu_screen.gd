@@ -59,7 +59,11 @@ func _make_hint(button_index: int, text: String) -> HBoxContainer:
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 6)
 	var dev := _any_device()
-	var tex: Texture2D = InputManager.glyph_texture(button_index, InputManager.device_type(dev)) if dev >= 0 else null
+	var tex: Texture2D = (
+		InputManager.glyph_texture(button_index, InputManager.device_type(dev))
+		if dev >= 0
+		else null
+	)
 	if tex:
 		var tr := TextureRect.new()
 		tr.texture = tex

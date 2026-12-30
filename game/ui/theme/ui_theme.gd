@@ -3,9 +3,19 @@ class_name UITheme
 ## assets/ (manifest-driven). Falls back to the engine's default font only if a font
 ## file is genuinely absent, and warns when it does.
 
-const DISPLAY_CANDIDATES := ["BarlowCondensed-SemiBold.ttf", "Barlow-SemiBold.ttf", "Barlow-Bold.ttf", "Rajdhani-Bold.ttf", "Rajdhani-SemiBold.ttf"]
-const BODY_CANDIDATES := ["Barlow-Regular.ttf", "Barlow-Medium.ttf", "Inter-Regular.ttf", "Rajdhani-Regular.ttf"]
-const BOLD_CANDIDATES := ["Barlow-Bold.ttf", "BarlowCondensed-Bold.ttf", "Inter-Bold.ttf", "Rajdhani-Bold.ttf"]
+const DISPLAY_CANDIDATES := [
+	"BarlowCondensed-SemiBold.ttf",
+	"Barlow-SemiBold.ttf",
+	"Barlow-Bold.ttf",
+	"Rajdhani-Bold.ttf",
+	"Rajdhani-SemiBold.ttf"
+]
+const BODY_CANDIDATES := [
+	"Barlow-Regular.ttf", "Barlow-Medium.ttf", "Inter-Regular.ttf", "Rajdhani-Regular.ttf"
+]
+const BOLD_CANDIDATES := [
+	"Barlow-Bold.ttf", "BarlowCondensed-Bold.ttf", "Inter-Bold.ttf", "Rajdhani-Bold.ttf"
+]
 
 static var _cached: Theme = null
 
@@ -80,14 +90,30 @@ static func build() -> Theme:
 			pair[0].set_texture_margin_all(12)
 		else:
 			var f := StyleBoxFlat.new()
-			f.bg_color = Color(0.1, 0.12, 0.16, 0.9) if pair[0] == normal else (Color(0.16, 0.2, 0.26, 0.95) if pair[0] == hover else Color(0.05, 0.06, 0.08, 0.95))
+			f.bg_color = (
+				Color(0.1, 0.12, 0.16, 0.9)
+				if pair[0] == normal
+				else (
+					Color(0.16, 0.2, 0.26, 0.95)
+					if pair[0] == hover
+					else Color(0.05, 0.06, 0.08, 0.95)
+				)
+			)
 			f.set_corner_radius_all(4)
 			f.set_border_width_all(1)
 			f.border_color = Color(0.3, 0.35, 0.42)
-			t.set_stylebox("normal" if pair[0] == normal else ("hover" if pair[0] == hover else "pressed"), "Button", f)
+			t.set_stylebox(
+				"normal" if pair[0] == normal else ("hover" if pair[0] == hover else "pressed"),
+				"Button",
+				f
+			)
 			continue
 		pair[0].set_content_margin_all(12)
-		t.set_stylebox("normal" if pair[0] == normal else ("hover" if pair[0] == hover else "pressed"), "Button", pair[0])
+		t.set_stylebox(
+			"normal" if pair[0] == normal else ("hover" if pair[0] == hover else "pressed"),
+			"Button",
+			pair[0]
+		)
 	# ensure hover/pressed exist if textures were partial
 	for state in ["normal", "hover", "pressed", "focus", "disabled"]:
 		if not t.has_stylebox(state, "Button"):

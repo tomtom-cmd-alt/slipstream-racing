@@ -25,19 +25,34 @@ var model_root: Node3D = null
 var _grid: Array = []
 
 
-func load_track(track_id: String) -> bool:
+func load_track(track_id: String, with_model: bool = true) -> bool:
 	id = track_id
 	var json_path := "res://data/tracks/%s/track.json" % track_id
 	if not FileAccess.file_exists(json_path):
 		push_error("Track: missing %s" % json_path)
 		return false
-	data = JSON.parse_string(FileAccess.get_file_as_string(json_path))
+	if not load_data(JSON.parse_string(FileAccess.get_file_as_string(json_path)), track_id):
+		return false
+	if with_model:
+		_load_model()
+		_build_props()
+	return true
+
+
+## Fills the spline arrays from a track.json dictionary. Shared by the game and the
+## headless tests (which run without the GLB).
+func load_data(json: Dictionary, track_id: String) -> bool:
+	data = json
+	id = track_id
 	display_name = String(data.get("name", track_id))
 	length_m = float(data.get("length_m", 0.0))
 	laps_default = int(data.get("laps_default", 5))
 	_grid = data.get("grid", [])
 	var spline: Array = data.get("spline", [])
 	count = spline.size()
+	if count < 10:
+		push_error("Track %s: spline too short" % track_id)
+		return false
 	points.resize(count)
 	tangents.resize(count)
 	lefts.resize(count)
@@ -47,11 +62,11 @@ func load_track(track_id: String) -> bool:
 		var row: Array = spline[i]
 		points[i] = Vector3(float(row[0]), float(row[1]), float(row[2]))
 		banking_deg[i] = float(row[6]) if row.size() > 6 else 0.0
-	spacing = length_m / maxf(1.0, float(count)) if count > 0 else 2.0
+	spacing = length_m / float(count)
 	for i in count:
 		var prev := points[(i - 1 + count) % count]
 		var next := points[(i + 1) % count]
-		var t := (next - prev)
+		var t := next - prev
 		t.y = 0.0
 		t = t.normalized()
 		tangents[i] = t
@@ -59,10 +74,8 @@ func load_track(track_id: String) -> bool:
 	for i in count:
 		var t0 := tangents[(i - 2 + count) % count]
 		var t1 := tangents[(i + 2) % count]
-		var dtheta := t0.signed_angle_to(t1, Vector3.UP)   # + = turning right
+		var dtheta := t0.signed_angle_to(t1, Vector3.UP)  # + = turning right
 		curvature[i] = dtheta / (4.0 * spacing)
-	_load_model()
-	_build_props()
 	return true
 
 
@@ -116,9 +129,12 @@ func _surface_for(mesh_name: String) -> String:
 
 func _layer_for(surface: String) -> int:
 	match surface:
-		"road", "pit", "kerb": return 1
-		"concrete": return 4
-		_: return 2
+		"road", "pit", "kerb":
+			return 1
+		"concrete":
+			return 4
+		_:
+			return 2
 
 
 func _relative_to(node: Node3D, root: Node3D) -> Transform3D:
@@ -150,7 +166,9 @@ func _build_props() -> void:
 	for prop_id in props.keys():
 		var spec: Dictionary = AssetDB.prop(String(prop_id))
 		if spec.is_empty():
-			push_warning("Track %s: prop %s not in asset database, skipping instances" % [id, prop_id])
+			push_warning(
+				"Track %s: prop %s not in asset database, skipping instances" % [id, prop_id]
+			)
 			continue
 		var field := PropField.new()
 		field.name = "Props_" + String(prop_id)
@@ -168,6 +186,7 @@ func set_wetness(w: float) -> void:
 
 
 # --- spline queries -----------------------------------------------------------------
+
 
 func position_at(i: int) -> Vector3:
 	return points[((i % count) + count) % count]
@@ -270,7 +289,10 @@ func grid_slot(slot: int) -> Array:
 		var i0 := 0
 		return [position_at(i0) + lefts[i0] * (float(slot % 2) * 2.0 - 1.0) * 2.5, heading_at(i0)]
 	var g: Array = _grid[slot % _grid.size()]
-	return [Vector3(float(g[0]), float(g[1]), float(g[2])), Vector3(sin(float(g[3])), 0.0, -cos(float(g[3])))]
+	return [
+		Vector3(float(g[0]), float(g[1]), float(g[2])),
+		Vector3(sin(float(g[3])), 0.0, -cos(float(g[3])))
+	]
 
 
 func place_car(car: Car, slot: int) -> void:

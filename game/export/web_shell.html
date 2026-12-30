@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>$GODOT_PROJECT_NAME</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+body {
+	color: white;
+	background-color: #07080a;
+	overflow: hidden;
+	touch-action: none;
+	font-family: 'Barlow', 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+}
+#canvas {
+	display: block;
+	width: 100vw;
+	height: 100vh;
+	outline: none;
+}
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+#status {
+	background-color: $GODOT_SPLASH_COLOR;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+#status-splash.show-image--false { display: none; }
+#status-splash.fullsize--true { height: 100%; width: 100%; object-fit: contain; }
+#status-splash.use-filter--false { image-rendering: pixelated; }
+#status-progress, #status-notice { display: none; }
+#status-progress { bottom: 10%; width: 50%; margin: 0 auto; }
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+/* Click-to-start gate: a user gesture is required to unlock audio in every browser. */
+#gate {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	background: radial-gradient(ellipse at center, #1a1d24 0%, #07080a 70%);
+	z-index: 5;
+	cursor: pointer;
+}
+#gate h1 {
+	font-size: clamp(32px, 8vw, 72px);
+	letter-spacing: 0.12em;
+	margin: 0 0 0.4em 0;
+	font-weight: 600;
+}
+#gate p {
+	font-size: clamp(14px, 2.2vw, 20px);
+	color: #aab2c0;
+	margin: 0.3em 0;
+}
+#gate .btn {
+	margin-top: 1.6em;
+	padding: 0.9em 2.4em;
+	border: 2px solid #e8ecf3;
+	border-radius: 0.3em;
+	font-size: clamp(16px, 2.4vw, 22px);
+	letter-spacing: 0.08em;
+	background: rgba(255,255,255,0.06);
+}
+#gate.hidden { display: none; }
+#fs {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	z-index: 4;
+	background: rgba(10,12,16,0.6);
+	color: #e8ecf3;
+	border: 1px solid rgba(255,255,255,0.25);
+	border-radius: 6px;
+	padding: 6px 12px;
+	font-size: 14px;
+	cursor: pointer;
+	display: none;
+}
+		</style>
+		$GODOT_HEAD_INCLUDE
+		<!-- coi-serviceworker (MIT, Guido Zuidhof): provides the COOP/COEP headers GitHub Pages
+		     does not send, so SharedArrayBuffer (threads) works there. -->
+		<script src="coi-serviceworker.js"></script>
+	</head>
+	<body>
+		<canvas id="canvas">
+			Your browser does not support the canvas tag.
+		</canvas>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="gate">
+			<h1>SLIPSTREAM</h1>
+			<p>Arcade-sim racing on real circuits</p>
+			<p>Keyboard or gamepad • Circuits © OpenStreetMap contributors</p>
+			<div class="btn" id="gate-btn">CLICK TO START</div>
+		</div>
+
+		<div id="status">
+			<img id="status-splash" class="$GODOT_SPLASH_CLASSES" src="$GODOT_SPLASH" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+		<button id="fs" title="Toggle fullscreen (F11)">⛶ Fullscreen</button>
+
+		<script src="$GODOT_URL"></script>
+		<script>
+const GODOT_CONFIG = $GODOT_CONFIG;
+const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+	const gate = document.getElementById('gate');
+	const fsButton = document.getElementById('fs');
+	const canvas = document.getElementById('canvas');
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			fsButton.style.display = 'block';
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	function toggleFullscreen() {
+		const elem = document.documentElement;
+		if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+			(elem.requestFullscreen || elem.webkitRequestFullscreen).call(elem);
+		} else {
+			(document.exitFullscreen || document.webkitExitFullscreen).call(document);
+		}
+	}
+	fsButton.addEventListener('click', (e) => { e.stopPropagation(); toggleFullscreen(); });
+	window.addEventListener('keydown', (e) => {
+		if (e.key === 'F11') {
+			e.preventDefault();
+			toggleFullscreen();
+		}
+	});
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		// Audio unlock gate: wait for a user gesture, then load and start the engine.
+		const start = () => {
+			if (gate.classList.contains('hidden')) {
+				return;
+			}
+			gate.classList.add('hidden');
+			canvas.focus();
+			setStatusMode('progress');
+			engine.startGame({
+				'onProgress': function (current, total) {
+					if (current > 0 && total > 0) {
+						statusProgress.value = current;
+						statusProgress.max = total;
+					} else {
+						statusProgress.removeAttribute('value');
+						statusProgress.removeAttribute('max');
+					}
+				},
+			}).then(() => {
+				setStatusMode('hidden');
+			}, displayFailureNotice);
+		};
+		gate.addEventListener('click', start);
+		window.addEventListener('keydown', start, { once: false });
+		window.addEventListener('gamepadconnected', start, { once: false });
+	}
+}());
+		</script>
+	</body>
+</html>

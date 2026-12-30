@@ -31,9 +31,21 @@ func _on_ready() -> void:
 	var fmt := String(event.get("format", "circuit")).replace("_", " ").to_upper()
 	if bool(event.get("reverse_grid", false)):
 		fmt = "REVERSE GRID"
-	info.text = "%s\n%s, %s\n%s  •  %s  •  %s" % [String(event.get("name", "")), String(track.get("city", "")), String(track.get("country", "")),
-		fmt, "%d laps" % int(event.get("laps", 3)) if int(event.get("laps", 3)) > 0 else "%d min" % int(float(event.get("time_limit_s", 0.0)) / 60.0),
-		String(event.get("weather", "")).to_upper()]
+	info.text = (
+		"%s\n%s, %s\n%s  •  %s  •  %s"
+		% [
+			String(event.get("name", "")),
+			String(track.get("city", "")),
+			String(track.get("country", "")),
+			fmt,
+			(
+				"%d laps" % int(event.get("laps", 3))
+				if int(event.get("laps", 3)) > 0
+				else "%d min" % int(float(event.get("time_limit_s", 0.0)) / 60.0)
+			),
+			String(event.get("weather", "")).to_upper()
+		]
+	)
 	info.theme_type_variation = "H2Label"
 	info.add_theme_font_size_override("font_size", 26)
 	left.add_child(info)
@@ -41,14 +53,25 @@ func _on_ready() -> void:
 	var lines := "OBJECTIVES\n"
 	for o in event.get("objectives", []):
 		lines += "★  %s\n" % String(o.get("text", ""))
-	lines += "Reward: %d cr per star" % int(event.get("reward_credits", 1000)) if int(event.get("reward_credits", 1000)) > 0 else ""
+	lines += (
+		"Reward: %d cr per star" % int(event.get("reward_credits", 1000))
+		if int(event.get("reward_credits", 1000)) > 0
+		else ""
+	)
 	obj.text = lines
 	obj.theme_type_variation = "BodyLabel"
 	left.add_child(obj)
 	var res := SaveSystem.event_result(event_id)
 	if not res.is_empty():
 		var prev := Label.new()
-		prev.text = "Previous best: %d ★, P%d, lap %s" % [int(res.get("stars", 0)), int(res.get("best_position", 99)), App.format_time(float(res.get("best_lap", 0.0)))]
+		prev.text = (
+			"Previous best: %d ★, P%d, lap %s"
+			% [
+				int(res.get("stars", 0)),
+				int(res.get("best_position", 99)),
+				App.format_time(float(res.get("best_lap", 0.0)))
+			]
+		)
 		prev.theme_type_variation = "MutedLabel"
 		left.add_child(prev)
 	_car_label = Label.new()
@@ -86,18 +109,41 @@ func _refresh_car() -> void:
 	_selected_car = String(_car_options[_car_idx % _car_options.size()])
 	var spec := AssetDB.car(_selected_car)
 	var owned := SaveSystem.is_car_owned(_selected_car)
-	_car_label.text = "%s  (%s)%s" % [String(spec.get("display_name", _selected_car)).to_upper(), String(spec.get("class", "")).to_upper(),
-		"" if owned else "   [LOCKED]"]
+	_car_label.text = (
+		"%s  (%s)%s"
+		% [
+			String(spec.get("display_name", _selected_car)).to_upper(),
+			String(spec.get("class", "")).to_upper(),
+			"" if owned else "   [LOCKED]"
+		]
+	)
 	var unlock: Dictionary = spec.get("unlock", {"type": "default"})
-	_stats.text = "%d kg   •   %d hp   •   %d Nm   •   %d km/h top speed   •   %s\n%s" % [
-		int(spec.get("mass_kg", 0)), int(spec.get("power_hp", 0)), int(spec.get("torque_nm", 0)), int(spec.get("top_speed_kmh", 0)),
-		String(spec.get("drivetrain", "rwd")).to_upper(),
-		("Unlock: %d ★ total" % int(unlock.get("value", 0))) if String(unlock.get("type", "")) == "stars" else
-		(("Unlock: buy for %d cr" % int(unlock.get("value", 0))) if String(unlock.get("type", "")) == "credits" else "Unlocked")]
+	_stats.text = (
+		"%d kg   •   %d hp   •   %d Nm   •   %d km/h top speed   •   %s\n%s"
+		% [
+			int(spec.get("mass_kg", 0)),
+			int(spec.get("power_hp", 0)),
+			int(spec.get("torque_nm", 0)),
+			int(spec.get("top_speed_kmh", 0)),
+			String(spec.get("drivetrain", "rwd")).to_upper(),
+			(
+				("Unlock: %d ★ total" % int(unlock.get("value", 0)))
+				if String(unlock.get("type", "")) == "stars"
+				else (
+					("Unlock: buy for %d cr" % int(unlock.get("value", 0)))
+					if String(unlock.get("type", "")) == "credits"
+					else "Unlocked"
+				)
+			)
+		]
+	)
 	var buy := content.get_node_or_null("BuyButton")
 	if buy:
 		if String(unlock.get("type", "")) == "credits" and not owned:
-			buy.text = "BUY CAR (%d cr) — you have %d" % [int(unlock.get("value", 0)), int(SaveSystem.profile["credits"])]
+			buy.text = (
+				"BUY CAR (%d cr) — you have %d"
+				% [int(unlock.get("value", 0)), int(SaveSystem.profile["credits"])]
+			)
 			buy.visible = true
 		else:
 			buy.visible = false

@@ -32,7 +32,12 @@ func _ready() -> void:
 	title.theme_type_variation = "TitleLabel"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(title)
-	for item in [["RESUME", _on_resume], ["RESTART RACE", _on_restart], ["SETTINGS", _on_settings], ["QUIT TO MENU", _on_quit]]:
+	for item in [
+		["RESUME", _on_resume],
+		["RESTART RACE", _on_restart],
+		["SETTINGS", _on_settings],
+		["QUIT TO MENU", _on_quit]
+	]:
 		var b := Button.new()
 		b.text = item[0]
 		b.pressed.connect(item[1])
@@ -53,7 +58,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("ui_cancel"):
 		_on_resume()
-	elif event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_START:
+	elif (
+		event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_START
+	):
 		_on_resume()
 
 

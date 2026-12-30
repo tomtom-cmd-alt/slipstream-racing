@@ -28,7 +28,9 @@ func read() -> Dictionary:
 	if use_keyboard:
 		throttle = maxf(throttle, Input.get_action_strength("p1_throttle"))
 		brake = maxf(brake, Input.get_action_strength("p1_brake"))
-		var ks := Input.get_action_strength("p1_steer_right") - Input.get_action_strength("p1_steer_left")
+		var ks := (
+			Input.get_action_strength("p1_steer_right") - Input.get_action_strength("p1_steer_left")
+		)
 		steer = ks if absf(ks) > 0.01 else steer
 		handbrake = handbrake or Input.is_action_pressed("p1_handbrake")
 	return {"throttle": throttle, "brake": brake, "steer": steer, "handbrake": handbrake}
@@ -39,9 +41,12 @@ func just_pressed(action: String) -> bool:
 		return InputManager.just_pressed(device, action)
 	if use_keyboard:
 		match action:
-			"camera": return Input.is_action_just_pressed("p1_camera")
-			"look_back": return Input.is_action_just_pressed("p1_look_back")
-			"pause": return Input.is_action_just_pressed("pause")
+			"camera":
+				return Input.is_action_just_pressed("p1_camera")
+			"look_back":
+				return Input.is_action_just_pressed("p1_look_back")
+			"pause":
+				return Input.is_action_just_pressed("pause")
 	return false
 
 
@@ -50,5 +55,6 @@ func holding(action: String) -> bool:
 		return InputManager.button(device, action)
 	if use_keyboard:
 		match action:
-			"look_back": return Input.is_action_pressed("p1_look_back")
+			"look_back":
+				return Input.is_action_pressed("p1_look_back")
 	return false

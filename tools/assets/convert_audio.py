@@ -81,8 +81,8 @@ AUDIO = [
     dict(id="tires_squeal", file="assets/audio/tires/squeal.ogg", kind="tire", loop=True, target=TARGET_SFX_LUFS,
          title="Car tire squeal skid loop", author="qubodup (Ulrich Metzner)", source_url=f"{OART}/content/car-tire-squeal-skid-loop",
          input=f"{OART}/sites/default/files/tires_squal_loop.wav", license="CC-BY-3.0", license_file="licenses/CC-BY-3.0.txt",
-         trim=dict(auto="periodic", search=[0.0, 3.0], target=2.95),
-         note="Author-made 3 s squeal loop (mono); re-cut at a period-aligned point for a cleaner seam."),
+         trim=dict(auto="noise", search=[0.0, 3.0], target=2.5),
+         note="Author-made 3 s squeal loop (mono), re-cut into a ~1.6 s loop at a level/spectrally matched, minimum-discontinuity point (the raw file junction has a 4-sigma step)."),
     dict(id="tires_road_noise", file="assets/audio/tires/road_noise.ogg", kind="road", loop=True, target=TARGET_SFX_LUFS,
          title="Tire noise on the highway / Bruit des pneus sur l'autoroute", author="ViveleVent (freesound)",
          source_url=f"{FS}/people/ViveleVent/sounds/817389/", input=f"{CDN}/817/817389_14749645-hq.mp3",
@@ -131,10 +131,10 @@ AUDIO = [
          member="Audio/click_001.ogg", license="CC0-1.0", license_file="licenses/CC0-1.0.txt", as_is=True,
          note="Byte-identical zip member (44.1 kHz mono Vorbis); Kenney's pack is volume-normalised as a set, no gain applied."),
     dict(id="ui_hover", file="assets/audio/ui/hover.ogg", kind="ui", loop=False, target=None,
-         title="Interface Sounds (tick_001.ogg)", author="Kenney (OpenGameArt)",
+         title="Interface Sounds (select_001.ogg)", author="Kenney (OpenGameArt)",
          source_url=f"{OART}/content/interface-sounds", zip=f"{OART}/sites/default/files/kenney_interfaceSounds.zip",
-         member="Audio/tick_001.ogg", license="CC0-1.0", license_file="licenses/CC0-1.0.txt", as_is=True,
-         note="Byte-identical zip member (44.1 kHz mono Vorbis)."),
+         member="Audio/select_001.ogg", license="CC0-1.0", license_file="licenses/CC0-1.0.txt", as_is=True,
+         note="Byte-identical zip member (44.1 kHz mono Vorbis); chosen over tick_001/002 because their true peak is above 0 dBTP."),
     dict(id="ui_back", file="assets/audio/ui/back.ogg", kind="ui", loop=False, target=None,
          title="Interface Sounds (back_001.ogg)", author="Kenney (OpenGameArt)",
          source_url=f"{OART}/content/interface-sounds", zip=f"{OART}/sites/default/files/kenney_interfaceSounds.zip",
@@ -346,14 +346,32 @@ def junction_cost(m, s, e):
     return (abs(m[e - 1] - m[s]) + abs(m[e] - m[s + 1])) / (2 * sig)
 
 
+def _rms_db(x):
+    return 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-12)
+
+
+def _spec(x):
+    X = np.abs(np.fft.rfft(x * np.hanning(len(x))))
+    return X / (np.linalg.norm(X) + 1e-12)
+
+
+def level_mismatch(m, s, e, sr):
+    a, b = m[s:s + int(0.15 * sr)], m[e - int(0.15 * sr):e]
+    return abs(_rms_db(a) - _rms_db(b))
+
+
 def find_loop(y, sr, mode, search, target):
-    """Trim-only seamless loop finder. Returns (start_s, end_s, info)."""
+    """Trim-only seamless loop finder. Returns (start_s, end_s, info).
+    periodic: cross-correlate a 100 ms probe with the signal around the target end (period-aligned cut),
+              penalised by the junction step and by the level difference between the loop's end and start.
+    noise:    stage 1 picks (start, end) on a 10 ms grid by level + spectral similarity of the 150 ms
+              regions either side of the wrap; stage 2 refines within +-12 ms for the smallest junction step."""
     m = y.mean(axis=1)
     a, b = int(search[0] * sr), min(int(search[1] * sr), len(m) - 2)
     if mode == "periodic":
         P = int(sr * 0.1)
         best = None
-        for s in range(a, a + int(sr * 0.5), int(sr * 0.01)):
+        for s in range(a, min(a + int(sr * 1.0), b - P), int(sr * 0.01)):
             probe = m[s:s + P]
             pn = np.linalg.norm(probe) + 1e-12
             e0 = s + int(target * sr)
@@ -367,7 +385,6 @@ def find_loop(y, sr, mode, search, target):
             ncc = corr / norm
             k = int(np.argmax(ncc))
             e = lo + k
-            # refine the cut by a few samples to minimise the junction step while staying period-aligned
             best_e, best_c = e, junction_cost(m, s, e)
             for de in range(-6, 7):
                 ee = e + de
@@ -376,30 +393,53 @@ def find_loop(y, sr, mode, search, target):
                 c = junction_cost(m, s, ee)
                 if c < best_c:
                     best_e, best_c = ee, c
-            score = float(ncc[k]) - 0.1 * best_c
+            lm = level_mismatch(m, s, best_e, sr)
+            score = float(ncc[k]) - 0.1 * best_c - 0.3 * lm
             if best is None or score > best[0]:
-                best = (score, s, best_e, float(ncc[k]), best_c)
-        _, s, e, ncc, cost = best
-        return s / sr, e / sr, dict(method="periodic (cross-correlation of a 100 ms probe; period-aligned cut)", ncc=round(ncc, 3), junction_sigma=round(cost, 2))
-    # noise mode: minimum junction discontinuity over a (start, end) grid
+                best = (score, s, best_e, float(ncc[k]), best_c, lm)
+        _, s, e, ncc, cost, lm = best
+        return s / sr, e / sr, dict(method="periodic (cross-correlation of a 100 ms probe; period-aligned cut with level matching)",
+                                    ncc=round(ncc, 3), junction_sigma=round(cost, 2), level_mismatch_db=round(lm, 2))
+    # noise mode, stage 1: coarse grid on level + spectral similarity
+    R = int(0.15 * sr)
+    step = int(sr * 0.01)
+    S = np.arange(a, min(a + int(sr * 2.0), b - R - 1), step)
+    E = np.arange(a + int((target - 1.0) * sr), min(a + int((target + 1.0) * sr), b - 1), step)
+    rms_s = np.array([_rms_db(m[x:x + R]) for x in S])
+    spec_s = np.array([_spec(m[x:x + R]) for x in S])
     best = None
-    s_hi = a + int(sr * 0.5)
-    e0 = a + int(target * sr)
-    e_lo, e_hi = max(e0 - int(sr * 0.5), s_hi + 64), min(e0 + int(sr * 0.5), b - 2)
-    for s in range(a, s_hi, 7):
-        for e in range(e_lo, e_hi, 3):
-            c = junction_cost(m, s, e)
-            if best is None or c < best[0]:
-                best = (c, s, e)
-    c, s, e = best
-    return s / sr, e / sr, dict(method="noise (grid search for the minimum junction discontinuity)", junction_sigma=round(c, 4))
+    min_len = int((target - 1.0) * sr)
+    for j, e in enumerate(E):
+        lm = np.abs(rms_s - _rms_db(m[e - R:e]))
+        sd = 1.0 - spec_s @ _spec(m[e - R:e])
+        cost = lm + 3.0 * sd
+        cost[S > e - min_len] = np.inf  # loop length must be within target +- 1 s
+        i = int(np.argmin(cost))
+        if best is None or cost[i] < best[0]:
+            best = (float(cost[i]), int(S[i]), int(e), float(lm[i]), float(sd[i]))
+    _, s, e, lm0, sd0 = best
+    # stage 2: refine within +-12 ms for the smallest junction step
+    sig = np.std(np.diff(m[a:b])) + 1e-12
+    W = int(sr * 0.012)
+    S2 = np.arange(max(a, s - W), s + W, 2)
+    E2 = np.arange(max(e - W, s + 64), min(e + W, len(m) - 2), 2)
+    best2 = None
+    for s2 in S2:
+        c = (np.abs(m[E2 - 1] - m[s2]) + np.abs(m[E2] - m[s2 + 1])) / (2 * sig)
+        k = int(np.argmin(c))
+        if best2 is None or c[k] < best2[0]:
+            best2 = (float(c[k]), int(s2), int(E2[k]))
+    c, s, e = best2
+    lm = level_mismatch(m, s, e, sr)
+    return s / sr, e / sr, dict(method="noise (level + spectral match of the regions either side of the wrap, then minimum junction step)",
+                                junction_sigma=round(c, 3), level_mismatch_db=round(lm, 2), spectral_distance=round(sd0, 3))
 
 
 def encode(inp, out, filters):
     args = ["-i", "{in}"]
     if filters:
         args += ["-af", filters]
-    args += ["-c:a", "libvorbis", "-q:a", VORBIS_Q, "-ar", "44100", "{out}"]
+    args += ["-vn", "-c:a", "libvorbis", "-q:a", VORBIS_Q, "-ar", "44100", "{out}"]
     real = [a.replace("{in}", inp).replace("{out}", out) for a in args]
     subprocess.run(["ffmpeg", "-v", "error", "-y"] + real, check=True)
     return args
@@ -495,6 +535,8 @@ def process_audio(item, cache, tmpdir, only_verify=False):
                  gain_db=round(gain, 2), target_lufs=target, license_evidence=evidence, note=item["note"])
     if s is not None and "ncc" in info:
         extra["loop_seam_ncc"] = info["ncc"]
+    if s is not None and "level_mismatch_db" in info:
+        extra["loop_level_mismatch_db"] = info["level_mismatch_db"]
     if lufs_note:
         extra["lufs_note"] = lufs_note
     if item.get("fade"):
@@ -505,26 +547,39 @@ def process_audio(item, cache, tmpdir, only_verify=False):
     return entry
 
 
+def loudnorm_filter(inp, I_target, TP=-1.5, LRA=11.0):
+    """Two-pass ffmpeg loudnorm: pass 1 measures, pass 2 (returned filter string) applies it with
+    linear=true, which is a static gain when the true-peak ceiling allows and loudnorm's dynamic
+    mode otherwise. Returns (filter_string, measured dict)."""
+    r = subprocess.run(["ffmpeg", "-v", "info", "-nostats", "-i", inp, "-af",
+                        f"loudnorm=I={I_target}:TP={TP}:LRA={LRA}:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    j = r.stderr[r.stderr.rfind("{"):r.stderr.rfind("}") + 1]
+    m = json.loads(j)
+    f = (f"loudnorm=I={I_target}:TP={TP}:LRA={LRA}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+         f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    return f, m
+
+
 def process_music(item, cache, tmpdir):
     out = os.path.join(ROOT, "assets/music", f"{item['id']}.ogg")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     inp, ts = download(item["url"], cache)
-    I, pk = ebur128(inp)
-    gain = TARGET_MUSIC_LUFS - I
-    note = None
-    if pk is not None and pk + gain > TP_CEILING_DB:
-        gain = TP_CEILING_DB - pk
-        note = f"linear gain capped at {TP_CEILING_DB} dBTP true peak; achieved {I + gain:.1f} LUFS"
-    filters = [f"volume={gain:.2f}dB"] if abs(gain) > 0.005 else []
-    args = encode(inp, out, ",".join(filters))
+    I0, pk0 = ebur128(inp)
+    filt, measured = loudnorm_filter(inp, TARGET_MUSIC_LUFS)
+    linear_possible = (pk0 is not None and pk0 + (TARGET_MUSIC_LUFS - I0) <= -1.5)
+    args = encode(inp, out, filt)
     Ifin, pkfin = ebur128(out)
     y, sr = sf.read(out, always_2d=True)
     extra = dict(bpm=item["bpm"], duration_s=round(len(y) / sr, 2), lufs=Ifin, peak_dbtp=pkfin, mood=item["mood"],
                  genre=item["genre"], feel=item["feel"], isrc=item["isrc"], source_duration=item["length"],
-                 attribution=f"\"{item['title']}\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttps://creativecommons.org/licenses/by/4.0/",
-                 license_evidence=f"{MUSIC_CATALOG} entry for '{item['title']}': license={MUSIC_LICENSE} url, composer/copyright holder Kevin MacLeod; {MUSIC_SOURCE} states 'Creative Commons: By Attribution 4.0 License'")
-    if note:
-        extra["lufs_note"] = note
+                 source_lufs=I0, source_peak_dbtp=pk0,
+                 normalisation=("two-pass loudnorm (linear gain)" if linear_possible else
+                                "two-pass loudnorm, dynamic mode (a linear gain to -14 LUFS would exceed -1.5 dBTP true peak)"),
+                 attribution=(f"\"{item['title']}\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\n"
+                              "https://creativecommons.org/licenses/by/4.0/"),
+                 license_evidence=(f"{MUSIC_CATALOG} entry for '{item['title']}': license={MUSIC_LICENSE} url, composer/copyright holder Kevin MacLeod; "
+                                   f"{MUSIC_SOURCE} states 'Creative Commons: By Attribution 4.0 License'"))
     return dict(id=item["id"], type="music", file=f"assets/music/{item['id']}.ogg", name=f"{item['title']} (Kevin MacLeod)",
                 author=MUSIC_AUTHOR, source_url=item["url"], license=MUSIC_LICENSE, license_file=MUSIC_LICENSE_FILE,
                 downloaded_at=ts, attribution_required=True,
@@ -624,17 +679,168 @@ def verify(entries):
     return bad == 0
 
 
+DEVIATIONS_MD = """
+## Deviations, substitutions and things the lead should know
+
+* **FreePD is gone.** https://freepd.com/ now serves "Site Closed ... we have officially taken the service
+  offline" (2008-2025). All six music tracks therefore come from Kevin MacLeod's incompetech.com
+  catalogue (CC-BY-4.0), whose machine-readable `pieces.json` gives the direct mp3 URL, BPM, mood and the
+  attribution line for every track. Logged in `docs/BLOCKERS.md`.
+* **freesound previews.** {n_fs_files} game-audio files are cut from {n_fs_sounds} freesound *preview* mp3s (128 kbps) because the
+  WAV originals need an OAuth login. Each sound page was fetched and its licence text recorded
+  (`extra.license_evidence`). The preview is a lossy source; the Ogg Vorbis re-encode is second-generation.
+* **Loudness.** Loops and one-shots get one *linear* gain (static volume, no dynamics) to -18 LUFS integrated;
+  where that gain would push the true peak above -1 dBTP the gain is capped and `extra.lufs_note` records the
+  achieved value ({capped}). Music uses two-pass `loudnorm`
+  (I=-14, TP=-1.5); {n_dyn} of six tracks need its dynamic mode because a linear gain would exceed the ceiling
+  (`extra.normalisation`). Kenney UI sounds are byte-identical zip members and were **not** gain-changed
+  (the `zip_member` fetch cannot convert); they measure -13.3 to -15.4 LUFS / -1 dBTP (author-normalised
+  set) and the very short ones (<0.4 s) have no integrated loudness at all - set the UI bus level in-engine.
+* **Loops.** Every loop is a pure trim of the source recording (cut points in `extra.trim`, also baked into
+  `fetch.args` as `atrim=start:end` so a rebuild does not need the loop finder). Engine and kerb loops are cut
+  at period-aligned points (cross-correlation of a 100 ms probe, `extra.loop_seam_ncc`), noise textures at
+  the minimum-discontinuity point with matched level/spectrum either side of the wrap. The only fades are the
+  10 ms / 40 ms edges on `tires/skid.ogg`, a one-shot cut out of a continuous squeal. Seam checks after
+  encoding (junction step < 1 sigma of the signal's own sample-to-sample difference, no HF burst, level
+  mismatch <= 1.3 dB) pass for all loops; `ambience_rain.ogg` is the author's own loop, untrimmed.
+* **engine_open_wheel** is domasx2's highest-pitched CC0 loop (0.72 s firing cycle; the six files in that pack
+  differ only in pitch). No CC0 open-wheel/single-seat recording is on OpenGameArt or freesound; the game's
+  RPM pitch-shifting makes the short cycle usable. Alternatives considered: F1 trackside ambience
+  (freesound 478546, CC0 - crowd distant, not an engine), Xelu/PS5 (no face buttons), dklon motorcycles (zip only).
+* **Controller glyphs.** Kenney's Input Prompts on OArt ships Xbox Series and Nintendo Switch sets (used,
+  128 px) but *excludes PlayStation input* (trademarked face buttons; the same is true of Audune Prompts and
+  Xelu's pack on OArt). `playstation/` therefore uses Kenney's generic glyphs plus the device-neutral d-pad
+  cross and BACK/START pills from the Xbox set; `extra.cohesion_note` says so on every entry.
+* **UI icons.** `icon_speed.png` and `icon_lap.png` were skipped: neither Kenney UI pack nor Kenney's
+  "Game icons" pack on OArt contains a speedometer or lap/flag icon (logged in BLOCKERS).
+  `position_badge.png` is a substitution (the kit's round plate; the number is drawn as text in-engine).
+* **Flags.** lipis/flag-icons is SVG-only (the assumed `flags/4x3/<cc>.png` does not exist). The SVGs are
+  rasterised with cairosvg at 256 px wide (`fetch.method = convert`, `tool = python3 -m cairosvg`) - a format
+  conversion of the vector artwork, nothing is drawn. `fetch_assets.py` must accept `python3` as a convert tool.
+* **Not auditioned.** All choices were made from source descriptions plus measurements (spectrograms,
+  loudness, pitch, key estimation); nobody listened to the files. The two Kenney jingles were picked by
+  key/duration analysis (major key, steel drum). Swap any of them by editing `AUDIO` in
+  `tools/assets/convert_audio.py` and re-running it.
+"""
+
+
+def write_notes(part):
+    by = {e["id"]: e for e in part["assets"]}
+    L = []
+    L.append("# Asset notes - audio, music, fonts, UI\n")
+    L.append("Generated by `python3 tools/assets/convert_audio.py --notes` from "
+             "`tools/assets/manifest_parts/audio_ui.json` (sha256, loudness and trim data are read from the manifest, "
+             "so this file cannot drift from the data it describes). Rebuild everything with "
+             "`python3 tools/assets/convert_audio.py`; check hashes/decoding with `--verify`.\n")
+    L.append("Pipeline: download (cache `/tmp/slipstream_audio_cache`) -> optional trim -> linear gain or "
+             "loudnorm -> `ffmpeg -c:a libvorbis -q:a 5 -ar 44100` (mono sources stay mono) -> measure "
+             "(`ffmpeg -af ebur128=peak=true`) -> sha256. Nothing is synthesised; every input is a human-made "
+             "recording or sprite from OpenGameArt, freesound, incompetech.com, the google/fonts repo or "
+             "lipis/flag-icons, with the licence verified on its source page.\n")
+    fs = [e for e in part["assets"] if e["type"] == "audio" and "freesound.org" in e["source_url"]]
+    capped = ", ".join(f"{e['id']} {e['extra']['lufs']:.1f}" for e in part["assets"]
+                       if e["type"] == "audio" and e["extra"].get("lufs_note") and "capped" in e["extra"]["lufs_note"])
+    n_dyn = sum(1 for e in part["assets"] if e["type"] == "music" and "dynamic" in e["extra"]["normalisation"])
+    L.append(DEVIATIONS_MD.format(n_fs_files=len(fs), n_fs_sounds=len({e["source_url"] for e in fs}), capped=capped, n_dyn=n_dyn))
+    # game audio
+    L.append("## Game audio (`assets/audio/`)\n")
+    L.append("Target -18 LUFS integrated, 44.1 kHz Ogg Vorbis q5. `trim` = the part of the source recording used; "
+             "`seam` = normalised cross-correlation of the waveform either side of the loop point (1.0 = perfect).\n")
+    L.append("| id | file | author | source | licence | ch | s | LUFS | dBTP | loop | trim / notes |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|---|")
+    for e in part["assets"]:
+        if e["type"] != "audio":
+            continue
+        x = e["extra"]
+        trim = x.get("trim") or "whole file"
+        extra = []
+        if x.get("gain_db"):
+            extra.append(f"gain {x['gain_db']:+.1f} dB")
+        if x.get("loop_seam_ncc") is not None:
+            extra.append(f"seam ncc {x['loop_seam_ncc']}")
+        if x.get("lufs_note"):
+            extra.append(x["lufs_note"])
+        if x.get("fade"):
+            extra.append("fades " + x["fade"])
+        note = "; ".join(extra + [x.get("note", "")])
+        L.append(f"| `{e['id']}` | `{e['file']}` | {e['author']} | [{x.get('kind')} source]({e['source_url']}) | "
+                 f"{e['license']} | {x.get('channels')} | {x.get('duration_s')} | {x.get('lufs') if x.get('lufs') is not None else 'n/a'} | "
+                 f"{x.get('peak_dbtp')} | {x.get('loop')} | {trim}. {note} |")
+    L.append("")
+    L.append("License evidence per file is in `extra.license_evidence` of the manifest; the licence texts are "
+             "`licenses/CC0-1.0.txt`, `licenses/CC-BY-4.0.txt`, `licenses/CC-BY-3.0.txt`.\n")
+    # music
+    L.append("## Music (`assets/music/`)\n")
+    L.append("Target -14 LUFS integrated. All tracks: Kevin MacLeod (incompetech.com), CC-BY-4.0, converted from the "
+             "256-356 kbps mp3 on incompetech.com with two-pass `loudnorm`. Attribution line (required):\n")
+    L.append("    \"<Title>\" Kevin MacLeod (incompetech.com)\n    Licensed under Creative Commons: By Attribution 4.0 License\n    https://creativecommons.org/licenses/by/4.0/\n")
+    L.append("| id | title | mood | BPM | source duration | s | LUFS | dBTP | feel | normalisation |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|")
+    for e in part["assets"]:
+        if e["type"] != "music":
+            continue
+        x = e["extra"]
+        L.append(f"| `{e['id']}` | [{e['name'].replace(' (Kevin MacLeod)', '')}]({e['source_url']}) | {x['mood']} | {x['bpm']} | {x['source_duration']} | "
+                 f"{x['duration_s']} | {x['lufs']} | {x['peak_dbtp']} | {x['feel']} ({x['genre']}) | {x['normalisation'].replace('two-pass loudnorm', 'loudnorm')} |")
+    L.append("")
+    L.append("BPM, feel and genre are the composer's own catalog values (`pieces.json`).\n")
+    # fonts
+    L.append("## Fonts (`assets/fonts/`)\n")
+    L.append("Static TTFs from the google/fonts repository (SIL Open Font License 1.1, `licenses/OFL-Barlow.txt`; "
+             "the OFL.txt in both `ofl/barlow` and `ofl/barlowcondensed` was fetched and is identical).\n")
+    L.append("| id | file | family / style | weight | source |")
+    L.append("|---|---|---|---|---|")
+    for e in part["assets"]:
+        if e["type"] != "font":
+            continue
+        x = e["extra"]
+        L.append(f"| `{e['id']}` | `{e['file']}` | {x['family']} {x['style']} | {x['weight']} | {e['source_url']} |")
+    L.append("")
+    # ui
+    L.append("## UI art (`assets/ui/`)\n")
+    L.append("All sprites are byte-identical members of Kenney's CC0 packs on OpenGameArt (bundle licence text copies: "
+             "`licenses/Kenney-UIPack-CC0.txt`, `licenses/Kenney-UIPack-SciFi-CC0.txt`, `licenses/Kenney-InputPrompts-CC0.txt`). "
+             "Palette PNGs with a tRNS alpha chunk, kept as shipped (no re-encode, no recolour).\n")
+    L.append("| id | file | size | pack | member | note |")
+    L.append("|---|---|---|---|---|---|")
+    for e in part["assets"]:
+        if e["type"] != "ui" or not e["file"].endswith(".png") or "controller_glyphs" in e["file"] or "flags" in e["file"]:
+            continue
+        x = e["extra"]
+        L.append(f"| `{e['id']}` | `{e['file']}` | {x['width']}x{x['height']} | [{e['name'].split(' - ')[0]}]({e['source_url']}) | `{e['fetch']['member']}` | {x.get('note', '')} nine-patch margin {x.get('ninepatch_margin_px', '-')} px |")
+    L.append("")
+    L.append("### Controller glyphs (`assets/ui/controller_glyphs/<device>/<button>.png`)\n")
+    L.append("18 buttons per device (a, b, x, y, lb, rb, lt, rt, back, start, l3, r3, dpad_up/down/left/right, lstick, rstick), "
+             "128x128, from [Kenney Input Prompts](https://opengameart.org/content/input-prompts). "
+             "`xbox/` = Xbox Series set, `nintendo/` = Nintendo Switch set, `playstation/` = generic set (see deviation above). "
+             "The exact zip member for each file is `fetch.member` in the manifest.\n")
+    L.append("### Flags (`assets/ui/flags/<cc>.png`)\n")
+    L.append("256x192 rasterisations of [lipis/flag-icons](https://github.com/lipis/flag-icons) 4x3 SVGs (MIT, `licenses/MIT-flag-icons.txt`) "
+             "for IT, GB, BE, JP, DE, BR, US, AU, MC, IM.\n")
+    L.append("## Verification\n")
+    L.append("```sh\npython3 tools/assets/convert_audio.py --verify   # sha256 of every file vs manifest, licence files exist, every OGG decodes\n"
+             "ffmpeg -v error -i assets/audio/engine/engine_gt.ogg -f null -   # decode check (no output = OK)\n"
+             "ffmpeg -i assets/music/music_race_01.ogg -af ebur128=peak=true -f null -   # loudness\n```\n")
+    with open(os.path.join(ROOT, "docs/ASSET_NOTES_AUDIO_UI.md"), "w") as f:
+        f.write("\n".join(L))
+    log("wrote docs/ASSET_NOTES_AUDIO_UI.md")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", default="/tmp/slipstream_audio_cache")
     ap.add_argument("--only", action="append", default=[], help="asset id(s) to (re)build; default all")
     ap.add_argument("--verify", action="store_true")
     ap.add_argument("--no-download", action="store_true", help="fail instead of downloading (offline rebuild)")
+    ap.add_argument("--notes", action="store_true", help="only regenerate docs/ASSET_NOTES_AUDIO_UI.md from the manifest part")
     a = ap.parse_args()
     part_path = os.path.join(ROOT, "tools/assets/manifest_parts/audio_ui.json")
     if a.verify:
         part = json.load(open(part_path))
         sys.exit(0 if verify(part["assets"]) else 1)
+    if a.notes:
+        write_notes(json.load(open(part_path)))
+        sys.exit(0)
     cache = a.cache
     tmpdir = os.path.join(cache, "tmp")
     os.makedirs(tmpdir, exist_ok=True)

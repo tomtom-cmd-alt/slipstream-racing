@@ -6,7 +6,7 @@ extends Node3D
 
 var camera: Camera3D
 var car: Car
-var mode := 0   # 0 chase far, 1 chase near, 2 hood, 3 bumper, 4 cockpit
+var mode := 0  # 0 chase far, 1 chase near, 2 hood, 3 bumper, 4 cockpit
 var look_back := false
 var _pos := Vector3.ZERO
 var _look := Vector3.ZERO
@@ -45,7 +45,11 @@ func follow(car_ref: Car, dt: float) -> void:
 			target_pos = car.global_position + basis.y * 1.15 + fwd * 0.9
 			look_target = target_pos + back * 20.0 + basis.y * -0.02
 		3:
-			target_pos = car.global_position + basis.y * 0.55 + fwd * float(car.spec.get("body_size", [2, 1, 4.5])[2]) * 0.5
+			target_pos = (
+				car.global_position
+				+ basis.y * 0.55
+				+ fwd * float(car.spec.get("body_size", [2, 1, 4.5])[2]) * 0.5
+			)
 			look_target = target_pos + back * 20.0
 		4:
 			target_pos = car.global_position + basis * cockpit_offset
@@ -53,7 +57,12 @@ func follow(car_ref: Car, dt: float) -> void:
 		_:
 			var dist := 6.4 if mode == 0 else 4.6
 			var height := 2.1 if mode == 0 else 1.5
-			target_pos = car.global_position - fwd * dist + Vector3.UP * height + right * vel.dot(right) * 0.02
+			target_pos = (
+				car.global_position
+				- fwd * dist
+				+ Vector3.UP * height
+				+ right * vel.dot(right) * 0.02
+			)
 			look_target = car.global_position + fwd * 5.0 + Vector3.UP * 0.9
 	var stiffness := 9.0 if mode < 2 else 30.0
 	_pos = _pos.lerp(target_pos, clampf(dt * stiffness, 0.0, 1.0))
@@ -69,7 +78,9 @@ func follow(car_ref: Car, dt: float) -> void:
 	camera.fov = _fov
 	if _shake > 0.001:
 		var s := _shake
-		camera.global_position += Vector3(randf_range(-s, s), randf_range(-s, s), randf_range(-s, s)) * 0.25
+		camera.global_position += (
+			Vector3(randf_range(-s, s), randf_range(-s, s), randf_range(-s, s)) * 0.25
+		)
 		camera.rotate_z(randf_range(-s, s) * 0.03)
 		_shake = maxf(0.0, _shake - dt * 2.5)
 	if bool(SaveSystem.settings().get("camera_shake", true)) and speed > 55.0 and mode < 2:

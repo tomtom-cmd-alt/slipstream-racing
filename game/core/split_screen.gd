@@ -95,7 +95,9 @@ func _attach(container: SubViewportContainer, player: Dictionary) -> void:
 	vp.name = "Viewport_" + str(player.get("player_index", 0))
 	vp.own_world_3d = false
 	vp.handle_input_locally = false
-	vp.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	vp.canvas_item_default_texture_filter = (
+		Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	)
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	container.add_child(vp)
 	viewports.append(vp)
