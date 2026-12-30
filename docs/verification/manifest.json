@@ -1,151 +1,18 @@
 {
   "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
-  "generated_at": "2026-12-30T04:28:34",
+  "generated_at": "2026-12-30T07:05:38",
   "godot": "4.7.2-stable (official)",
   "note": "Captured by game/tools/screenshot_tour.gd on the Forward+ renderer. This machine has no GPU: frames are rasterised in software (lavapipe).",
   "renderer": "forward_plus",
   "screenshots": [
     {
       "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
-      "dof": "enabled (menu camera attributes)",
-      "file": "ui_main_menu.png",
-      "renderer": "forward_plus",
-      "scene": "MainMenu",
-      "size": [
-        1280,
-        720
-      ]
-    },
-    {
-      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
-      "file": "ui_championship_select.png",
-      "renderer": "forward_plus",
-      "scene": "ChampionshipSelect",
-      "size": [
-        1280,
-        720
-      ]
-    },
-    {
-      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
-      "file": "ui_event_list.png",
-      "renderer": "forward_plus",
-      "scene": "EventList",
-      "size": [
-        1280,
-        720
-      ]
-    },
-    {
-      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
-      "file": "ui_event_briefing.png",
-      "renderer": "forward_plus",
-      "scene": "EventBriefing",
-      "size": [
-        1280,
-        720
-      ]
-    },
-    {
-      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
-      "file": "ui_results.png",
-      "renderer": "forward_plus",
-      "scene": "Results",
-      "size": [
-        1280,
-        720
-      ]
-    },
-    {
-      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
-      "file": "ui_standings.png",
-      "renderer": "forward_plus",
-      "scene": "Standings",
-      "size": [
-        1280,
-        720
-      ]
-    },
-    {
-      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
-      "file": "ui_garage.png",
-      "renderer": "forward_plus",
-      "scene": "Garage",
-      "size": [
-        1280,
-        720
-      ]
-    },
-    {
-      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
-      "file": "ui_settings.png",
-      "renderer": "forward_plus",
-      "scene": "Settings",
-      "size": [
-        1280,
-        720
-      ]
-    },
-    {
-      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
-      "file": "ui_settings_video.png",
-      "note": "video tab (default)",
-      "renderer": "forward_plus",
-      "scene": "Settings",
-      "size": [
-        1280,
-        720
-      ]
-    },
-    {
-      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
-      "file": "ui_controller_test.png",
-      "note": "no controllers attached on this machine — shows the empty state",
-      "renderer": "forward_plus",
-      "scene": "ControllerTest",
-      "size": [
-        1280,
-        720
-      ]
-    },
-    {
-      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
-      "file": "ui_credits.png",
-      "renderer": "forward_plus",
-      "scene": "CreditsScreen",
-      "size": [
-        1280,
-        720
-      ]
-    },
-    {
-      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
-      "file": "ui_splitscreen_setup.png",
-      "renderer": "forward_plus",
-      "scene": "SplitscreenSetup",
-      "size": [
-        1280,
-        720
-      ]
-    },
-    {
-      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
-      "file": "ui_quick_race.png",
-      "renderer": "forward_plus",
-      "scene": "QuickRace",
-      "size": [
-        1280,
-        720
-      ]
-    },
-    {
-      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
       "camera": "chase",
       "file": "race_grid_clear_day.png",
       "renderer": "forward_plus",
       "size": [
-        1280,
-        720
+        1280.0,
+        720.0
       ],
       "state": "countdown",
       "time_of_day": 14.0,
@@ -159,35 +26,35 @@
       "renderer": "forward_plus",
       "shows": "glTF cars, PBR materials, instanced props, cascaded shadows",
       "size": [
-        1280,
-        720
+        1280.0,
+        720.0
       ],
       "weather": "clear"
     },
     {
       "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
       "controllers_only": true,
-      "file": "splitscreen_2v_2players.png",
-      "layout": "2v",
-      "players": 2,
+      "file": "splitscreen_2h_2players.png",
+      "layout": "2h",
+      "players": 2.0,
       "renderer": "forward_plus",
       "shared_physics_world": true,
       "size": [
-        1280,
-        720
+        1280.0,
+        720.0
       ]
     },
     {
       "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
       "controllers_only": true,
-      "file": "splitscreen_2h_2players.png",
-      "layout": "2h",
-      "players": 2,
+      "file": "splitscreen_2v_2players.png",
+      "layout": "2v",
+      "players": 2.0,
       "renderer": "forward_plus",
       "shared_physics_world": true,
       "size": [
-        1280,
-        720
+        1280.0,
+        720.0
       ]
     },
     {
@@ -195,12 +62,12 @@
       "controllers_only": true,
       "file": "splitscreen_3_3players.png",
       "layout": "3",
-      "players": 3,
+      "players": 3.0,
       "renderer": "forward_plus",
       "shared_physics_world": true,
       "size": [
-        1280,
-        720
+        1280.0,
+        720.0
       ]
     },
     {
@@ -208,12 +75,145 @@
       "controllers_only": true,
       "file": "splitscreen_4_4players.png",
       "layout": "4",
-      "players": 4,
+      "players": 4.0,
       "renderer": "forward_plus",
       "shared_physics_world": true,
       "size": [
-        1280,
-        720
+        1280.0,
+        720.0
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "ui_championship_select.png",
+      "renderer": "forward_plus",
+      "scene": "ChampionshipSelect",
+      "size": [
+        960,
+        540
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "ui_controller_test.png",
+      "note": "no controllers attached on this machine — shows the empty state",
+      "renderer": "forward_plus",
+      "scene": "ControllerTest",
+      "size": [
+        960,
+        540
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "ui_credits.png",
+      "renderer": "forward_plus",
+      "scene": "CreditsScreen",
+      "size": [
+        960,
+        540
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "ui_event_briefing.png",
+      "renderer": "forward_plus",
+      "scene": "EventBriefing",
+      "size": [
+        960,
+        540
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "ui_event_list.png",
+      "renderer": "forward_plus",
+      "scene": "EventList",
+      "size": [
+        960,
+        540
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "ui_garage.png",
+      "renderer": "forward_plus",
+      "scene": "Garage",
+      "size": [
+        960,
+        540
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "dof": "enabled (menu camera attributes)",
+      "file": "ui_main_menu.png",
+      "renderer": "forward_plus",
+      "scene": "MainMenu",
+      "size": [
+        960,
+        540
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "ui_quick_race.png",
+      "renderer": "forward_plus",
+      "scene": "QuickRace",
+      "size": [
+        960,
+        540
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "ui_results.png",
+      "renderer": "forward_plus",
+      "scene": "Results",
+      "size": [
+        960,
+        540
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "ui_settings.png",
+      "renderer": "forward_plus",
+      "scene": "Settings",
+      "size": [
+        960,
+        540
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "ui_settings_video.png",
+      "note": "video tab (default)",
+      "renderer": "forward_plus",
+      "scene": "Settings",
+      "size": [
+        960,
+        540
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "ui_splitscreen_setup.png",
+      "renderer": "forward_plus",
+      "scene": "SplitscreenSetup",
+      "size": [
+        960,
+        540
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "ui_standings.png",
+      "renderer": "forward_plus",
+      "scene": "Standings",
+      "size": [
+        960,
+        540
       ]
     }
   ]

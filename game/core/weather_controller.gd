@@ -212,12 +212,16 @@ func _apply(p: Dictionary) -> void:
 	sky_mat.set_shader_parameter("night", night)
 	sky_mat.set_shader_parameter("sun_disk", 1.0 if daylight > 0.05 else 0.0)
 	sun.shadow_enabled = daylight > 0.05 and bool(SaveSystem.settings().get("shadows", true))
+	# lights with zero energy are hidden as well: an invisible light leaves the light cluster
+	# and the volumetric-fog light lists, which saves real per-frame work in daylight races
 	for l in floodlights:
 		l.light_energy = 0.0 if daylight > 0.35 else 6.0 * (1.0 - daylight * 2.0)
+		l.visible = l.light_energy > 0.0
 	for c in cars:
 		if c.has_meta("headlights"):
 			for h in c.get_meta("headlights"):
 				h.light_energy = (0.0 if daylight > 0.5 else 4.0) + (2.5 if night > 0.5 else 0.0)
+				h.visible = h.light_energy > 0.0
 
 
 func _sky_texture(id: String) -> void:
