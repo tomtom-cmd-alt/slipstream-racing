@@ -111,9 +111,9 @@ body {
 }
 		</style>
 		$GODOT_HEAD_INCLUDE
-		<!-- coi-serviceworker (MIT, Guido Zuidhof): provides the COOP/COEP headers GitHub Pages
-		     does not send, so SharedArrayBuffer (threads) works there. -->
-		<script src="coi-serviceworker.js"></script>
+		<!-- No cross-origin isolation is needed: the web build is exported without threads
+		     (export_presets.cfg variant/thread_support=false), so GitHub Pages' plain
+		     headers are sufficient. -->
 	</head>
 	<body>
 		<canvas id="canvas">

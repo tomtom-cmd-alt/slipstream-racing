@@ -45,8 +45,7 @@ jobs:
         run: |
           mkdir -p build/web
           godot --headless --path game --export-release "Web" ../build/web/index.html
-          cp game/export/coi-serviceworker.js build/web/
-      - name: package
+              - name: package
         run: |
           cp CREDITS.md README.md AI_DISCLOSURE.md build/windows/
           cd build/windows && zip -qr ../Slipstream-${GITHUB_REF_NAME}-windows-x64.zip . && cd ../..

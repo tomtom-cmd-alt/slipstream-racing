@@ -63,8 +63,7 @@ SSR, volumetric fog or glow. `PostFX.build()` detects the renderer (`is_compatib
 disables those effects instead of failing; the sky shader, wet-road shader, particles, the
 `post_fx` canvas shader, shadows (2 splits, 120 m), MSAA/FXAA and the day–night/weather logic
 remain, together with the cascaded directional shadows. The pages shell (`game/export/web_shell.html`) adds a click-to-start audio gate, a
-fullscreen button and the `coi-serviceworker` (MIT) for cross-origin isolation so the engine
-can use `SharedArrayBuffer`. The web build is verified by a successful export and by loading the deployed page in a
+fullscreen button. The build is exported **without threads** (`variant/thread_support=false`): the threads build needs SharedArrayBuffer and cross-origin isolation, which GitHub Pages does not provide (a `coi-serviceworker` workaround was tried and did not take control on the Pages CDN), so the single-threaded engine is used instead. The web build is verified by a successful export and by loading the deployed page in a
 headless browser (`docs/VERIFICATION.md`); it was not rendered on this machine (no browser
 GPU), so there is **no web screenshot**.
 

@@ -36,7 +36,6 @@ if [ "$WHAT" != "windows" ]; then
   mkdir -p build/web
   "$GODOT" --headless --path game --export-release "Web" ../build/web/index.html
   # the cross-origin-isolation service worker is a plain file next to the page
-  cp game/export/coi-serviceworker.js build/web/
   ( cd build/web && zip -qr ../Slipstream-web.zip . )
   echo "Web: build/web/index.html (+ build/Slipstream-web.zip)"
 fi

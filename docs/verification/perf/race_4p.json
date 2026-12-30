@@ -1,0 +1,167 @@
+{
+  "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "api": "1.4.305",
+  "cars": 11,
+  "caveat": "Software rasteriser (no GPU). Frame times are not representative of hardware; draw calls, primitives, objects and physics time are.",
+  "cpu": "Intel(R) Xeon(R) Processor",
+  "cpu_cores": 2,
+  "frames": 6,
+  "godot": "4.7.2-stable (official)",
+  "instancing": {
+    "by_prop": {
+      "barrier_chainlink": {
+        "far": 21,
+        "instances": 21,
+        "near": 0
+      },
+      "barrier_concrete": {
+        "far": 630,
+        "instances": 630,
+        "near": 0
+      },
+      "boulder_01": {
+        "far": 22,
+        "instances": 23,
+        "near": 1
+      },
+      "cone_traffic": {
+        "far": 39,
+        "instances": 39,
+        "near": 0
+      },
+      "electricity_pole": {
+        "far": 8,
+        "instances": 8,
+        "near": 0
+      },
+      "flood_light": {
+        "far": 8,
+        "instances": 8,
+        "near": 0
+      },
+      "grandstand_seat": {
+        "far": 216,
+        "instances": 216,
+        "near": 0
+      },
+      "grass_medium_01": {
+        "far": 27,
+        "instances": 29,
+        "near": 2
+      },
+      "marshal_post": {
+        "far": 16,
+        "instances": 17,
+        "near": 1
+      },
+      "sign_start": {
+        "far": 0,
+        "instances": 2,
+        "near": 2
+      },
+      "tire_stack": {
+        "far": 44,
+        "instances": 44,
+        "near": 0
+      },
+      "tree_fir_01": {
+        "far": 58,
+        "instances": 59,
+        "near": 1
+      },
+      "tree_island_01": {
+        "far": 25,
+        "instances": 25,
+        "near": 0
+      },
+      "tree_island_02": {
+        "far": 28,
+        "instances": 29,
+        "near": 1
+      },
+      "tree_pine_01": {
+        "far": 53,
+        "instances": 55,
+        "near": 2
+      }
+    },
+    "far_instances": 0,
+    "fields": 15,
+    "instances": 1205,
+    "near_instances": 0
+  },
+  "name": "race_4p",
+  "players": 4,
+  "renderer": "forward_plus",
+  "resolution": [
+    1920.0,
+    1080.0
+  ],
+  "samples_every_10th": [],
+  "stats": {
+    "draw_calls": {
+      "max": 2462.0,
+      "mean": 2437.16666666667,
+      "min": 2325.0,
+      "p50": 2459.0,
+      "p95": 2462.0
+    },
+    "fps": {
+      "max": 1.0,
+      "mean": 1.0,
+      "min": 1.0,
+      "p50": 1.0,
+      "p95": 1.0
+    },
+    "nodes": {
+      "max": 627.0,
+      "mean": 627.0,
+      "min": 627.0,
+      "p50": 627.0,
+      "p95": 627.0
+    },
+    "objects": {
+      "max": 3467.0,
+      "mean": 3440.16666666667,
+      "min": 3306.0,
+      "p50": 3467.0,
+      "p95": 3467.0
+    },
+    "primitives": {
+      "max": 65354255.0,
+      "mean": 64779879.0,
+      "min": 61907999.0,
+      "p50": 65354255.0,
+      "p95": 65354255.0
+    },
+    "static_mem_bytes": {
+      "max": 148652011.0,
+      "mean": 148616672.333333,
+      "min": 148451899.0,
+      "p50": 148649791.0,
+      "p95": 148652011.0
+    },
+    "time_physics_ms": {
+      "max": 0.003958,
+      "mean": 0.003346,
+      "min": 0.002081,
+      "p50": 0.003639,
+      "p95": 0.003958
+    },
+    "time_process_ms": {
+      "max": 7.936234,
+      "mean": 7.7840325,
+      "min": 7.372912,
+      "p50": 7.887983,
+      "p95": 7.936234
+    },
+    "video_mem_bytes": {
+      "max": 1599561168.0,
+      "mean": 1599213354.66667,
+      "min": 1598454752.0,
+      "p50": 1599561168.0,
+      "p95": 1599561168.0
+    }
+  },
+  "track": "monza"
+}

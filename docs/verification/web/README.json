@@ -1,0 +1,8 @@
+{
+ "note": "Godot web build (gl_compatibility, no threads) served locally from build/web and opened in headless Chromium (software WebGL via SwiftShader). The start gate was clicked, the gate hid, the engine canvas rendered the main menu over the showroom circuit. Console: only 'invalid UID ... using text path instead' warnings for textures re-staged in the web profile.",
+ "url_tested": "http://localhost:8765/ (same export as deployed to GitHub Pages)",
+ "live_url": "https://tomtom-cmd-alt.github.io/slipstream-racing/",
+ "threads": false,
+ "crossOriginIsolated_required": false,
+ "screenshot": "web_build_main_menu_headless_chromium.png"
+}

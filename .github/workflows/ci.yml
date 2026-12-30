@@ -104,8 +104,7 @@ jobs:
         run: |
           mkdir -p build/web
           godot --headless --path game --export-release "Web" ../build/web/index.html
-          cp game/export/coi-serviceworker.js build/web/
-          ls -la build/web
+                  ls -la build/web
       - uses: actions/upload-artifact@v4
         with:
           name: web-build

@@ -214,7 +214,7 @@ Settings → Controls and validated on the Controller Test screen (live axes/but
   import + unit tests), `build-web` smoke export.
 * `release.yml` (tag `v*`): Windows zip + checksums + CREDITS.md on a GitHub Release.
 * `pages.yml` (push to main): web export → `actions/deploy-pages`; the page uses
-  `coi-serviceworker` so SharedArrayBuffer works on GitHub Pages.
+  no threads (`variant/thread_support=false`), so it needs neither SharedArrayBuffer nor the cross-origin-isolation headers GitHub Pages cannot send.
 
 ## 7. Honesty rules for verification
 
