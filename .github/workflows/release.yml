@@ -63,11 +63,11 @@ jobs:
           name: Slipstream ${{ github.ref_name }}
           body_path: RELEASE_NOTES.md
           files: |
-            build/Slipstream-${GITHUB_REF_NAME}-windows-x64.zip
-            build/Slipstream-${GITHUB_REF_NAME}-web.zip
+            build/Slipstream-${{ github.ref_name }}-windows-x64.zip
+            build/Slipstream-${{ github.ref_name }}-web.zip
             build/SHA256SUMS.txt
             CREDITS.md
       - uses: actions/upload-artifact@v4
         with:
           name: windows-x64
-          path: build/Slipstream-${GITHUB_REF_NAME}-windows-x64.zip
+          path: build/Slipstream-${{ github.ref_name }}-windows-x64.zip
