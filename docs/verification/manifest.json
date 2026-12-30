@@ -1,18 +1,82 @@
 {
   "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
-  "generated_at": "2026-12-30T07:05:38",
+  "generated_at": "2026-12-30T09:20:37",
   "godot": "4.7.2-stable (official)",
   "note": "Captured by game/tools/screenshot_tour.gd on the Forward+ renderer. This machine has no GPU: frames are rasterised in software (lavapipe).",
   "renderer": "forward_plus",
   "screenshots": [
     {
       "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "effect": "finish confetti",
+      "file": "particles_confetti.png",
+      "renderer": "forward_plus",
+      "size": [
+        640,
+        360
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "effect": "dust (off-road)",
+      "file": "particles_dust.png",
+      "renderer": "forward_plus",
+      "size": [
+        640,
+        360
+      ],
+      "surface": "road"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "effect": "exhaust puffs under throttle; brake dust emitter present",
+      "file": "particles_exhaust_brake_dust.png",
+      "renderer": "forward_plus",
+      "size": [
+        640,
+        360
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "effect": "impact sparks (additive sprites)",
+      "file": "particles_sparks.png",
+      "renderer": "forward_plus",
+      "size": [
+        640,
+        360
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "effect": "water spray + rain (GPUParticles3D)",
+      "file": "particles_spray_rain.png",
+      "renderer": "forward_plus",
+      "size": [
+        640,
+        360
+      ],
+      "wetness": 0.85
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "effect": "tire smoke (GPUParticles3D, textured)",
+      "file": "particles_tire_smoke.png",
+      "renderer": "forward_plus",
+      "size": [
+        640,
+        360
+      ],
+      "skid": 0.413711369037628,
+      "surface": "road"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
       "camera": "chase",
       "file": "race_grid_clear_day.png",
       "renderer": "forward_plus",
       "size": [
-        1280.0,
-        720.0
+        640.0,
+        360.0
       ],
       "state": "countdown",
       "time_of_day": 14.0,
@@ -21,15 +85,115 @@
     },
     {
       "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "camera": "bumper",
+      "file": "render_camera_bumper.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "camera": "cockpit (inside the modelled interior)",
+      "file": "render_camera_cockpit.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
       "camera": "chase",
       "file": "render_pbr_cars_props.png",
       "renderer": "forward_plus",
       "shows": "glTF cars, PBR materials, instanced props, cascaded shadows",
       "size": [
-        1280.0,
-        720.0
+        640.0,
+        360.0
       ],
       "weather": "clear"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "camera": "chase near",
+      "file": "render_shadows_cascaded.png",
+      "renderer": "forward_plus",
+      "shows": "directional shadow with 4 cascade splits, bias 0.03 / normal bias 1.2",
+      "size": [
+        640.0,
+        360.0
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "cloud_coverage": 0.38,
+      "file": "render_sky_clouds_clear.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "sky": "ray-marched cloud layer over HDRI"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "cloud_coverage": 0.92,
+      "file": "render_sky_clouds_overcast.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "sky": "overcast"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "camera": "chase near — reflections on clear-coated paint",
+      "file": "render_ssr_car_paint.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "ssr": true,
+      "weather": "rain"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "camera": "bumper — sky and car reflected in the wet road",
+      "file": "render_ssr_wet_asphalt.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "ssr": true,
+      "weather": "rain",
+      "wetness": 0.85
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "render_volumetric_headlight_shafts.png",
+      "renderer": "forward_plus",
+      "shows": "volumetric fog + headlight/floodlight shafts",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "weather": "night"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "render_volumetric_sun_shafts.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "time_of_day": 18.4,
+      "weather": "goldenhour"
     },
     {
       "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
@@ -89,8 +253,8 @@
       "renderer": "forward_plus",
       "scene": "ChampionshipSelect",
       "size": [
-        960,
-        540
+        960.0,
+        540.0
       ]
     },
     {
@@ -100,8 +264,8 @@
       "renderer": "forward_plus",
       "scene": "ControllerTest",
       "size": [
-        960,
-        540
+        960.0,
+        540.0
       ]
     },
     {
@@ -110,8 +274,8 @@
       "renderer": "forward_plus",
       "scene": "CreditsScreen",
       "size": [
-        960,
-        540
+        960.0,
+        540.0
       ]
     },
     {
@@ -120,8 +284,8 @@
       "renderer": "forward_plus",
       "scene": "EventBriefing",
       "size": [
-        960,
-        540
+        960.0,
+        540.0
       ]
     },
     {
@@ -130,8 +294,8 @@
       "renderer": "forward_plus",
       "scene": "EventList",
       "size": [
-        960,
-        540
+        960.0,
+        540.0
       ]
     },
     {
@@ -140,8 +304,8 @@
       "renderer": "forward_plus",
       "scene": "Garage",
       "size": [
-        960,
-        540
+        960.0,
+        540.0
       ]
     },
     {
@@ -151,8 +315,8 @@
       "renderer": "forward_plus",
       "scene": "MainMenu",
       "size": [
-        960,
-        540
+        960.0,
+        540.0
       ]
     },
     {
@@ -161,8 +325,8 @@
       "renderer": "forward_plus",
       "scene": "QuickRace",
       "size": [
-        960,
-        540
+        960.0,
+        540.0
       ]
     },
     {
@@ -171,8 +335,8 @@
       "renderer": "forward_plus",
       "scene": "Results",
       "size": [
-        960,
-        540
+        960.0,
+        540.0
       ]
     },
     {
@@ -181,8 +345,8 @@
       "renderer": "forward_plus",
       "scene": "Settings",
       "size": [
-        960,
-        540
+        960.0,
+        540.0
       ]
     },
     {
@@ -192,8 +356,8 @@
       "renderer": "forward_plus",
       "scene": "Settings",
       "size": [
-        960,
-        540
+        960.0,
+        540.0
       ]
     },
     {
@@ -202,8 +366,8 @@
       "renderer": "forward_plus",
       "scene": "SplitscreenSetup",
       "size": [
-        960,
-        540
+        960.0,
+        540.0
       ]
     },
     {
@@ -212,9 +376,93 @@
       "renderer": "forward_plus",
       "scene": "Standings",
       "size": [
-        960,
-        540
+        960.0,
+        540.0
       ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "weather_clear.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "time_of_day": 14.0,
+      "weather": "clear",
+      "wetness": 0.0
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "weather_fog.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "time_of_day": 8.0,
+      "weather": "fog",
+      "wetness": 0.5
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "weather_goldenhour.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "time_of_day": 18.6,
+      "weather": "goldenhour",
+      "wetness": 0.1
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "weather_night.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "time_of_day": 22.0,
+      "weather": "night",
+      "wetness": 0.15
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "weather_overcast.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "time_of_day": 12.0,
+      "weather": "overcast",
+      "wetness": 0.25
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "weather_rain.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "time_of_day": 13.0,
+      "weather": "rain",
+      "wetness": 0.85
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "weather_storm.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "time_of_day": 15.0,
+      "weather": "storm",
+      "wetness": 1.0
     }
   ]
 }

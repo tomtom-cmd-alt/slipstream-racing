@@ -78,7 +78,7 @@ test), `release.yml` (tag `v*` → Windows zip + web zip + `SHA256SUMS.txt` + `C
 
 ## Asset integrity
 
-`tools/assets/manifest.json` is the single source of truth: 240 entries with author, source URL, licence,
+`tools/assets/manifest.json` is the single source of truth: 250 entries with author, source URL, licence,
 licence file, download date and SHA-256. `validate_assets.py` fails if any file in `assets/` is missing from the
 manifest, any entry lacks author/source/licence, any hash differs, or any game script uses a procedural asset
 construct (`CanvasTexture`, `NoiseTexture`, `GradientTexture`, `AudioStreamGenerator`, CSG, primitive meshes as

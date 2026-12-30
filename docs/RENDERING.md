@@ -8,11 +8,14 @@ and adapter).
 
 **Read this caveat first.** The capture machine has no GPU. Frames are rasterised in software
 (Mesa **lavapipe**, an LLVM-based Vulkan driver). That makes the images *real* renders of the real
-shaders and scene, but it changes two things: (a) it is slow (seconds per frame), and (b) the
-driver has to be treated as a 6–7 GB memory budget, so the tour runs one capture group per
-process. Frame-rate budgets are therefore **not** measured here; see `docs/VERIFICATION.md`.
-Anti-aliasing in particular looks different from hardware because TAA needs several frames to
-converge and the tour only settles a handful of frames.
+shaders and scene, but it changes two things: (a) it is slow — about 30 seconds per race frame,
+so each capture settles only 1–4 frames — and (b) the driver has to be treated as a ~6 GB memory
+budget, so the tour runs one capture group (and one splitscreen layout) per process and most
+race captures are 640×360 (the menu captures are 960×540). Frame-rate budgets are therefore
+**not** measured here; see `docs/VERIFICATION.md`. Anti-aliasing in particular looks different
+from hardware because TAA needs several frames to converge and the tour settles few frames, and
+foliage overdraw makes the software frame time dominated by the trees (a frame without props
+takes ~3 s, with props ~30 s).
 
 ## Art direction summary
 
@@ -27,7 +30,7 @@ HDRIs with a ray-marched cloud layer on top, no saturated UI colours bleeding in
 |---|---|---|---|
 | 1 | Real glTF models, not primitives | Every mesh is a `.glb` from a human author: cars (`game/assets/models/cars/<id>/`), props (`game/assets/models/props/`), track mesh generated from real OSM geometry (`tools/trackgen/`, textures by Poly Haven). `tools/assets/validate_assets.py` fails the build if a script instantiates a primitive mesh as visible geometry (only textured billboard quads for particle sprites are whitelisted, and they carry real photographs). | `render_pbr_cars_props.png`, `car_<id>.png`, `car_<id>_front.png`, `track_<id>_ingame.png` |
 | 2 | PBR materials with normal maps | Car and prop GLBs carry `albedo`/`normal`/`orm` textures; the track GLB references `assets/textures/<set>/{albedo,normal,orm}.jpg` (Poly Haven CC0 scans). Normal maps are imported with `compress/normal_map=1`. Road uses `game/shaders/road_wet.gdshader` (albedo + normal + ORM). | `render_pbr_cars_props.png`, `car_*_front.png` |
-| 3 | GPU instancing | `game/core/prop_field.gd` — two `MultiMeshInstance3D` per prop type (LOD0 within `near_distance` of any camera, LOD1 beyond). `update_lod()` re-buckets instances every 6 frames against every viewport camera; `MultiMesh.visible_instance_count` is the only thing rewritten per bucket. A Monza grid carries several thousand instanced trees, stands, marshals and barriers in ~40 draw calls. | `render_pbr_cars_props.png` (stands and trees), `track_*_ingame.png` |
+| 3 | GPU instancing | `game/core/prop_field.gd` — two `MultiMeshInstance3D` per prop type: LOD0 within `near_distance` (110 m) of any camera, LOD2 beyond (Blender-decimated copies of the human-made LOD1: trees 145k → 41k → ~4–8k triangles, produced by `tools/assets/blender_validate.py` through `fetch_assets.py`). `update_lod()` re-buckets instances every 6 frames against every viewport camera; `MultiMesh.visible_instance_count` is the only thing rewritten per bucket. Every prop of one type is one merged mesh (one draw per surface), so a Monza grid carries ~1200 instanced trees, stands, marshals, barriers and poles in a few dozen draw calls. | `render_pbr_cars_props.png` (stands and trees), `track_*_ingame.png` |
 | 4 | Cascaded directional shadows | `game/world/RaceWorld.gd` → `DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS`, splits 0.06/0.18/0.45, `max_distance` 260 m, blended splits, bias 0.03 / normal bias 1.2, `light_angular_distance` 0.5° for soft penumbrae. | `render_shadows_cascaded.png` |
 | 5 | Global illumination | `Environment.sdfgi_enabled` with 2 cascades, occlusion, sky-light reading, `normal_bias` 1.2 (set in `game/core/post_fx.gd`). Scene shader receives it automatically; the grandstand shot is taken under cover so the bounce light is visible. | `render_gi_sdfgi_grandstand.png` |
 | 6 | Volumetric fog + light shafts | `Environment.volumetric_fog_*` (density 0.006 clear → 0.034 storm, length 96 m, temporal reprojection, GI/ambient inject, `sky_affect` 1.0). Sun shafts: `sun.light_volumetric_fog_energy = 1.4`. Headlights: `SpotLight3D.light_volumetric_fog_energy = 2.5` on every car (`_add_headlights`). | `render_volumetric_sun_shafts.png`, `render_volumetric_headlight_shafts.png`, `weather_fog.png` |

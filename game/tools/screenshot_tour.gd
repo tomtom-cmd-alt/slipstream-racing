@@ -3,7 +3,7 @@ extends Node
 ## under Godot Forward+ (software Vulkan on the CI/sandbox machine):
 ##
 ##   godot --path game res://tools/ScreenshotTour.tscn -- --out=../docs/verification \
-##         --width=1280 --height=720 [--settle=8] [--only=race|menus|splitscreen|tracks|cars|fx|post]
+##         --width=1280 --height=720 [--settle=8] [--only=race|menus|splitscreen|tracks|cars|fx|post|aa]
 ##
 ## Each capture records what was active (weather, time of day, toggles) in
 ## <out>/manifest.json so docs/RENDERING.md can point at the exact evidence.
@@ -16,6 +16,9 @@ var out_dir := "../docs/verification"
 var settle := 8
 var only := ""
 var only_shot := ""
+var only_layout := ""
+var only_track := ""
+var only_car := ""
 var manifest: Array = []
 var _rng := RandomNumberGenerator.new()
 var _shot_index := 0
@@ -35,6 +38,14 @@ func _ready() -> void:
 			settle = int(a.trim_prefix("--settle="))
 		elif a.begins_with("--only="):
 			only = a.trim_prefix("--only=")
+		elif a.begins_with("--car="):
+			only_car = a.trim_prefix("--car=")
+		elif a.begins_with("--track="):
+			# capture a single circuit per process (software renderer memory budget)
+			only_track = a.trim_prefix("--track=")
+		elif a.begins_with("--layout="):
+			# capture one splitscreen layout per process (software renderer memory budget)
+			only_layout = a.trim_prefix("--layout=")
 		elif a.begins_with("--shot="):
 			# capture a single named screenshot of the group (fast iteration)
 			only_shot = a.trim_prefix("--shot=")
@@ -141,6 +152,8 @@ func _run() -> void:
 		await _race()
 	if _want("post"):
 		await _post_toggles()
+	if _want("aa") and not _want("post"):
+		await _antialiasing_only()
 	if _want("fx"):
 		await _effects()
 	if _want("splitscreen"):
@@ -509,7 +522,7 @@ func _post_toggles() -> void:
 		await _shot("post_%s_on" % feature, {"post_feature": feature, "state": "on"})
 	# anti-aliasing: TAA vs MSAA4x+FXAA vs none
 	var vp := split.viewports[0]
-	for aa in ["taa", "msaa_fxaa", "none"]:
+	for aa in ["taa", "msaa_fxaa", "none"] if (_want("post") or _want("aa")) else []:
 		match aa:
 			"taa":
 				if "use_taa_3d" in vp:
@@ -526,6 +539,25 @@ func _post_toggles() -> void:
 					vp.set("use_taa_3d", false)
 				vp.msaa_3d = Viewport.MSAA_DISABLED
 				vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_DISABLED
+		await _frames(settle)
+		await _shot("antialiasing_%s" % aa, {"anti_aliasing": aa})
+
+
+## Standalone anti-aliasing captures (fresh process: MSAA 4x needs the memory headroom)
+func _antialiasing_only() -> void:
+	var world := await _start_race(_base_cfg(1, "clear", 14.0))
+	if world == null or world.get("weather") == null:
+		return
+	var vp: Viewport = world.split.viewports[0]
+	for aa in ["msaa_fxaa", "none"]:
+		if "use_taa_3d" in vp:
+			vp.set("use_taa_3d", false)
+		vp.msaa_3d = Viewport.MSAA_4X if aa == "msaa_fxaa" else Viewport.MSAA_DISABLED
+		vp.screen_space_aa = (
+			Viewport.SCREEN_SPACE_AA_FXAA
+			if aa == "msaa_fxaa"
+			else Viewport.SCREEN_SPACE_AA_DISABLED
+		)
 		await _frames(settle)
 		await _shot("antialiasing_%s" % aa, {"anti_aliasing": aa})
 
@@ -616,6 +648,8 @@ class ScriptedInput:
 func _splitscreen() -> void:
 	var settings: Dictionary = SaveSystem.settings()
 	for layout in [["2v", 2], ["2h", 2], ["3", 3], ["4", 4]]:
+		if only_layout != "" and layout[0] != only_layout:
+			continue
 		settings["splitscreen_layout_2"] = layout[0]
 		var world := await _start_race(_base_cfg(layout[1], "clear", 14.0))
 		if world == null or world.get("weather") == null:
@@ -648,6 +682,8 @@ func _splitscreen() -> void:
 func _tracks() -> void:
 	for t in AssetDB.tracks:
 		var id := String(t.get("id", ""))
+		if only_track != "" and id != only_track:
+			continue
 		var world := await _start_race(_base_cfg(1, "clear", 14.0, id))
 		if world == null or world.get("weather") == null:
 			continue
@@ -674,6 +710,8 @@ func _cars() -> void:
 	var track_id := String(AssetDB.tracks[0].get("id", "")) if not AssetDB.tracks.is_empty() else ""
 	for c in AssetDB.cars:
 		var id := String(c.get("car_id", ""))
+		if only_car != "" and id != only_car:
+			continue
 		App.race_config = _base_cfg(1, "goldenhour", 18.4, track_id)
 		App.race_config["players"][0]["car_id"] = id
 		App.race_config["ai"] = []
