@@ -93,11 +93,12 @@ jobs:
           version: ${{ env.GODOT_VERSION }}
           use-dotnet: false
           include-templates: true
-      - name: stage + import
+      - run: pip install requests pillow numpy
+      - name: stage + import (web profile)
         run: |
-          python3 tools/assets/stage_assets.py
+          python3 tools/assets/stage_assets.py --profile web
           godot --headless --path game --import || true
-          python3 tools/assets/fix_extracted_imports.py
+          python3 tools/assets/fix_extracted_imports.py --max-cars 1024
           godot --headless --path game --import
       - name: export web
         run: |
