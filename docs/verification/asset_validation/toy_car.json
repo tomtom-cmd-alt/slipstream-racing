@@ -1,0 +1,73 @@
+{
+ "triangles": 91331,
+ "vertices": 68470,
+ "has_uv": true,
+ "has_tangents": true,
+ "has_normal_map": true,
+ "materials": [
+  {
+   "name": "Glass",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.0,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "ToyCar",
+   "has_normal_map": true,
+   "has_orm": true,
+   "has_ao_map": true,
+   "has_roughness_map": true,
+   "has_metallic_map": true,
+   "metallic": null,
+   "roughness": null,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Image_1",
+    "Image_2",
+    "Image_3",
+    "Image_0",
+    "Image_3",
+    "Image_7"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": true,
+    "metallic": true
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  }
+ ],
+ "bbox_size": [
+  1.9643,
+  4.0298,
+  1.2205
+ ],
+ "bbox_min_y": 0.0,
+ "separate_wheel_nodes": [],
+ "objects": 1,
+ "source_file": "/tmp/ss/dl/khronos/ToyCar.glb",
+ "bbox_size_gltf": [
+  1.9643,
+  1.2205,
+  4.0298
+ ],
+ "hull_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/cars/toy_car/toy_car_hull.glb",
+ "hull_verts": 105,
+ "hull_triangles": 206,
+ "hull_volume_ratio": 0.8159,
+ "saved_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/cars/toy_car/toy_car.glb"
+}

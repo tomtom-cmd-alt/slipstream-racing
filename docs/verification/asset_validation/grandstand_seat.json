@@ -1,0 +1,95 @@
+{
+ "triangles": 4854,
+ "vertices": 4571,
+ "has_uv": true,
+ "has_tangents": true,
+ "has_normal_map": true,
+ "materials": [
+  {
+   "name": "modular_street_seating_armrests",
+   "has_normal_map": true,
+   "has_orm": true,
+   "has_ao_map": true,
+   "has_roughness_map": true,
+   "has_metallic_map": true,
+   "metallic": null,
+   "roughness": null,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "modular_street_seating_armrests_diff",
+    "modular_street_seating_armrests_metal-modular_street_seating_ar",
+    "modular_street_seating_armrests_nor_gl"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": true,
+    "metallic": true
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "modular_street_seating_supports",
+   "has_normal_map": true,
+   "has_orm": true,
+   "has_ao_map": true,
+   "has_roughness_map": true,
+   "has_metallic_map": true,
+   "metallic": null,
+   "roughness": null,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "modular_street_seating_supports_diff",
+    "modular_street_seating_supports_metal-modular_street_seating_su",
+    "modular_street_seating_supports_nor_gl"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": true,
+    "metallic": true
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "modular_street_seating_timber",
+   "has_normal_map": true,
+   "has_orm": true,
+   "has_ao_map": true,
+   "has_roughness_map": true,
+   "has_metallic_map": true,
+   "metallic": null,
+   "roughness": null,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "modular_street_seating_timber_diff",
+    "modular_street_seating_timber_rough",
+    "modular_street_seating_timber_nor_gl"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": true,
+    "metallic": true
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  }
+ ],
+ "bbox_size": [
+  2.4522,
+  0.6602,
+  0.862
+ ],
+ "bbox_min_y": 0.0,
+ "separate_wheel_nodes": [],
+ "objects": 1,
+ "source_file": "/tmp/ss/dl/ph/modular_street_seating/modular_street_seating_1k.gltf",
+ "bbox_size_gltf": [
+  2.4522,
+  0.862,
+  0.6602
+ ],
+ "lod1_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/props/grandstand_seat/grandstand_seat_lod1.glb",
+ "triangles_lod1": 1383,
+ "saved_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/props/grandstand_seat/grandstand_seat.glb"
+}

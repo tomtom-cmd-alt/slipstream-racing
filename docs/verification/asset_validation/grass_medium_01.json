@@ -1,0 +1,49 @@
+{
+ "triangles": 2287,
+ "vertices": 2593,
+ "has_uv": true,
+ "has_tangents": true,
+ "has_normal_map": true,
+ "materials": [
+  {
+   "name": "grass_medium_01",
+   "has_normal_map": true,
+   "has_orm": true,
+   "has_ao_map": true,
+   "has_roughness_map": true,
+   "has_metallic_map": true,
+   "metallic": null,
+   "roughness": null,
+   "alpha_mode": "MASK",
+   "images": [
+    "grass_medium_01_diff-grass_medium_01_alpha",
+    "grass_medium_01_rough",
+    "grass_medium_01_nor_gl"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": true,
+    "metallic": true
+   },
+   "alpha_textured": true,
+   "double_sided": true
+  }
+ ],
+ "bbox_size": [
+  0.2156,
+  0.2214,
+  0.2177
+ ],
+ "bbox_min_y": 0.0,
+ "separate_wheel_nodes": [],
+ "objects": 1,
+ "source_file": "/tmp/ss/dl/ph/grass_medium_01/grass_medium_01_1k.gltf",
+ "bbox_size_gltf": [
+  0.2156,
+  0.2177,
+  0.2214
+ ],
+ "lod1_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/props/grass_medium_01/grass_medium_01_lod1.glb",
+ "triangles_lod1": 651,
+ "saved_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/props/grass_medium_01/grass_medium_01.glb"
+}

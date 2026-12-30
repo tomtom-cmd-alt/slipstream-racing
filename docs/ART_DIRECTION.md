@@ -18,7 +18,7 @@ under physically plausible daylight, graded toward a neutral, slightly warm
 | Tonemapper | **AgX** | AgX (same `Environment` resource; web clamps exposure) |
 | Exposure | Auto, range EV100 11–15, bias −0.3 | Auto, same range |
 | White balance | 6500 K | 6500 K |
-| Colour grading | Slight warm highlights / cool shadows via `color_correction` LUT (real LUT texture asset, see §8) | Same LUT |
+| Colour grading | Godot `adjustment_*` (saturation 1.05, contrast 1.04) and per-preset tonemap white balance; no generated LUT | Same |
 | Glow / bloom | Intensity 0.35, bloom threshold 1.1, HDR blend | Reduced intensity 0.25 |
 | SSAO / SSIL | SSAO radius 1.0 m, SSIL enabled | Not available in Compatibility — documented fallback in `RENDERING.md` |
 | Anti-aliasing | TAA (or MSAA 4× + FXAA when TAA is off) | FXAA 2× (MSAA 4× if `msaa_3d` supported) |

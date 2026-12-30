@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "_comment": "Real circuits only. osm.relation_id = OSM relation (type=circuit) whose non-pit way members form the loop; osm.discover = the loop is found as the longest closed cycle of highway=raceway ways inside bbox (the resolved way ids are recorded in data/tracks/raw/<id>/centerline.geojson). official_length_km / official_turns are quoted from the Wikipedia page given in official_source (fetched 2026-12-30). expected_direction is a reference value checked against the OSM way ordering; width_m is the base road width (metres).",
+  "attribution": "© OpenStreetMap contributors (ODbL 1.0); terrain: Mapzen Terrain Tiles (AWS Open Data) / Copernicus DEM",
+  "materials": {
+    "_comment": "GLB mesh/material name -> assets/textures set id (relative URI ../../../assets/textures/<set>/albedo.jpg etc.)",
+    "Road": "asphalt_02",
+    "Kerb": "gravel_concrete",
+    "Grass": "brown_mud_leaves_01",
+    "Sand": "gravelly_sand",
+    "Walls": "concrete_wall_007",
+    "PitLane": "asphalt_pit_lane",
+    "Terrain": "brown_mud_leaves_01"
+  },
+  "tracks": [
+    {
+      "id": "monza", "name": "Autodromo Nazionale Monza", "country": "IT", "city": "Monza",
+      "osm": {"relation_id": 284565},
+      "bbox": [45.585, 9.245, 45.660, 9.335], "center_lat": 45.6216, "center_lon": 9.2888,
+      "official_length_km": 5.793, "official_turns": 11,
+      "official_source": {"url": "https://en.wikipedia.org/wiki/Monza_Circuit", "quote": "5.793 km (3.600 mi); 11 turns", "fetched": "2026-12-30"},
+      "expected_direction": "clockwise", "width_m": 12.0,
+      "flora": {"tree_fir_01": 0.35, "tree_pine_01": 0.35, "tree_island_01": 0.15, "tree_island_02": 0.15}
+    },
+    {
+      "id": "silverstone", "name": "Silverstone Circuit", "country": "GB", "city": "Silverstone",
+      "osm": {"relation_id": 51160},
+      "bbox": [52.045, -1.045, 52.100, -0.990], "center_lat": 52.0712, "center_lon": -1.0168,
+      "official_length_km": 5.891, "official_turns": 18,
+      "official_source": {"url": "https://en.m.wikipedia.org/wiki/Silverstone_Circuit", "quote": "5.891 km (3.660 mi); 18 turns", "fetched": "2026-12-30"},
+      "expected_direction": "clockwise", "width_m": 13.0,
+      "flora": {"tree_fir_01": 0.3, "tree_pine_01": 0.3, "tree_island_01": 0.25, "tree_island_02": 0.15}
+    },
+    {
+      "id": "spa", "name": "Circuit de Spa-Francorchamps", "country": "BE", "city": "Stavelot",
+      "osm": {"relation_id": 284560},
+      "bbox": [50.400, 5.930, 50.470, 6.000], "center_lat": 50.4370, "center_lon": 5.9710,
+      "official_length_km": 7.004, "official_turns": 19,
+      "official_source": {"url": "https://en.wikipedia.org/wiki/Circuit_de_Spa-Francorchamps", "quote": "7.004 km (4.352 mi); 19 turns", "fetched": "2026-12-30"},
+      "expected_direction": "clockwise", "width_m": 12.0,
+      "flora": {"tree_fir_01": 0.45, "tree_pine_01": 0.35, "tree_island_01": 0.1, "tree_island_02": 0.1}
+    },
+    {
+      "id": "suzuka", "name": "Suzuka International Racing Course", "country": "JP", "city": "Suzuka",
+      "osm": {"relation_id": 284570},
+      "bbox": [34.825, 136.505, 34.865, 136.560], "center_lat": 34.8437, "center_lon": 136.5327,
+      "official_length_km": 5.807, "official_turns": 18,
+      "official_source": {"url": "https://en.wikipedia.org/wiki/Suzuka_International_Racing_Course", "quote": "5.807 km (3.608 mi); 18 turns", "fetched": "2026-12-30"},
+      "expected_direction": "clockwise", "width_m": 12.0,
+      "flora": {"tree_fir_01": 0.3, "tree_pine_01": 0.45, "tree_island_01": 0.15, "tree_island_02": 0.1}
+    },
+    {
+      "id": "nurburgring", "name": "Nürburgring Grand Prix Strecke", "country": "DE", "city": "Nürburg",
+      "osm": {"relation_id": 38567},
+      "bbox": [50.305, 6.915, 50.365, 6.975], "center_lat": 50.3356, "center_lon": 6.9475,
+      "official_length_km": 5.148, "official_turns": 15,
+      "official_source": {"url": "https://en.wikipedia.org/wiki/N%C3%BCrburgring", "quote": "Grand-Prix-Strecke 5.148 km (3.199 mi); 15 turns", "fetched": "2026-12-30"},
+      "expected_direction": "clockwise", "width_m": 12.0,
+      "flora": {"tree_fir_01": 0.5, "tree_pine_01": 0.3, "tree_island_01": 0.1, "tree_island_02": 0.1}
+    },
+    {
+      "id": "interlagos", "name": "Autódromo José Carlos Pace (Interlagos)", "country": "BR", "city": "São Paulo",
+      "osm": {"discover": {"highway": "raceway"}},
+      "bbox": [-23.712, -46.708, -23.688, -46.684], "center_lat": -23.7000, "center_lon": -46.6970,
+      "official_length_km": 4.309, "official_turns": 15,
+      "official_source": {"url": "https://en.wikipedia.org/wiki/Aut%C3%B3dromo_Jos%C3%A9_Carlos_Pace", "quote": "4.309 km (2.677 mi); 15 turns", "fetched": "2026-12-30"},
+      "expected_direction": "counterclockwise", "width_m": 12.0,
+      "flora": {"tree_fir_01": 0.05, "tree_pine_01": 0.3, "tree_island_01": 0.45, "tree_island_02": 0.2}
+    },
+    {
+      "id": "laguna_seca", "name": "WeatherTech Raceway Laguna Seca", "country": "US", "city": "Monterey, CA",
+      "osm": {"discover": {"highway": "raceway"}},
+      "bbox": [36.570, -121.770, 36.600, -121.740], "center_lat": 36.5840, "center_lon": -121.7520,
+      "official_length_km": 3.602, "official_turns": 11,
+      "official_source": {"url": "https://en.m.wikipedia.org/wiki/WeatherTech_Raceway_Laguna_Seca", "quote": "2.238 mi (3.602 km); 11 turns", "fetched": "2026-12-30"},
+      "expected_direction": "clockwise", "width_m": 11.0,
+      "flora": {"tree_fir_01": 0.1, "tree_pine_01": 0.45, "tree_island_01": 0.35, "tree_island_02": 0.1}
+    },
+    {
+      "id": "bathurst", "name": "Mount Panorama Circuit", "country": "AU", "city": "Bathurst, NSW",
+      "osm": {"relation_id": 6942508},
+      "bbox": [-33.475, 149.535, -33.425, 149.600], "center_lat": -33.4500, "center_lon": 149.5730,
+      "official_length_km": 6.213, "official_turns": 23,
+      "official_source": {"url": "https://en.wikipedia.org/wiki/Mount_Panorama_Circuit", "quote": "6.213 km (3.861 mi); 23 turns", "fetched": "2026-12-30"},
+      "expected_direction": "clockwise", "width_m": 9.0,
+      "flora": {"tree_fir_01": 0.05, "tree_pine_01": 0.25, "tree_island_01": 0.5, "tree_island_02": 0.2}
+    },
+    {
+      "id": "cota", "name": "Circuit of the Americas", "country": "US", "city": "Austin, TX",
+      "osm": {"relation_id": 6537729},
+      "bbox": [30.105, -97.660, 30.165, -97.605], "center_lat": 30.1330, "center_lon": -97.6350,
+      "official_length_km": 5.513, "official_turns": 20,
+      "official_source": {"url": "https://en.wikipedia.org/wiki/Circuit_of_the_Americas", "quote": "3.426 mi (5.513 km); 20 turns", "fetched": "2026-12-30"},
+      "expected_direction": "counterclockwise", "width_m": 13.0,
+      "flora": {"tree_fir_01": 0.05, "tree_pine_01": 0.35, "tree_island_01": 0.4, "tree_island_02": 0.2}
+    },
+    {
+      "id": "road_america", "name": "Road America", "country": "US", "city": "Elkhart Lake, WI",
+      "osm": {"relation_id": 6432758},
+      "bbox": [43.775, -88.025, 43.825, -87.970], "center_lat": 43.7980, "center_lon": -87.9960,
+      "official_length_km": 6.515, "official_turns": 14,
+      "official_source": {"url": "https://en.wikipedia.org/wiki/Road_America", "quote": "4.048 mi (6.515 km); 14 turns", "fetched": "2026-12-30"},
+      "expected_direction": "clockwise", "width_m": 12.0,
+      "flora": {"tree_fir_01": 0.3, "tree_pine_01": 0.4, "tree_island_01": 0.2, "tree_island_02": 0.1}
+    },
+    {
+      "id": "brands_hatch", "name": "Brands Hatch Grand Prix Circuit", "country": "GB", "city": "Longfield, Kent",
+      "osm": {"relation_id": 7218462},
+      "bbox": [51.348, 0.250, 51.368, 0.278], "center_lat": 51.3567, "center_lon": 0.2624,
+      "official_length_km": 3.916, "official_turns": 9,
+      "official_source": {"url": "https://en.wikipedia.org/wiki/Brands_Hatch", "quote": "Grand Prix Circuit (2003–present) 3.916 km (2.433 mi); 9 turns; clockwise", "fetched": "2026-12-30"},
+      "expected_direction": "clockwise", "width_m": 10.0,
+      "flora": {"tree_fir_01": 0.25, "tree_pine_01": 0.3, "tree_island_01": 0.3, "tree_island_02": 0.15}
+    },
+    {
+      "id": "zandvoort", "name": "Circuit Zandvoort", "country": "NL", "city": "Zandvoort",
+      "osm": {"relation_id": 13545573},
+      "bbox": [52.350, 4.520, 52.390, 4.560], "center_lat": 52.3680, "center_lon": 4.5410,
+      "official_length_km": 4.259, "official_turns": 14,
+      "official_source": {"url": "https://en.wikipedia.org/wiki/Circuit_Zandvoort", "quote": "4.259 km (2.646 mi); 14 turns", "fetched": "2026-12-30"},
+      "expected_direction": "clockwise", "width_m": 12.0,
+      "flora": {"tree_fir_01": 0.2, "tree_pine_01": 0.55, "tree_island_01": 0.15, "tree_island_02": 0.1}
+    },
+    {
+      "id": "indianapolis", "name": "Indianapolis Motor Speedway Road Course", "country": "US", "city": "Indianapolis, IN",
+      "osm": {"relation_id": 20573734},
+      "bbox": [39.770, -86.260, 39.825, -86.210], "center_lat": 39.7950, "center_lon": -86.2350,
+      "official_length_km": 3.925, "official_turns": 14,
+      "official_source": {"url": "https://en.m.wikipedia.org/wiki/Indianapolis_Motor_Speedway", "quote": "Grand Prix Road Course (2014–present) 2.439 mi (3.925 km); 14 turns", "fetched": "2026-12-30"},
+      "expected_direction": "counterclockwise", "width_m": 12.0,
+      "flora": {"tree_fir_01": 0.15, "tree_pine_01": 0.35, "tree_island_01": 0.35, "tree_island_02": 0.15}
+    },
+    {
+      "id": "imola", "name": "Autodromo Internazionale Enzo e Dino Ferrari (Imola)", "country": "IT", "city": "Imola",
+      "osm": {"relation_id": 9291096},
+      "bbox": [44.330, 11.700, 44.360, 11.735], "center_lat": 44.3440, "center_lon": 11.7160,
+      "official_length_km": 4.909, "official_turns": 19,
+      "official_source": {"url": "https://en.wikipedia.org/wiki/Autodromo_Enzo_e_Dino_Ferrari", "quote": "4.909 km (3.050 mi); 19 turns", "fetched": "2026-12-30"},
+      "expected_direction": "counterclockwise", "width_m": 12.0,
+      "flora": {"tree_fir_01": 0.2, "tree_pine_01": 0.35, "tree_island_01": 0.3, "tree_island_02": 0.15}
+    }
+  ]
+}

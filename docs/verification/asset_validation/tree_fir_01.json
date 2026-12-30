@@ -1,0 +1,118 @@
+{
+ "triangles": 145500,
+ "vertices": 379649,
+ "has_uv": true,
+ "has_tangents": true,
+ "has_normal_map": true,
+ "materials": [
+  {
+   "name": "fir_tree_01_bark",
+   "has_normal_map": true,
+   "has_orm": true,
+   "has_ao_map": true,
+   "has_roughness_map": true,
+   "has_metallic_map": true,
+   "metallic": null,
+   "roughness": null,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "fir_tree_01_bark_diff",
+    "fir_tree_01_bark_rough",
+    "fir_tree_01_bark_nor_gl"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": true,
+    "metallic": true
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "fir_tree_01_dead_branches",
+   "has_normal_map": true,
+   "has_orm": true,
+   "has_ao_map": true,
+   "has_roughness_map": true,
+   "has_metallic_map": true,
+   "metallic": null,
+   "roughness": null,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "fir_tree_01_bark_diff",
+    "fir_tree_01_bark_rough",
+    "fir_tree_01_bark_nor_gl"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": true,
+    "metallic": true
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "fir_tree_01_trunk_a",
+   "has_normal_map": true,
+   "has_orm": true,
+   "has_ao_map": true,
+   "has_roughness_map": true,
+   "has_metallic_map": true,
+   "metallic": null,
+   "roughness": null,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "fir_tree_01_trunk_a_diff",
+    "fir_tree_01_trunk_a_rough",
+    "fir_tree_01_trunk_a_nor_gl"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": true,
+    "metallic": true
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "fir_tree_01_twig",
+   "has_normal_map": true,
+   "has_orm": true,
+   "has_ao_map": true,
+   "has_roughness_map": true,
+   "has_metallic_map": true,
+   "metallic": null,
+   "roughness": null,
+   "alpha_mode": "MASK",
+   "images": [
+    "fir_tree_01_twig_diff-fir_tree_01_twig_alpha",
+    "fir_tree_01_twig_rough",
+    "fir_tree_01_twig_nor_gl"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": true,
+    "metallic": true
+   },
+   "alpha_textured": true,
+   "double_sided": true
+  }
+ ],
+ "bbox_size": [
+  6.3082,
+  6.1859,
+  18.8698
+ ],
+ "bbox_min_y": 0.0012,
+ "separate_wheel_nodes": [],
+ "objects": 1,
+ "source_file": "/tmp/ss/dl/ph/fir_tree_01/fir_tree_01_1k.gltf",
+ "bbox_size_gltf": [
+  6.3082,
+  18.8698,
+  6.1859
+ ],
+ "lod1_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/props/tree_fir_01/tree_fir_01_lod1.glb",
+ "triangles_lod1": 41467,
+ "saved_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/props/tree_fir_01/tree_fir_01.glb"
+}

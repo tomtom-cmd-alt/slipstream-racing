@@ -1,0 +1,131 @@
+{
+ "triangles": 500,
+ "vertices": 260,
+ "has_uv": true,
+ "has_tangents": false,
+ "has_normal_map": false,
+ "materials": [
+  {
+   "name": "Billboard1Concrete_Mat",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 1.0,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Billboard1Concrete.png"
+   ],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "Billboard1Metal2_Mat",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 1.0,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Billboard1Metal2.png"
+   ],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "Billboard1Metal_Mat",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 1.0,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Billboard1Metal.png"
+   ],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "BillboardAds2_Mat",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 1.0,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "BillboardAds2.png"
+   ],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "BillboardAds_Mat",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 1.0,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "BillboardAds.png"
+   ],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  }
+ ],
+ "bbox_size": [
+  3.5583,
+  1.49,
+  4.7884
+ ],
+ "bbox_min_y": 0.0,
+ "separate_wheel_nodes": [],
+ "objects": 1,
+ "source_file": "/tmp/ss/dl/oga/x/ggbot_billboard3d/Billboard.obj",
+ "bbox_size_gltf": [
+  3.5583,
+  4.7884,
+  1.49
+ ],
+ "lod1_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/props/sign_start/sign_start_lod1.glb",
+ "triangles_lod1": 142,
+ "saved_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/props/sign_start/sign_start.glb"
+}

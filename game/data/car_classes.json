@@ -1,0 +1,55 @@
+{
+  "_comment": "Per-class physics and audio parameters. Car specs (mass, power, torque, dimensions) live per car in cars.json (generated from the manifest).",
+  "gt": {
+    "engine_sound": "engine_gt",
+    "redline_rpm": 8600, "idle_rpm": 950,
+    "gear_ratios": [3.36, 2.29, 1.74, 1.41, 1.16, 0.98, 0.84],
+    "final_drive": 3.58, "drivetrain_efficiency": 0.86,
+    "brake_force_total": 42000, "brake_bias_front": 0.63, "handbrake_force": 14000,
+    "abs": true, "traction_control": true,
+    "steer_max_deg_low": 34, "steer_max_deg_high": 7.5, "steer_high_speed_kmh": 270, "steering_assist": 1.0,
+    "cd_a": 0.78, "rolling_resistance": 16, "downforce_coeff": 1.9,
+    "suspension_stiffness": 42, "suspension_travel": 0.16, "wheel_rest_length": 0.26, "wheel_mass_kg": 22,
+    "damping_compression": 2.6, "damping_relaxation": 3.4, "wheel_roll_influence": 0.25,
+    "friction_slip_road": 2.5
+  },
+  "touring": {
+    "engine_sound": "engine_touring",
+    "redline_rpm": 7800, "idle_rpm": 850,
+    "gear_ratios": [3.58, 2.05, 1.56, 1.24, 1.02, 0.86],
+    "final_drive": 3.9, "drivetrain_efficiency": 0.88,
+    "brake_force_total": 34000, "brake_bias_front": 0.62, "handbrake_force": 12000,
+    "abs": true, "traction_control": true,
+    "steer_max_deg_low": 36, "steer_max_deg_high": 8.5, "steer_high_speed_kmh": 230, "steering_assist": 1.2,
+    "cd_a": 0.72, "rolling_resistance": 18, "downforce_coeff": 0.8,
+    "suspension_stiffness": 32, "suspension_travel": 0.2, "wheel_rest_length": 0.3, "wheel_mass_kg": 20,
+    "damping_compression": 2.2, "damping_relaxation": 3.0, "wheel_roll_influence": 0.35,
+    "friction_slip_road": 2.1
+  },
+  "open_wheel": {
+    "engine_sound": "engine_open_wheel",
+    "redline_rpm": 11500, "idle_rpm": 1800,
+    "gear_ratios": [2.9, 2.2, 1.75, 1.45, 1.22, 1.05, 0.92],
+    "final_drive": 3.4, "drivetrain_efficiency": 0.9,
+    "brake_force_total": 62000, "brake_bias_front": 0.6, "handbrake_force": 8000,
+    "abs": false, "traction_control": false,
+    "steer_max_deg_low": 28, "steer_max_deg_high": 6.0, "steer_high_speed_kmh": 300, "steering_assist": 0.6,
+    "cd_a": 0.62, "rolling_resistance": 12, "downforce_coeff": 5.5,
+    "suspension_stiffness": 70, "suspension_travel": 0.08, "wheel_rest_length": 0.16, "wheel_mass_kg": 14,
+    "damping_compression": 3.5, "damping_relaxation": 4.5, "wheel_roll_influence": 0.15,
+    "friction_slip_road": 3.4
+  },
+  "rally": {
+    "engine_sound": "engine_rally",
+    "redline_rpm": 7400, "idle_rpm": 900,
+    "gear_ratios": [3.62, 2.24, 1.7, 1.32, 1.05, 0.88],
+    "final_drive": 4.1, "drivetrain_efficiency": 0.87,
+    "brake_force_total": 36000, "brake_bias_front": 0.6, "handbrake_force": 18000,
+    "abs": true, "traction_control": false,
+    "steer_max_deg_low": 40, "steer_max_deg_high": 10, "steer_high_speed_kmh": 200, "steering_assist": 0.4,
+    "cd_a": 0.8, "rolling_resistance": 20, "downforce_coeff": 0.5,
+    "suspension_stiffness": 28, "suspension_travel": 0.3, "wheel_rest_length": 0.34, "wheel_mass_kg": 19,
+    "damping_compression": 2.0, "damping_relaxation": 2.8, "wheel_roll_influence": 0.4,
+    "friction_slip_road": 2.0
+  }
+}

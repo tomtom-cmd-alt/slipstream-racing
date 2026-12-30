@@ -1,0 +1,530 @@
+{
+ "triangles": 145419,
+ "vertices": 122009,
+ "has_uv": true,
+ "has_tangents": true,
+ "has_normal_map": true,
+ "materials": [
+  {
+   "name": "Brake",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": true,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 1.0,
+   "roughness": 0.2,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Image_3",
+    "Image_2"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Brakelight",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.5,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Dashboard",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": true,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.5,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Image_6",
+    "Image_2"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Disc",
+   "has_normal_map": true,
+   "has_orm": false,
+   "has_ao_map": true,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 1.0,
+   "roughness": 0.73,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Image_8",
+    "Image_9",
+    "Image_2"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "Floormat",
+   "has_normal_map": true,
+   "has_orm": false,
+   "has_ao_map": true,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.5,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Image_4",
+    "Image_2"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Glass",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.0,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "Hardware",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": true,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 1.0,
+   "roughness": 0.5,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Image_3",
+    "Image_2"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Headlight",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.5,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Interior 1",
+   "has_normal_map": true,
+   "has_orm": false,
+   "has_ao_map": true,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.4,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Image_4",
+    "Image_2"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Interior 2",
+   "has_normal_map": true,
+   "has_orm": false,
+   "has_ao_map": true,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.4,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Image_5",
+    "Image_2"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Interior 3 Carmine",
+   "has_normal_map": true,
+   "has_orm": false,
+   "has_ao_map": true,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.4,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Image_4",
+    "Image_2"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "License",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": true,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.8,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Image_3",
+    "Image_2"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Material_2",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": true,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.8,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Image_3",
+    "Image_2"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "Mechanical",
+   "has_normal_map": true,
+   "has_orm": true,
+   "has_ao_map": true,
+   "has_roughness_map": true,
+   "has_metallic_map": true,
+   "metallic": null,
+   "roughness": null,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Image_1",
+    "Image_0",
+    "Image_2"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": true,
+    "metallic": true
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Mirror",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": true,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 1.0,
+   "roughness": 0.0,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Image_3",
+    "Image_2"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Paint 1 Carmine",
+   "has_normal_map": true,
+   "has_orm": false,
+   "has_ao_map": true,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 1.0,
+   "roughness": 0.25,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Image_7",
+    "Image_2"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "Paint 2 Carmine",
+   "has_normal_map": true,
+   "has_orm": false,
+   "has_ao_map": true,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 1.0,
+   "roughness": 0.3,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Image_7",
+    "Image_2"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "Panel Sides",
+   "has_normal_map": true,
+   "has_orm": false,
+   "has_ao_map": true,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.4,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Image_4",
+    "Image_2"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Rim1",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": true,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.4,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Image_3",
+    "Image_2"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Rim2",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": true,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 1.0,
+   "roughness": 0.049,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Image_3",
+    "Image_2"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Signallight",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.5,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Tireside",
+   "has_normal_map": true,
+   "has_orm": false,
+   "has_ao_map": true,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.4,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Image_10",
+    "Image_11",
+    "Image_2"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Tiretread",
+   "has_normal_map": true,
+   "has_orm": false,
+   "has_ao_map": true,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.6,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "Image_12",
+    "Image_2"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  }
+ ],
+ "bbox_size": [
+  2.5423,
+  4.3574,
+  1.1516
+ ],
+ "bbox_min_y": 0.1563,
+ "separate_wheel_nodes": [
+  "WheelFL",
+  "WheelFR",
+  "WheelRL",
+  "WheelRR"
+ ],
+ "objects": 5,
+ "source_file": "/tmp/ss/dl/khronos/CarConcept.glb",
+ "bbox_size_gltf": [
+  2.5423,
+  1.1516,
+  4.3574
+ ],
+ "hull_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/cars/car_concept/car_concept_hull.glb",
+ "hull_verts": 114,
+ "hull_triangles": 224,
+ "hull_volume_ratio": 0.8656,
+ "saved_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/cars/car_concept/car_concept.glb"
+}

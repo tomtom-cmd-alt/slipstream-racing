@@ -1,0 +1,48 @@
+{
+ "triangles": 6060,
+ "vertices": 12066,
+ "has_uv": true,
+ "has_tangents": false,
+ "has_normal_map": false,
+ "materials": [
+  {
+   "name": "Material",
+   "has_normal_map": false,
+   "has_orm": true,
+   "has_ao_map": false,
+   "has_roughness_map": true,
+   "has_metallic_map": true,
+   "metallic": null,
+   "roughness": null,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "base",
+    "metal"
+   ],
+   "orm_channels": {
+    "ao": false,
+    "roughness": true,
+    "metallic": true
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  }
+ ],
+ "bbox_size": [
+  1.01,
+  5.0,
+  1.505
+ ],
+ "bbox_min_y": 0.0,
+ "separate_wheel_nodes": [],
+ "objects": 1,
+ "source_file": "/tmp/ss/dl/oga/x/flavio_bleachers/bleachers/bleachers.gltf",
+ "bbox_size_gltf": [
+  1.01,
+  1.505,
+  5.0
+ ],
+ "lod1_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/props/grandstand_bleachers/grandstand_bleachers_lod1.glb",
+ "triangles_lod1": 1727,
+ "saved_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/props/grandstand_bleachers/grandstand_bleachers.glb"
+}

@@ -1,0 +1,73 @@
+{
+ "triangles": 11758,
+ "vertices": 11599,
+ "has_uv": true,
+ "has_tangents": true,
+ "has_normal_map": true,
+ "materials": [
+  {
+   "name": "flood_lights",
+   "has_normal_map": true,
+   "has_orm": true,
+   "has_ao_map": true,
+   "has_roughness_map": true,
+   "has_metallic_map": true,
+   "metallic": null,
+   "roughness": null,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "flood_lights_emissive",
+    "flood_lights_diff",
+    "flood_lights_metal-flood_lights_rough",
+    "flood_lights_nor_gl"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": true,
+    "metallic": true
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "flood_lights_glass",
+   "has_normal_map": true,
+   "has_orm": true,
+   "has_ao_map": true,
+   "has_roughness_map": true,
+   "has_metallic_map": true,
+   "metallic": null,
+   "roughness": null,
+   "alpha_mode": "BLEND",
+   "images": [
+    "flood_lights_glass_diff-flood_lights_glass_alpha",
+    "flood_lights_glass_rough",
+    "flood_lights_glass_nor_gl"
+   ],
+   "orm_channels": {
+    "ao": true,
+    "roughness": true,
+    "metallic": true
+   },
+   "alpha_textured": true,
+   "double_sided": true
+  }
+ ],
+ "bbox_size": [
+  0.7783,
+  1.2824,
+  1.7881
+ ],
+ "bbox_min_y": 0.0,
+ "separate_wheel_nodes": [],
+ "objects": 1,
+ "source_file": "/tmp/ss/dl/ph/flood_lights/flood_lights_1k.gltf",
+ "bbox_size_gltf": [
+  0.7783,
+  1.7881,
+  1.2824
+ ],
+ "lod1_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/props/flood_light/flood_light_lod1.glb",
+ "triangles_lod1": 3351,
+ "saved_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/props/flood_light/flood_light.glb"
+}

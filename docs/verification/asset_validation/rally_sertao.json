@@ -1,0 +1,288 @@
+{
+ "triangles": 4414,
+ "vertices": 5810,
+ "has_uv": true,
+ "has_tangents": false,
+ "has_normal_map": false,
+ "materials": [
+  {
+   "name": "Black",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 1.0,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Body",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 1.0,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "rally_suv_sertao_body"
+   ],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Chrome",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 1.0,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Glass",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.35,
+   "alpha_mode": "BLEND",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Headlights",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 1.0,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "rally_suv_sertao_body"
+   ],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Headliner",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 1.0,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Housing",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 1.0,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Lamp",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 1.0,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Paint",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 1.0,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Seat",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 1.0,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Secondary",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 1.0,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Taillights",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 1.0,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "rally_suv_sertao_body"
+   ],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  },
+  {
+   "name": "Wheel",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 1.0,
+   "alpha_mode": "OPAQUE",
+   "images": [
+    "rally_suv_sertao_wheel"
+   ],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": false
+  }
+ ],
+ "bbox_size": [
+  2.032,
+  5.245,
+  2.025
+ ],
+ "bbox_min_y": 0.0,
+ "separate_wheel_nodes": [
+  "WheelFL",
+  "WheelFR",
+  "WheelRL",
+  "WheelRR"
+ ],
+ "objects": 5,
+ "source_file": "/tmp/ss/dl/gh/kayquer/rally_suv_sertao.glb",
+ "bbox_size_gltf": [
+  2.032,
+  2.025,
+  5.245
+ ],
+ "hull_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/cars/rally_sertao/rally_sertao_hull.glb",
+ "hull_verts": 61,
+ "hull_triangles": 118,
+ "hull_volume_ratio": 0.9855,
+ "saved_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/cars/rally_sertao/rally_sertao.glb"
+}

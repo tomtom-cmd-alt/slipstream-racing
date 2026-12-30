@@ -1,0 +1,218 @@
+{
+ "triangles": 2118,
+ "vertices": 2334,
+ "has_uv": false,
+ "has_tangents": false,
+ "has_normal_map": false,
+ "materials": [
+  {
+   "name": "black",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.6,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "glass",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.4,
+   "roughness": 0.06,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "gloss",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.15,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "lamp",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.1,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "paint",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.1,
+   "roughness": 0.3,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "plate",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.4,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "red",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.25,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "rim",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.8,
+   "roughness": 0.3,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "tyre",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.9,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  },
+  {
+   "name": "well",
+   "has_normal_map": false,
+   "has_orm": false,
+   "has_ao_map": false,
+   "has_roughness_map": false,
+   "has_metallic_map": false,
+   "metallic": 0.0,
+   "roughness": 0.6,
+   "alpha_mode": "OPAQUE",
+   "images": [],
+   "orm_channels": {
+    "ao": false,
+    "roughness": false,
+    "metallic": false
+   },
+   "alpha_textured": false,
+   "double_sided": true
+  }
+ ],
+ "bbox_size": [
+  2.1026,
+  4.7192,
+  1.3518
+ ],
+ "bbox_min_y": 0.0,
+ "separate_wheel_nodes": [],
+ "objects": 1,
+ "source_file": "/tmp/ss/dl/gh/3dcity/sedan-sports.glb",
+ "bbox_size_gltf": [
+  2.1026,
+  1.3518,
+  4.7192
+ ],
+ "hull_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/cars/city_sedan_sports/city_sedan_sports_hull.glb",
+ "hull_verts": 64,
+ "hull_triangles": 124,
+ "hull_volume_ratio": 0.9593,
+ "saved_file": "/home/z/projects/draft-9e76898e-140d-42ca-be9a-ecd61bab0e91/slipstream/assets/models/cars/city_sedan_sports/city_sedan_sports.glb"
+}
