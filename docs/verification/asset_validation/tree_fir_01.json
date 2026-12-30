@@ -2,7 +2,7 @@
  "triangles": 145500,
  "vertices": 379649,
  "has_uv": true,
- "has_tangents": true,
+ "has_tangents": false,
  "has_normal_map": true,
  "materials": [
   {
@@ -106,7 +106,7 @@
  "bbox_min_y": 0.0012,
  "separate_wheel_nodes": [],
  "objects": 1,
- "source_file": "/tmp/ss/dl/ph/fir_tree_01/fir_tree_01_1k.gltf",
+ "source_file": "/tmp/ss/build_in/tree_fir_01/00_fir_tree_01_1k.gltf",
  "bbox_size_gltf": [
   6.3082,
   18.8698,

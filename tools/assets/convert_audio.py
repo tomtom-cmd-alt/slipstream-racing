@@ -127,22 +127,22 @@ AUDIO = [
     # --- UI ------------------------------------------------------------------------------------
     dict(id="ui_click", file="assets/audio/ui/click.ogg", kind="ui", loop=False, target=None,
          title="Interface Sounds (click_001.ogg)", author="Kenney (OpenGameArt)",
-         source_url=f"{OART}/content/interface-sounds", zip=f"{OART}/sites/default/files/kenney_interfaceSounds.zip",
+         source_url=f"{OART}/content/interface-sounds", page=f"{OART}/content/interface-sounds", zip=f"{OART}/sites/default/files/kenney_interfaceSounds.zip",
          member="Audio/click_001.ogg", license="CC0-1.0", license_file="licenses/CC0-1.0.txt", as_is=True,
          note="Byte-identical zip member (44.1 kHz mono Vorbis); Kenney's pack is volume-normalised as a set, no gain applied."),
     dict(id="ui_hover", file="assets/audio/ui/hover.ogg", kind="ui", loop=False, target=None,
          title="Interface Sounds (select_001.ogg)", author="Kenney (OpenGameArt)",
-         source_url=f"{OART}/content/interface-sounds", zip=f"{OART}/sites/default/files/kenney_interfaceSounds.zip",
+         source_url=f"{OART}/content/interface-sounds", page=f"{OART}/content/interface-sounds", zip=f"{OART}/sites/default/files/kenney_interfaceSounds.zip",
          member="Audio/select_001.ogg", license="CC0-1.0", license_file="licenses/CC0-1.0.txt", as_is=True,
          note="Byte-identical zip member (44.1 kHz mono Vorbis); chosen over tick_001/002 because their true peak is above 0 dBTP."),
     dict(id="ui_back", file="assets/audio/ui/back.ogg", kind="ui", loop=False, target=None,
          title="Interface Sounds (back_001.ogg)", author="Kenney (OpenGameArt)",
-         source_url=f"{OART}/content/interface-sounds", zip=f"{OART}/sites/default/files/kenney_interfaceSounds.zip",
+         source_url=f"{OART}/content/interface-sounds", page=f"{OART}/content/interface-sounds", zip=f"{OART}/sites/default/files/kenney_interfaceSounds.zip",
          member="Audio/back_001.ogg", license="CC0-1.0", license_file="licenses/CC0-1.0.txt", as_is=True,
          note="Byte-identical zip member (44.1 kHz mono Vorbis)."),
     dict(id="ui_confirm", file="assets/audio/ui/confirm.ogg", kind="ui", loop=False, target=None,
          title="Interface Sounds (confirmation_002.ogg)", author="Kenney (OpenGameArt)",
-         source_url=f"{OART}/content/interface-sounds", zip=f"{OART}/sites/default/files/kenney_interfaceSounds.zip",
+         source_url=f"{OART}/content/interface-sounds", page=f"{OART}/content/interface-sounds", zip=f"{OART}/sites/default/files/kenney_interfaceSounds.zip",
          member="Audio/confirmation_002.ogg", license="CC0-1.0", license_file="licenses/CC0-1.0.txt", as_is=True,
          note="Byte-identical zip member (44.1 kHz mono Vorbis)."),
     dict(id="ui_countdown_beep", file="assets/audio/ui/countdown_beep.ogg", kind="ui", loop=False, target=TARGET_SFX_LUFS,
@@ -157,18 +157,18 @@ AUDIO = [
          note="Final long tone of the same countdown signal (distinct from the short beeps)."),
     dict(id="ui_star_earned", file="assets/audio/ui/star_earned.ogg", kind="ui", loop=False, target=None,
          title="85 Short music jingles (jingles_STEEL00.ogg)", author="Kenney (OpenGameArt)",
-         source_url=f"{OART}/content/85-short-music-jingles", zip=f"{OART}/sites/default/files/jingleSounds_Kenney.zip",
+         source_url=f"{OART}/content/85-short-music-jingles", page=f"{OART}/content/85-short-music-jingles", zip=f"{OART}/sites/default/files/jingleSounds_Kenney.zip",
          member="OGG/jingles_STEEL/jingles_STEEL00.ogg", license="CC0-1.0", license_file="licenses/CC0-1.0.txt", as_is=True,
          note="Byte-identical zip member. Chosen by key/duration analysis (major key, 0.93 s steel-drum sting); not auditioned."),
     dict(id="ui_finish", file="assets/audio/ui/finish.ogg", kind="ui", loop=False, target=None,
          title="85 Short music jingles (jingles_STEEL06.ogg)", author="Kenney (OpenGameArt)",
-         source_url=f"{OART}/content/85-short-music-jingles", zip=f"{OART}/sites/default/files/jingleSounds_Kenney.zip",
+         source_url=f"{OART}/content/85-short-music-jingles", page=f"{OART}/content/85-short-music-jingles", zip=f"{OART}/sites/default/files/jingleSounds_Kenney.zip",
          member="OGG/jingles_STEEL/jingles_STEEL06.ogg", license="CC0-1.0", license_file="licenses/CC0-1.0.txt", as_is=True,
          note="Byte-identical zip member. Chosen by key/duration analysis (major key, 1.38 s steel-drum jingle); not auditioned."),
     # --- ambience ------------------------------------------------------------------------------
     dict(id="ambience_rain", file="assets/audio/ambience/rain.ogg", kind="rain", loop=True, target=None,
          title="Rain (loopable) - 1.ogg", author="Ylmir (OpenGameArt)",
-         source_url=f"{OART}/content/rain-loopable", zip=f"{OART}/sites/default/files/Rain%20OGG.zip", member="1.ogg",
+         source_url=f"{OART}/content/rain-loopable", page=f"{OART}/content/rain-loopable", zip=f"{OART}/sites/default/files/Rain%20OGG.zip", member="1.ogg",
          license="CC0-1.0", license_file="licenses/CC0-1.0.txt", as_is=True,
          note="Byte-identical zip member: author-made 27 s seamless rain loop (44.1 kHz stereo Vorbis), no gain applied."),
     dict(id="ambience_wind", file="assets/audio/ambience/wind.ogg", kind="wind", loop=True, target=TARGET_SFX_LUFS,
@@ -435,6 +435,45 @@ def find_loop(y, sr, mode, search, target):
                                 junction_sigma=round(c, 3), level_mismatch_db=round(lm, 2), spectral_distance=round(sd0, 3))
 
 
+OGG_SERIAL = 0x534C5053  # "SLPS" - fixed stream serial so repeated ffmpeg runs give byte-identical files
+_CRC_TABLE = []
+for _i in range(256):
+    _r = _i << 24
+    for _ in range(8):
+        _r = ((_r << 1) ^ 0x04C11DB7) if (_r & 0x80000000) else (_r << 1)
+        _r &= 0xFFFFFFFF
+    _CRC_TABLE.append(_r)
+
+
+def _ogg_crc(buf):
+    crc = 0
+    for b in buf:
+        crc = ((crc << 8) & 0xFFFFFFFF) ^ _CRC_TABLE[((crc >> 24) & 0xFF) ^ b]
+    return crc
+
+
+def normalize_ogg_serial(path, serial=OGG_SERIAL):
+    """Rewrite every Ogg page's stream serial to a fixed value and recompute its CRC.
+    ffmpeg's Ogg muxer picks a random serial per run, which is the only reason two encodes of the
+    same audio differ. Container metadata only - the Vorbis packets are untouched. Returns number of pages."""
+    data = bytearray(open(path, "rb").read())
+    i, pages = 0, 0
+    while i + 27 <= len(data):
+        if data[i:i + 4] != b"OggS":
+            raise ValueError(f"bad Ogg page at {i}")
+        nseg = data[i + 26]
+        body = sum(data[i + 27:i + 27 + nseg])
+        end = i + 27 + nseg + body
+        data[i + 14:i + 18] = serial.to_bytes(4, "little")
+        data[i + 22:i + 26] = b"\x00\x00\x00\x00"
+        data[i + 22:i + 26] = _ogg_crc(data[i:end]).to_bytes(4, "little")
+        i = end
+        pages += 1
+    with open(path, "wb") as f:
+        f.write(data)
+    return pages
+
+
 def encode(inp, out, filters):
     args = ["-i", "{in}"]
     if filters:
@@ -442,6 +481,7 @@ def encode(inp, out, filters):
     args += ["-vn", "-c:a", "libvorbis", "-q:a", VORBIS_Q, "-ar", "44100", "{out}"]
     real = [a.replace("{in}", inp).replace("{out}", out) for a in args]
     subprocess.run(["ffmpeg", "-v", "error", "-y"] + real, check=True)
+    normalize_ogg_serial(out)
     return args
 
 
@@ -472,7 +512,7 @@ def process_audio(item, cache, tmpdir, only_verify=False):
             data = z.read(item["member"])
         with open(out, "wb") as f:
             f.write(data)
-        entry.update(downloaded_at=ts, attribution_required=False,
+        entry.update(downloaded_at=ts, attribution_required=False, source_url=item["zip"],
                      fetch=dict(method="zip_member", source_url=item["zip"], member=item["member"]))
         I, pk = ebur128(out)
         y, sr = sf.read(out, always_2d=True)
@@ -482,6 +522,7 @@ def process_audio(item, cache, tmpdir, only_verify=False):
                      note=item["note"])
         if extra["lufs"] is None:
             extra["lufs_note"] = "integrated loudness undefined for <0.4 s (ebur128 gate); author-normalised, no gain applied"
+        extra["source_page"] = item["page"]
         entry["extra"] = extra
         return entry
     inp, ts = download(item["input"], cache)
@@ -612,7 +653,8 @@ def process_ui(cache):
                 f.write(z.read(u["member"]))
         ex = dict(u["extra"])
         ex.update(width=ex["size"][0], height=ex["size"][1], format="PNG (palette with tRNS alpha), byte-identical zip member")
-        entries.append(dict(id=u["id"], type="ui", file=u["file"], name=u["name"], author=KENNEY, source_url=u["page"], license=CC0,
+        ex["source_page"] = u["page"]
+        entries.append(dict(id=u["id"], type="ui", file=u["file"], name=u["name"], author=KENNEY, source_url=u["zip"], license=CC0,
                             license_file=CC0_FILE, downloaded_at=ts, attribution_required=False,
                             fetch=dict(method="zip_member", source_url=u["zip"], member=u["member"]), extra=ex))
     for folder, src, label in (("xbox", XBOX_SRC, "Xbox Series"), ("nintendo", NINTENDO_SRC, "Nintendo Switch"), ("playstation", GENERIC_SRC, "Generic (PlayStation folder)")):
@@ -630,8 +672,9 @@ def process_ui(cache):
                           license_evidence=PACK_EVIDENCE[PROMPTS_ZIP])
                 if folder == "playstation" and b in ("lb", "rb", "lt", "rt"):
                     ex["mirror_hint"] = "generic set has no left/right variants; the game may flip the right-hand glyph horizontally"
+                ex["source_page"] = PROMPTS
                 entries.append(dict(id=f"ui_glyph_{folder}_{b}", type="ui", file=f"assets/ui/controller_glyphs/{folder}/{b}.png",
-                                    name=f"Input Prompts - {os.path.basename(member)}", author=KENNEY, source_url=PROMPTS, license=CC0,
+                                    name=f"Input Prompts - {os.path.basename(member)}", author=KENNEY, source_url=PROMPTS_ZIP, license=CC0,
                                     license_file=CC0_FILE, downloaded_at=ts, attribution_required=False,
                                     fetch=dict(method="zip_member", source_url=PROMPTS_ZIP, member=member), extra=ex))
     # flags: rasterised SVG (format conversion of the vector artwork, no drawing)
@@ -714,6 +757,9 @@ DEVIATIONS_MD = """
 * **UI icons.** `icon_speed.png` and `icon_lap.png` were skipped: neither Kenney UI pack nor Kenney's
   "Game icons" pack on OArt contains a speedometer or lap/flag icon (logged in BLOCKERS).
   `position_badge.png` is a substitution (the kit's round plate; the number is drawn as text in-engine).
+* **`source_url` semantics.** The lead's `fetch_assets.py` downloads `entry.source_url` for `zip_member`
+  entries, so for every zip member `source_url` is the zip URL and the human-facing OpenGameArt page is in
+  `extra.source_page` (the licence evidence text also cites it).
 * **Flags.** lipis/flag-icons is SVG-only (the assumed `flags/4x3/<cc>.png` does not exist). The SVGs are
   rasterised with cairosvg at 256 px wide (`fetch.method = convert`, `tool = python3 -m cairosvg`) - a format
   conversion of the vector artwork, nothing is drawn. `fetch_assets.py` must accept `python3` as a convert tool.
@@ -807,7 +853,7 @@ def write_notes(part):
         if e["type"] != "ui" or not e["file"].endswith(".png") or "controller_glyphs" in e["file"] or "flags" in e["file"]:
             continue
         x = e["extra"]
-        L.append(f"| `{e['id']}` | `{e['file']}` | {x['width']}x{x['height']} | [{e['name'].split(' - ')[0]}]({e['source_url']}) | `{e['fetch']['member']}` | {x.get('note', '')} nine-patch margin {x.get('ninepatch_margin_px', '-')} px |")
+        L.append(f"| `{e['id']}` | `{e['file']}` | {x['width']}x{x['height']} | [{e['name'].split(' - ')[0]}]({x['source_page']}) | `{e['fetch']['member']}` | {x.get('note', '')} nine-patch margin {x.get('ninepatch_margin_px', '-')} px |")
     L.append("")
     L.append("### Controller glyphs (`assets/ui/controller_glyphs/<device>/<button>.png`)\n")
     L.append("18 buttons per device (a, b, x, y, lb, rb, lt, rt, back, start, l3, r3, dpad_up/down/left/right, lstick, rstick), "
@@ -833,6 +879,7 @@ def main():
     ap.add_argument("--verify", action="store_true")
     ap.add_argument("--no-download", action="store_true", help="fail instead of downloading (offline rebuild)")
     ap.add_argument("--notes", action="store_true", help="only regenerate docs/ASSET_NOTES_AUDIO_UI.md from the manifest part")
+    ap.add_argument("--fix-serial", nargs="+", metavar="OGG", help="only normalise the Ogg stream serial of these files (call after ffmpeg in a rebuild)")
     a = ap.parse_args()
     part_path = os.path.join(ROOT, "tools/assets/manifest_parts/audio_ui.json")
     if a.verify:
@@ -840,6 +887,10 @@ def main():
         sys.exit(0 if verify(part["assets"]) else 1)
     if a.notes:
         write_notes(json.load(open(part_path)))
+        sys.exit(0)
+    if a.fix_serial:
+        for f in a.fix_serial:
+            log(f, normalize_ogg_serial(f), "pages normalised")
         sys.exit(0)
     cache = a.cache
     tmpdir = os.path.join(cache, "tmp")

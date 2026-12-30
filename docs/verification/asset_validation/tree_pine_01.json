@@ -2,7 +2,7 @@
  "triangles": 145500,
  "vertices": 356330,
  "has_uv": true,
- "has_tangents": true,
+ "has_tangents": false,
  "has_normal_map": true,
  "materials": [
   {
@@ -106,7 +106,7 @@
  "bbox_min_y": 0.0035,
  "separate_wheel_nodes": [],
  "objects": 1,
- "source_file": "/tmp/ss/dl/ph/pine_tree_01/pine_tree_01_1k.gltf",
+ "source_file": "/tmp/ss/build_in/tree_pine_01/00_pine_tree_01_1k.gltf",
  "bbox_size_gltf": [
   7.198,
   14.8508,

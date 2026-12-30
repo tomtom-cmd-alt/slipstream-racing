@@ -46,7 +46,7 @@
         "note": "Steady crowd bed trimmed to a 10 s loop; gain capped at -1 dBTP so the result sits below the -18 LUFS target.",
         "loop_level_mismatch_db": 0.06
       },
-      "sha256": "ee5d4a185d4406df42b1d59b44855d55e1eade1a28e9a70ffd02d683b41aa446"
+      "sha256": "36ff31f1c553d450c28d91812539de86d9348424cb88e4970f4757fffe1d6faa"
     },
     {
       "id": "ambience_rain",
@@ -54,7 +54,7 @@
       "file": "assets/audio/ambience/rain.ogg",
       "name": "Rain (loopable) - 1.ogg",
       "author": "Ylmir (OpenGameArt)",
-      "source_url": "https://opengameart.org/content/rain-loopable",
+      "source_url": "https://opengameart.org/sites/default/files/Rain%20OGG.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:02:08Z",
@@ -74,7 +74,8 @@
         "duration_s": 27.0,
         "peak_dbtp": -4.6,
         "license_evidence": "https://opengameart.org/content/rain-loopable - OArt content page lists license CC0 (creativecommons.org/publicdomain/zero/1.0) and author Ylmir; bundled License.txt in the zip states 'License: (Creative Commons Zero, CC0)'",
-        "note": "Byte-identical zip member: author-made 27 s seamless rain loop (44.1 kHz stereo Vorbis), no gain applied."
+        "note": "Byte-identical zip member: author-made 27 s seamless rain loop (44.1 kHz stereo Vorbis), no gain applied.",
+        "source_page": "https://opengameart.org/content/rain-loopable"
       },
       "sha256": "4f659f68cf5219007d0bb0969a1862491ceee4057fda4c491c6001e8608fa2cb"
     },
@@ -123,7 +124,7 @@
         "note": "Natural gusting wind trimmed to a 12 s loop at a minimum-discontinuity cut.",
         "loop_level_mismatch_db": 0.07
       },
-      "sha256": "12e1bc8e77d961df450e73dcecb1484a39482092ac2bcd42fe43a62e108213a5"
+      "sha256": "7fab7708f62b4c3f783dce1bfa4969b0d28fbcb0c176db2b91bfb8ede566eb3b"
     },
     {
       "id": "engine_gt",
@@ -171,7 +172,7 @@
         "loop_seam_ncc": 0.903,
         "loop_level_mismatch_db": 0.08
       },
-      "sha256": "a30cd06436ddea9318fded9b03d7b51135d878ffc26fec78d4275773213b8d59"
+      "sha256": "0368ad952d5ac5f4031dc66233ddf9b061eee11c1535fce65918db0652835581"
     },
     {
       "id": "engine_open_wheel",
@@ -217,7 +218,7 @@
         "license_evidence": "https://opengameart.org/content/racing-car-engine-sound-loops - OArt content page lists license CC0 (creativecommons.org/publicdomain/zero/1.0) and author domasx2",
         "note": "Highest-pitched variant of domasx2's CC0 loops (made for banditracer.eu from a public-domain recording; the six files differ in pitch only). Short (~0.7 s) firing-cycle loop; the game pitch-shifts it with RPM."
       },
-      "sha256": "998fe9aecd393abdcfd6da7cf582c57cf39af330a1b189e0d399f57ea8627eea"
+      "sha256": "1dcb003a1327c93bba371b99c5cbf8e1fec62009d096955a15a098f13b63d143"
     },
     {
       "id": "engine_rally",
@@ -265,7 +266,7 @@
         "loop_seam_ncc": 0.365,
         "loop_level_mismatch_db": 0.21
       },
-      "sha256": "8750b687f5f0e13c429900fd3275a5e5b2d915b97e9a7dd254935e21e71c1916"
+      "sha256": "41f77160793737063ef0c1980ad9273a2f4f984a6f84045d67cc7faa3dec5c04"
     },
     {
       "id": "engine_touring",
@@ -313,7 +314,7 @@
         "loop_seam_ncc": 0.997,
         "loop_level_mismatch_db": 0.02
       },
-      "sha256": "8fecbd64dac65c7bedf440c29d03a335321ad41134e6d2485b9f590a7fffb6cc"
+      "sha256": "62d65f0d4c6b96640d5084027fe02f628876330c48b5ab2461c46aacc2455e4a"
     },
     {
       "id": "impacts_metal",
@@ -359,7 +360,7 @@
         "license_evidence": "https://freesound.org/people/Halleck/sounds/121665/ - sound page shows 'License: Attribution 4.0' linking creativecommons.org/licenses/by/4.0; preview mp3 downloaded from cdn.freesound.org",
         "note": "Single metal hit (the hit at 1.53 s) cut out of a longer series of hits."
       },
-      "sha256": "2acc8acf22416d3265cd06f6f9bd6567b15b84949061f5cd62bb0fe08f61ebb8"
+      "sha256": "458dd3efa204c237020240667b6f2adf9768a897656af3b2dd2404baec800b5e"
     },
     {
       "id": "impacts_soft",
@@ -406,7 +407,7 @@
         "note": "Dull thud from BMacZero's CC0 impact set, used as the soft/low-speed impact.",
         "lufs_note": "linear gain capped at -1.0 dBTP true peak; achieved -23.8 LUFS is below the -18.0 LUFS target"
       },
-      "sha256": "8bcbaac7e50e4b659cade880410fe0538523569bc8f5f1d6ca9c7c9b25a25b13"
+      "sha256": "7760b3e100484c54ccc3a8c17505d265884da810c946c5d317fc14722716447c"
     },
     {
       "id": "impacts_wall",
@@ -452,7 +453,7 @@
         "license_evidence": "https://freesound.org/people/Halleck/sounds/121621/ - sound page shows 'License: Attribution 4.0' linking creativecommons.org/licenses/by/4.0; preview mp3 downloaded from cdn.freesound.org",
         "note": "Multi-hit metal side impact with a natural decay (whole file)."
       },
-      "sha256": "236ec8c546813d938cfac350da0374c065dca3ce72cfed938dc2dfd6e2535d34"
+      "sha256": "a207fae09f2728ee350d501167fcf03d5a4043a17e4311d50914278182a26101"
     },
     {
       "id": "tires_gravel",
@@ -499,7 +500,7 @@
         "note": "Steady gravel-road driving trimmed to a 3 s loop at a minimum-discontinuity cut.",
         "loop_level_mismatch_db": 0.16
       },
-      "sha256": "1ed10cd90eadaec34e66b1d1e6b2ee50e30d346e52d3488786bac67af1b518f5"
+      "sha256": "23c51bbb0ad019239b8f4be46b2b2cf6f581c40eb3ac0f70ff1325885453512f"
     },
     {
       "id": "tires_kerb",
@@ -547,7 +548,7 @@
         "loop_seam_ncc": 0.955,
         "loop_level_mismatch_db": 1.7
       },
-      "sha256": "a2a48c397780eeea82158b1f5a0dbe8af5f06829baefac2a5ca4183913d6f185"
+      "sha256": "9fc3d052a0a9a157c1e28feef3dc96eca12af909cbf784c5c6cf7d7908f95aa9"
     },
     {
       "id": "tires_road_noise",
@@ -595,7 +596,7 @@
         "loop_level_mismatch_db": 0.12,
         "lufs_note": "linear gain capped at -1.0 dBTP true peak; achieved -18.2 LUFS is below the -18.0 LUFS target"
       },
-      "sha256": "fa1e1e3b3ae8a5d2e1399f3078b0c3264d87f041a4293fefabdb97ac96776f6a"
+      "sha256": "e771bf6dc87a2b2ab65db0d804fbd127d1b67dfdadb6bc094045902bbb8d347f"
     },
     {
       "id": "tires_skid",
@@ -642,7 +643,7 @@
         "note": "One-shot cut from a continuous tyre squeal; 10 ms fade-in / 40 ms fade-out so the cut does not click.",
         "fade": "afade in 0.01s / out 0.04s"
       },
-      "sha256": "eb5e7c76b81be99270834b5b3f6c2ce937aa9bbb203ebac32ccd3814db656852"
+      "sha256": "2085a4cd9bc75b1062d4049f53b1e57b91de287648795afdb99cf9b739570b3e"
     },
     {
       "id": "tires_squeal",
@@ -689,7 +690,7 @@
         "note": "Author-made 3 s squeal loop (mono), re-cut into a ~1.6 s loop at a level/spectrally matched, minimum-discontinuity point (the raw file junction has a 4-sigma step).",
         "loop_level_mismatch_db": 0.18
       },
-      "sha256": "0cf7230b7e554d614cfb40119ca926619718fa1668a646f1fcf0dc82696e6971"
+      "sha256": "c837f26382d0b4fb30fbb6b5d9cfbd4ccbbf0eb007ea40a61a39b5fb6fc5e616"
     },
     {
       "id": "ui_back",
@@ -697,7 +698,7 @@
       "file": "assets/audio/ui/back.ogg",
       "name": "Interface Sounds (back_001.ogg)",
       "author": "Kenney (OpenGameArt)",
-      "source_url": "https://opengameart.org/content/interface-sounds",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:01:55Z",
@@ -718,7 +719,8 @@
         "peak_dbtp": -0.9,
         "license_evidence": "https://opengameart.org/content/interface-sounds - OArt content page lists license CC0 (creativecommons.org/publicdomain/zero/1.0) and author Kenney; bundled License.txt in the zip states 'License: (Creative Commons Zero, CC0)'",
         "note": "Byte-identical zip member (44.1 kHz mono Vorbis).",
-        "lufs_note": "integrated loudness undefined for <0.4 s (ebur128 gate); author-normalised, no gain applied"
+        "lufs_note": "integrated loudness undefined for <0.4 s (ebur128 gate); author-normalised, no gain applied",
+        "source_page": "https://opengameart.org/content/interface-sounds"
       },
       "sha256": "07db973f79f6ae0f2edc34561e7592e24d0577455919fb602cb8ecc0da991dcf"
     },
@@ -728,7 +730,7 @@
       "file": "assets/audio/ui/click.ogg",
       "name": "Interface Sounds (click_001.ogg)",
       "author": "Kenney (OpenGameArt)",
-      "source_url": "https://opengameart.org/content/interface-sounds",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:01:55Z",
@@ -749,7 +751,8 @@
         "peak_dbtp": -1.2,
         "license_evidence": "https://opengameart.org/content/interface-sounds - OArt content page lists license CC0 (creativecommons.org/publicdomain/zero/1.0) and author Kenney; bundled License.txt in the zip states 'License: (Creative Commons Zero, CC0)'",
         "note": "Byte-identical zip member (44.1 kHz mono Vorbis); Kenney's pack is volume-normalised as a set, no gain applied.",
-        "lufs_note": "integrated loudness undefined for <0.4 s (ebur128 gate); author-normalised, no gain applied"
+        "lufs_note": "integrated loudness undefined for <0.4 s (ebur128 gate); author-normalised, no gain applied",
+        "source_page": "https://opengameart.org/content/interface-sounds"
       },
       "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9"
     },
@@ -759,7 +762,7 @@
       "file": "assets/audio/ui/confirm.ogg",
       "name": "Interface Sounds (confirmation_002.ogg)",
       "author": "Kenney (OpenGameArt)",
-      "source_url": "https://opengameart.org/content/interface-sounds",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:01:55Z",
@@ -779,7 +782,8 @@
         "duration_s": 0.539,
         "peak_dbtp": -0.9,
         "license_evidence": "https://opengameart.org/content/interface-sounds - OArt content page lists license CC0 (creativecommons.org/publicdomain/zero/1.0) and author Kenney; bundled License.txt in the zip states 'License: (Creative Commons Zero, CC0)'",
-        "note": "Byte-identical zip member (44.1 kHz mono Vorbis)."
+        "note": "Byte-identical zip member (44.1 kHz mono Vorbis).",
+        "source_page": "https://opengameart.org/content/interface-sounds"
       },
       "sha256": "33b17a9a9a2397c62b285c52c33a907fdffb476909c99e42dde603f6a7a8b12c"
     },
@@ -827,7 +831,7 @@
         "license_evidence": "https://freesound.org/people/P%C3%B3l/sounds/385928/ - sound page shows 'License: Creative Commons 0' linking creativecommons.org/publicdomain/zero/1.0; preview mp3 downloaded from cdn.freesound.org",
         "note": "First short beep of a 3-beep + long-tone countdown signal."
       },
-      "sha256": "64971fba6de9515bf809ea976e62d9fe5d38bd81297d59fbaaa6c099cff63b9f"
+      "sha256": "30e11ae3fe72111e47cccdf5eb1a9af889cfbb8848b13b3bf684b6a12b0d4b0b"
     },
     {
       "id": "ui_countdown_go",
@@ -873,7 +877,7 @@
         "license_evidence": "https://freesound.org/people/P%C3%B3l/sounds/385928/ - sound page shows 'License: Creative Commons 0' linking creativecommons.org/publicdomain/zero/1.0; preview mp3 downloaded from cdn.freesound.org",
         "note": "Final long tone of the same countdown signal (distinct from the short beeps)."
       },
-      "sha256": "297d316ceb1fbd35927a456adadf9cf114c48005b244626bbadd17c633166aff"
+      "sha256": "93d2a987c19f8de6425c0d8841bd47c4422c53878248a4a8801af58799af1a13"
     },
     {
       "id": "ui_finish",
@@ -881,7 +885,7 @@
       "file": "assets/audio/ui/finish.ogg",
       "name": "85 Short music jingles (jingles_STEEL06.ogg)",
       "author": "Kenney (OpenGameArt)",
-      "source_url": "https://opengameart.org/content/85-short-music-jingles",
+      "source_url": "https://opengameart.org/sites/default/files/jingleSounds_Kenney.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:02:02Z",
@@ -901,7 +905,8 @@
         "duration_s": 1.375,
         "peak_dbtp": -1.4,
         "license_evidence": "https://opengameart.org/content/85-short-music-jingles - OArt content page lists license CC0 (creativecommons.org/publicdomain/zero/1.0) and author Kenney; bundled License.txt in the zip states 'License: (Creative Commons Zero, CC0)'",
-        "note": "Byte-identical zip member. Chosen by key/duration analysis (major key, 1.38 s steel-drum jingle); not auditioned."
+        "note": "Byte-identical zip member. Chosen by key/duration analysis (major key, 1.38 s steel-drum jingle); not auditioned.",
+        "source_page": "https://opengameart.org/content/85-short-music-jingles"
       },
       "sha256": "7a332720d8a70ac87fe1eae55e440466c2b9a3b39068a946faa30da7753b1df8"
     },
@@ -911,7 +916,7 @@
       "file": "assets/audio/ui/hover.ogg",
       "name": "Interface Sounds (select_001.ogg)",
       "author": "Kenney (OpenGameArt)",
-      "source_url": "https://opengameart.org/content/interface-sounds",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:01:55Z",
@@ -932,7 +937,8 @@
         "peak_dbtp": -1.1,
         "license_evidence": "https://opengameart.org/content/interface-sounds - OArt content page lists license CC0 (creativecommons.org/publicdomain/zero/1.0) and author Kenney; bundled License.txt in the zip states 'License: (Creative Commons Zero, CC0)'",
         "note": "Byte-identical zip member (44.1 kHz mono Vorbis); chosen over tick_001/002 because their true peak is above 0 dBTP.",
-        "lufs_note": "integrated loudness undefined for <0.4 s (ebur128 gate); author-normalised, no gain applied"
+        "lufs_note": "integrated loudness undefined for <0.4 s (ebur128 gate); author-normalised, no gain applied",
+        "source_page": "https://opengameart.org/content/interface-sounds"
       },
       "sha256": "aec0c31ea934a35936ae0d2ab8fac8123c93aa5647f935853a58dbaf90278b7a"
     },
@@ -942,7 +948,7 @@
       "file": "assets/audio/ui/star_earned.ogg",
       "name": "85 Short music jingles (jingles_STEEL00.ogg)",
       "author": "Kenney (OpenGameArt)",
-      "source_url": "https://opengameart.org/content/85-short-music-jingles",
+      "source_url": "https://opengameart.org/sites/default/files/jingleSounds_Kenney.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:02:02Z",
@@ -962,7 +968,8 @@
         "duration_s": 0.933,
         "peak_dbtp": -2.6,
         "license_evidence": "https://opengameart.org/content/85-short-music-jingles - OArt content page lists license CC0 (creativecommons.org/publicdomain/zero/1.0) and author Kenney; bundled License.txt in the zip states 'License: (Creative Commons Zero, CC0)'",
-        "note": "Byte-identical zip member. Chosen by key/duration analysis (major key, 0.93 s steel-drum sting); not auditioned."
+        "note": "Byte-identical zip member. Chosen by key/duration analysis (major key, 0.93 s steel-drum sting); not auditioned.",
+        "source_page": "https://opengameart.org/content/85-short-music-jingles"
       },
       "sha256": "8799eb726d784ae0aa1a9df80648a873ac60015bc00aea12c8e2dd1431a2bd7d"
     },
@@ -1012,7 +1019,7 @@
         "attribution": "\"Dreamer\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttps://creativecommons.org/licenses/by/4.0/",
         "license_evidence": "https://incompetech.com/music/royalty-free/pieces.json entry for 'Dreamer': license=CC-BY-4.0 url, composer/copyright holder Kevin MacLeod; https://incompetech.com/music/royalty-free/music.html states 'Creative Commons: By Attribution 4.0 License'"
       },
-      "sha256": "525f57a4a56527154e26c7eae93873e19a157d268da7a3eb51e44109010cf050"
+      "sha256": "bd0992fe8fbc945c3c9fb0e74c98babb6de1a60a74a83ec1ef183c836b4e23a6"
     },
     {
       "id": "music_menu_01",
@@ -1060,7 +1067,7 @@
         "attribution": "\"Jerry Five\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttps://creativecommons.org/licenses/by/4.0/",
         "license_evidence": "https://incompetech.com/music/royalty-free/pieces.json entry for 'Jerry Five': license=CC-BY-4.0 url, composer/copyright holder Kevin MacLeod; https://incompetech.com/music/royalty-free/music.html states 'Creative Commons: By Attribution 4.0 License'"
       },
-      "sha256": "82d5dc7b63c97d2b3d394eca81295ef6d7e38a2814a43395f741ca24b3bf5928"
+      "sha256": "b3950f913c7acdc43efcf362aa60649835dab039cf18e038861e4fe7c4f86387"
     },
     {
       "id": "music_menu_02",
@@ -1108,7 +1115,7 @@
         "attribution": "\"Eternity\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttps://creativecommons.org/licenses/by/4.0/",
         "license_evidence": "https://incompetech.com/music/royalty-free/pieces.json entry for 'Eternity': license=CC-BY-4.0 url, composer/copyright holder Kevin MacLeod; https://incompetech.com/music/royalty-free/music.html states 'Creative Commons: By Attribution 4.0 License'"
       },
-      "sha256": "31432c7741b4c6e4e1e72accdcf12e44dc771b10309b05aa1cb9a5c6778adb12"
+      "sha256": "e544930e9a0deb6fc5164ccdf6e86ec2a0ac3153c97cb9c63229b0273bea2413"
     },
     {
       "id": "music_race_01",
@@ -1156,7 +1163,7 @@
         "attribution": "\"Laserpack\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttps://creativecommons.org/licenses/by/4.0/",
         "license_evidence": "https://incompetech.com/music/royalty-free/pieces.json entry for 'Laserpack': license=CC-BY-4.0 url, composer/copyright holder Kevin MacLeod; https://incompetech.com/music/royalty-free/music.html states 'Creative Commons: By Attribution 4.0 License'"
       },
-      "sha256": "d74ef2baca87d69f0d03faa2d7241a5e52c79674062d96b833deafac6c81cf99"
+      "sha256": "3e3b6bd687d820f6b112bb9fed6aa81a3819313d1ce6c5d46592cb93d18d4151"
     },
     {
       "id": "music_race_02",
@@ -1204,7 +1211,7 @@
         "attribution": "\"Raving Energy (faster)\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttps://creativecommons.org/licenses/by/4.0/",
         "license_evidence": "https://incompetech.com/music/royalty-free/pieces.json entry for 'Raving Energy (faster)': license=CC-BY-4.0 url, composer/copyright holder Kevin MacLeod; https://incompetech.com/music/royalty-free/music.html states 'Creative Commons: By Attribution 4.0 License'"
       },
-      "sha256": "88fa825b263d3c1c05465d3e256b1dbd2742b1fc7dee0d9b3fad31581ff8b068"
+      "sha256": "40a320407839052a3d876e396f4f87c8bbdac77afb3590a1e73837e0cdf6c79b"
     },
     {
       "id": "music_results",
@@ -1252,7 +1259,7 @@
         "attribution": "\"Nowhere Land\" Kevin MacLeod (incompetech.com)\nLicensed under Creative Commons: By Attribution 4.0 License\nhttps://creativecommons.org/licenses/by/4.0/",
         "license_evidence": "https://incompetech.com/music/royalty-free/pieces.json entry for 'Nowhere Land': license=CC-BY-4.0 url, composer/copyright holder Kevin MacLeod; https://incompetech.com/music/royalty-free/music.html states 'Creative Commons: By Attribution 4.0 License'"
       },
-      "sha256": "c10d9f63c303c3c186ee3d0b0fe2173116fc72117407887b210f0787e1873eb0"
+      "sha256": "94e7077ddec1ee9089a2d34c663a57399e6ab039baf1cc9780c0b365c87d8486"
     },
     {
       "id": "font_body",
@@ -1329,7 +1336,7 @@
       "file": "assets/ui/button_hover.png",
       "name": "UI Pack - button_rectangle_depth_gloss (Grey, 2x)",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/ui-pack",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_ui-pack.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:28Z",
@@ -1349,7 +1356,8 @@
         "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-UIPack-CC0.txt) states 'License: (Creative Commons Zero, CC0)'.",
         "width": 384,
         "height": 128,
-        "format": "PNG (palette with tRNS alpha), byte-identical zip member"
+        "format": "PNG (palette with tRNS alpha), byte-identical zip member",
+        "source_page": "https://opengameart.org/content/ui-pack"
       },
       "sha256": "1f95ea88b8a3ae876c2dce5fbe60f9223a02f4603ac2e82759380ca2eb040dcb"
     },
@@ -1359,7 +1367,7 @@
       "file": "assets/ui/button_normal.png",
       "name": "UI Pack - button_rectangle_depth_flat (Grey, 2x)",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/ui-pack",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_ui-pack.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:28Z",
@@ -1379,7 +1387,8 @@
         "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-UIPack-CC0.txt) states 'License: (Creative Commons Zero, CC0)'.",
         "width": 384,
         "height": 128,
-        "format": "PNG (palette with tRNS alpha), byte-identical zip member"
+        "format": "PNG (palette with tRNS alpha), byte-identical zip member",
+        "source_page": "https://opengameart.org/content/ui-pack"
       },
       "sha256": "f0f3d52f110768bf93a10b44f4ec3c727924c25734ce85e1275464c9b02cfe18"
     },
@@ -1389,7 +1398,7 @@
       "file": "assets/ui/button_pressed.png",
       "name": "UI Pack - button_rectangle_flat (Grey, 2x)",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/ui-pack",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_ui-pack.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:28Z",
@@ -1409,7 +1418,8 @@
         "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-UIPack-CC0.txt) states 'License: (Creative Commons Zero, CC0)'.",
         "width": 384,
         "height": 128,
-        "format": "PNG (palette with tRNS alpha), byte-identical zip member"
+        "format": "PNG (palette with tRNS alpha), byte-identical zip member",
+        "source_page": "https://opengameart.org/content/ui-pack"
       },
       "sha256": "a1eff64c4b5dd37d56caf3d5f55474d5ce6475576731f9dc2418ccea9307ff3a"
     },
@@ -1419,7 +1429,7 @@
       "file": "assets/ui/controller_glyphs/nintendo/a.png",
       "name": "Input Prompts - switch_button_a.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -1439,7 +1449,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "8cb54cb79449712f2ef7d3c8344197378eb8ec2c31070d69266c5961223a077a"
     },
@@ -1449,7 +1460,7 @@
       "file": "assets/ui/controller_glyphs/nintendo/b.png",
       "name": "Input Prompts - switch_button_b.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -1469,7 +1480,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "8fb40910582d1ebcdef9471aecef72ae5afad807a6232914f1df80c0bd338efd"
     },
@@ -1479,7 +1491,7 @@
       "file": "assets/ui/controller_glyphs/nintendo/back.png",
       "name": "Input Prompts - switch_button_minus.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -1499,7 +1511,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "74986ccc4d13df5f2d2db87c4ad14b6e6c27075e1b0011fa6453f3ebbf7c6910"
     },
@@ -1509,7 +1522,7 @@
       "file": "assets/ui/controller_glyphs/nintendo/dpad_down.png",
       "name": "Input Prompts - switch_dpad_down.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -1529,7 +1542,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "c7d431d57ac22b5c64f8d495d35c6b4a0316da24740617ba2f03b00d292e406d"
     },
@@ -1539,7 +1553,7 @@
       "file": "assets/ui/controller_glyphs/nintendo/dpad_left.png",
       "name": "Input Prompts - switch_dpad_left.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -1559,7 +1573,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "1ef148460fe326b3b433bc3ecdb8eb8bb82a3d5e564e496cdb84564d80b3a5a0"
     },
@@ -1569,7 +1584,7 @@
       "file": "assets/ui/controller_glyphs/nintendo/dpad_right.png",
       "name": "Input Prompts - switch_dpad_right.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -1589,7 +1604,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "8dc4e69d8318590e5bde6760527a25245c2bb6e21c2386485cdf12227d1ef78b"
     },
@@ -1599,7 +1615,7 @@
       "file": "assets/ui/controller_glyphs/nintendo/dpad_up.png",
       "name": "Input Prompts - switch_dpad_up.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -1619,7 +1635,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "2339abd12ad6b6932a70218b4c0b49432be7144c2dec1454b1f88fd7ce8e7b0d"
     },
@@ -1629,7 +1646,7 @@
       "file": "assets/ui/controller_glyphs/nintendo/l3.png",
       "name": "Input Prompts - switch_stick_l_press.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -1649,7 +1666,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "8c772ed1203af9c4923dd1bb5a67f96814a08d9569130ae8435a49fc3b33ab4e"
     },
@@ -1659,7 +1677,7 @@
       "file": "assets/ui/controller_glyphs/nintendo/lb.png",
       "name": "Input Prompts - switch_button_l.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -1679,7 +1697,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "599fc8174ed368e8114cf401d40da3f3211a52df8ef62610329d2da1502c7c0f"
     },
@@ -1689,7 +1708,7 @@
       "file": "assets/ui/controller_glyphs/nintendo/lstick.png",
       "name": "Input Prompts - switch_stick_l.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -1709,7 +1728,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "68edebe98e5efdbfc800154bcc523e67c6b6812df39ee45cf5a6362d6d670861"
     },
@@ -1719,7 +1739,7 @@
       "file": "assets/ui/controller_glyphs/nintendo/lt.png",
       "name": "Input Prompts - switch_button_zl.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -1739,7 +1759,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "607e8c6ab49234e98a10e0804944b38024251f26e8e4d620473980a199541e20"
     },
@@ -1749,7 +1770,7 @@
       "file": "assets/ui/controller_glyphs/nintendo/r3.png",
       "name": "Input Prompts - switch_stick_r_press.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -1769,7 +1790,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "f0e502e4868f6d21b4bfb03e544696bbc534649db8be808259096ceefb3968ee"
     },
@@ -1779,7 +1801,7 @@
       "file": "assets/ui/controller_glyphs/nintendo/rb.png",
       "name": "Input Prompts - switch_button_r.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -1799,7 +1821,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "7e4c973fe173c051188ec0a714d4e3f4dd4af4f60643fd7f2f18fcf26a888f33"
     },
@@ -1809,7 +1832,7 @@
       "file": "assets/ui/controller_glyphs/nintendo/rstick.png",
       "name": "Input Prompts - switch_stick_r.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -1829,7 +1852,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "0b4b5433b6706aea900c26523b07ccf430a3d203407773552a1bda8c3d5ddfb7"
     },
@@ -1839,7 +1863,7 @@
       "file": "assets/ui/controller_glyphs/nintendo/rt.png",
       "name": "Input Prompts - switch_button_zr.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -1859,7 +1883,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "c0597333c520325505c1114e202701990a5671918769b6538b3c68c95372b049"
     },
@@ -1869,7 +1894,7 @@
       "file": "assets/ui/controller_glyphs/nintendo/start.png",
       "name": "Input Prompts - switch_button_plus.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -1889,7 +1914,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "37c4b6e7cdeec5b0fffbd83101fe1dc5bcbb7e151ef9612eeb8c7c1da00a1174"
     },
@@ -1899,7 +1925,7 @@
       "file": "assets/ui/controller_glyphs/nintendo/x.png",
       "name": "Input Prompts - switch_button_x.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -1919,7 +1945,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "f7e01f4d530e4294fb3c79c51eaeb97229f03172678ca434465562245ff75c92"
     },
@@ -1929,7 +1956,7 @@
       "file": "assets/ui/controller_glyphs/nintendo/y.png",
       "name": "Input Prompts - switch_button_y.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -1949,7 +1976,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "00d4b498e1aaa2c6712eaa0f350d7f1cf37a0423b1680e1e0e4f358dd777bd05"
     },
@@ -1959,7 +1987,7 @@
       "file": "assets/ui/controller_glyphs/playstation/a.png",
       "name": "Input Prompts - generic_button_circle_fill.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -1979,7 +2007,8 @@
           128
         ],
         "cohesion_note": "Kenney's OArt Input Prompts pack excludes the trademarked PlayStation face buttons and no CC0 set with them is on OArt; this folder uses Kenney's generic glyphs (and the device-neutral d-pad cross / BACK / START pills from the Xbox set where generic has no equivalent). Same visual language as the xbox/ and nintendo/ folders.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "9c33ead51ada00ef25832c92d2fa0477cc390c619a1af2c10651eda7d4538e1e"
     },
@@ -1989,7 +2018,7 @@
       "file": "assets/ui/controller_glyphs/playstation/b.png",
       "name": "Input Prompts - generic_button_square_fill.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2009,7 +2038,8 @@
           128
         ],
         "cohesion_note": "Kenney's OArt Input Prompts pack excludes the trademarked PlayStation face buttons and no CC0 set with them is on OArt; this folder uses Kenney's generic glyphs (and the device-neutral d-pad cross / BACK / START pills from the Xbox set where generic has no equivalent). Same visual language as the xbox/ and nintendo/ folders.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "55328043f843fdbfbb8eec28b2f0cfd67cc12378215a5d2c22857f98ad20a6cb"
     },
@@ -2019,7 +2049,7 @@
       "file": "assets/ui/controller_glyphs/playstation/back.png",
       "name": "Input Prompts - xbox_button_back.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2039,7 +2069,8 @@
           128
         ],
         "cohesion_note": "Kenney's OArt Input Prompts pack excludes the trademarked PlayStation face buttons and no CC0 set with them is on OArt; this folder uses Kenney's generic glyphs (and the device-neutral d-pad cross / BACK / START pills from the Xbox set where generic has no equivalent). Same visual language as the xbox/ and nintendo/ folders.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "c05cef192cd20428dc90ee34645003650925e0f83c667e86a968dacb0d783a2d"
     },
@@ -2049,7 +2080,7 @@
       "file": "assets/ui/controller_glyphs/playstation/dpad_down.png",
       "name": "Input Prompts - xbox_dpad_down.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2069,7 +2100,8 @@
           128
         ],
         "cohesion_note": "Kenney's OArt Input Prompts pack excludes the trademarked PlayStation face buttons and no CC0 set with them is on OArt; this folder uses Kenney's generic glyphs (and the device-neutral d-pad cross / BACK / START pills from the Xbox set where generic has no equivalent). Same visual language as the xbox/ and nintendo/ folders.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "7f21fef66a72a7126f07e042e8b6d14092d7245909aeb8d8d5ed34fdf7f3b38c"
     },
@@ -2079,7 +2111,7 @@
       "file": "assets/ui/controller_glyphs/playstation/dpad_left.png",
       "name": "Input Prompts - xbox_dpad_left.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2099,7 +2131,8 @@
           128
         ],
         "cohesion_note": "Kenney's OArt Input Prompts pack excludes the trademarked PlayStation face buttons and no CC0 set with them is on OArt; this folder uses Kenney's generic glyphs (and the device-neutral d-pad cross / BACK / START pills from the Xbox set where generic has no equivalent). Same visual language as the xbox/ and nintendo/ folders.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "606e97e9eb4f89d1dadd50fb3e9df32e36346bbccbf1c31f880475d8b3686ee3"
     },
@@ -2109,7 +2142,7 @@
       "file": "assets/ui/controller_glyphs/playstation/dpad_right.png",
       "name": "Input Prompts - xbox_dpad_right.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2129,7 +2162,8 @@
           128
         ],
         "cohesion_note": "Kenney's OArt Input Prompts pack excludes the trademarked PlayStation face buttons and no CC0 set with them is on OArt; this folder uses Kenney's generic glyphs (and the device-neutral d-pad cross / BACK / START pills from the Xbox set where generic has no equivalent). Same visual language as the xbox/ and nintendo/ folders.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "280db7d24c98edc833d6bb520ddf4e8b3a989a90f4bda1b3b2908d2d8af58060"
     },
@@ -2139,7 +2173,7 @@
       "file": "assets/ui/controller_glyphs/playstation/dpad_up.png",
       "name": "Input Prompts - xbox_dpad_up.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2159,7 +2193,8 @@
           128
         ],
         "cohesion_note": "Kenney's OArt Input Prompts pack excludes the trademarked PlayStation face buttons and no CC0 set with them is on OArt; this folder uses Kenney's generic glyphs (and the device-neutral d-pad cross / BACK / START pills from the Xbox set where generic has no equivalent). Same visual language as the xbox/ and nintendo/ folders.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "dc9f076144d7596fd25757d16bfb7cfceb8875c8a71b585c7641a1bc27770c45"
     },
@@ -2169,7 +2204,7 @@
       "file": "assets/ui/controller_glyphs/playstation/l3.png",
       "name": "Input Prompts - generic_stick_press.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2189,7 +2224,8 @@
           128
         ],
         "cohesion_note": "Kenney's OArt Input Prompts pack excludes the trademarked PlayStation face buttons and no CC0 set with them is on OArt; this folder uses Kenney's generic glyphs (and the device-neutral d-pad cross / BACK / START pills from the Xbox set where generic has no equivalent). Same visual language as the xbox/ and nintendo/ folders.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "79ef58cb0d71a5d5428aba7d51efb3f5cce6681e9b6d6d30652b0e820ea50bae"
     },
@@ -2199,7 +2235,7 @@
       "file": "assets/ui/controller_glyphs/playstation/lb.png",
       "name": "Input Prompts - generic_button_trigger_b.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2220,7 +2256,8 @@
         ],
         "cohesion_note": "Kenney's OArt Input Prompts pack excludes the trademarked PlayStation face buttons and no CC0 set with them is on OArt; this folder uses Kenney's generic glyphs (and the device-neutral d-pad cross / BACK / START pills from the Xbox set where generic has no equivalent). Same visual language as the xbox/ and nintendo/ folders.",
         "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
-        "mirror_hint": "generic set has no left/right variants; the game may flip the right-hand glyph horizontally"
+        "mirror_hint": "generic set has no left/right variants; the game may flip the right-hand glyph horizontally",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "9f8f64691c320319d73de87d1e28abfba69163e0f0a242428e290f6fe3a7963a"
     },
@@ -2230,7 +2267,7 @@
       "file": "assets/ui/controller_glyphs/playstation/lstick.png",
       "name": "Input Prompts - generic_stick.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2250,7 +2287,8 @@
           128
         ],
         "cohesion_note": "Kenney's OArt Input Prompts pack excludes the trademarked PlayStation face buttons and no CC0 set with them is on OArt; this folder uses Kenney's generic glyphs (and the device-neutral d-pad cross / BACK / START pills from the Xbox set where generic has no equivalent). Same visual language as the xbox/ and nintendo/ folders.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "80e364649fa402f96510c72ce6b69746a1bfbe8dabed82ff42518c679981d21e"
     },
@@ -2260,7 +2298,7 @@
       "file": "assets/ui/controller_glyphs/playstation/lt.png",
       "name": "Input Prompts - generic_button_trigger_a.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2281,7 +2319,8 @@
         ],
         "cohesion_note": "Kenney's OArt Input Prompts pack excludes the trademarked PlayStation face buttons and no CC0 set with them is on OArt; this folder uses Kenney's generic glyphs (and the device-neutral d-pad cross / BACK / START pills from the Xbox set where generic has no equivalent). Same visual language as the xbox/ and nintendo/ folders.",
         "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
-        "mirror_hint": "generic set has no left/right variants; the game may flip the right-hand glyph horizontally"
+        "mirror_hint": "generic set has no left/right variants; the game may flip the right-hand glyph horizontally",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "e867bdf68afe91e049a57fd0d52f5c245fe575e55aaa5c58a5929a487ab0ade1"
     },
@@ -2291,7 +2330,7 @@
       "file": "assets/ui/controller_glyphs/playstation/r3.png",
       "name": "Input Prompts - generic_stick_press.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2311,7 +2350,8 @@
           128
         ],
         "cohesion_note": "Kenney's OArt Input Prompts pack excludes the trademarked PlayStation face buttons and no CC0 set with them is on OArt; this folder uses Kenney's generic glyphs (and the device-neutral d-pad cross / BACK / START pills from the Xbox set where generic has no equivalent). Same visual language as the xbox/ and nintendo/ folders.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "79ef58cb0d71a5d5428aba7d51efb3f5cce6681e9b6d6d30652b0e820ea50bae"
     },
@@ -2321,7 +2361,7 @@
       "file": "assets/ui/controller_glyphs/playstation/rb.png",
       "name": "Input Prompts - generic_button_trigger_b.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2342,7 +2382,8 @@
         ],
         "cohesion_note": "Kenney's OArt Input Prompts pack excludes the trademarked PlayStation face buttons and no CC0 set with them is on OArt; this folder uses Kenney's generic glyphs (and the device-neutral d-pad cross / BACK / START pills from the Xbox set where generic has no equivalent). Same visual language as the xbox/ and nintendo/ folders.",
         "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
-        "mirror_hint": "generic set has no left/right variants; the game may flip the right-hand glyph horizontally"
+        "mirror_hint": "generic set has no left/right variants; the game may flip the right-hand glyph horizontally",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "9f8f64691c320319d73de87d1e28abfba69163e0f0a242428e290f6fe3a7963a"
     },
@@ -2352,7 +2393,7 @@
       "file": "assets/ui/controller_glyphs/playstation/rstick.png",
       "name": "Input Prompts - generic_stick.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2372,7 +2413,8 @@
           128
         ],
         "cohesion_note": "Kenney's OArt Input Prompts pack excludes the trademarked PlayStation face buttons and no CC0 set with them is on OArt; this folder uses Kenney's generic glyphs (and the device-neutral d-pad cross / BACK / START pills from the Xbox set where generic has no equivalent). Same visual language as the xbox/ and nintendo/ folders.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "80e364649fa402f96510c72ce6b69746a1bfbe8dabed82ff42518c679981d21e"
     },
@@ -2382,7 +2424,7 @@
       "file": "assets/ui/controller_glyphs/playstation/rt.png",
       "name": "Input Prompts - generic_button_trigger_a.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2403,7 +2445,8 @@
         ],
         "cohesion_note": "Kenney's OArt Input Prompts pack excludes the trademarked PlayStation face buttons and no CC0 set with them is on OArt; this folder uses Kenney's generic glyphs (and the device-neutral d-pad cross / BACK / START pills from the Xbox set where generic has no equivalent). Same visual language as the xbox/ and nintendo/ folders.",
         "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
-        "mirror_hint": "generic set has no left/right variants; the game may flip the right-hand glyph horizontally"
+        "mirror_hint": "generic set has no left/right variants; the game may flip the right-hand glyph horizontally",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "e867bdf68afe91e049a57fd0d52f5c245fe575e55aaa5c58a5929a487ab0ade1"
     },
@@ -2413,7 +2456,7 @@
       "file": "assets/ui/controller_glyphs/playstation/start.png",
       "name": "Input Prompts - xbox_button_start.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2433,7 +2476,8 @@
           128
         ],
         "cohesion_note": "Kenney's OArt Input Prompts pack excludes the trademarked PlayStation face buttons and no CC0 set with them is on OArt; this folder uses Kenney's generic glyphs (and the device-neutral d-pad cross / BACK / START pills from the Xbox set where generic has no equivalent). Same visual language as the xbox/ and nintendo/ folders.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "ba0f33042a654fbcd35c4bb896aba21ad48cb161f7359025baa948149dd074ed"
     },
@@ -2443,7 +2487,7 @@
       "file": "assets/ui/controller_glyphs/playstation/x.png",
       "name": "Input Prompts - generic_button_circle_outline.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2463,7 +2507,8 @@
           128
         ],
         "cohesion_note": "Kenney's OArt Input Prompts pack excludes the trademarked PlayStation face buttons and no CC0 set with them is on OArt; this folder uses Kenney's generic glyphs (and the device-neutral d-pad cross / BACK / START pills from the Xbox set where generic has no equivalent). Same visual language as the xbox/ and nintendo/ folders.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "0bc1afdc544e48947ee3dfb521998f8a9fb030a2a6120471c08181a3bb21fc20"
     },
@@ -2473,7 +2518,7 @@
       "file": "assets/ui/controller_glyphs/playstation/y.png",
       "name": "Input Prompts - generic_button_square_outline.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2493,7 +2538,8 @@
           128
         ],
         "cohesion_note": "Kenney's OArt Input Prompts pack excludes the trademarked PlayStation face buttons and no CC0 set with them is on OArt; this folder uses Kenney's generic glyphs (and the device-neutral d-pad cross / BACK / START pills from the Xbox set where generic has no equivalent). Same visual language as the xbox/ and nintendo/ folders.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "14cfe8b65e20ee866ded8db8dc52e9683548ce7551ffa5458a82ed93415268be"
     },
@@ -2503,7 +2549,7 @@
       "file": "assets/ui/controller_glyphs/xbox/a.png",
       "name": "Input Prompts - xbox_button_a.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2523,7 +2569,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "8cb54cb79449712f2ef7d3c8344197378eb8ec2c31070d69266c5961223a077a"
     },
@@ -2533,7 +2580,7 @@
       "file": "assets/ui/controller_glyphs/xbox/b.png",
       "name": "Input Prompts - xbox_button_b.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2553,7 +2600,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "8fb40910582d1ebcdef9471aecef72ae5afad807a6232914f1df80c0bd338efd"
     },
@@ -2563,7 +2611,7 @@
       "file": "assets/ui/controller_glyphs/xbox/back.png",
       "name": "Input Prompts - xbox_button_back.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2583,7 +2631,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "c05cef192cd20428dc90ee34645003650925e0f83c667e86a968dacb0d783a2d"
     },
@@ -2593,7 +2642,7 @@
       "file": "assets/ui/controller_glyphs/xbox/dpad_down.png",
       "name": "Input Prompts - xbox_dpad_down.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2613,7 +2662,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "7f21fef66a72a7126f07e042e8b6d14092d7245909aeb8d8d5ed34fdf7f3b38c"
     },
@@ -2623,7 +2673,7 @@
       "file": "assets/ui/controller_glyphs/xbox/dpad_left.png",
       "name": "Input Prompts - xbox_dpad_left.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2643,7 +2693,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "606e97e9eb4f89d1dadd50fb3e9df32e36346bbccbf1c31f880475d8b3686ee3"
     },
@@ -2653,7 +2704,7 @@
       "file": "assets/ui/controller_glyphs/xbox/dpad_right.png",
       "name": "Input Prompts - xbox_dpad_right.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2673,7 +2724,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "280db7d24c98edc833d6bb520ddf4e8b3a989a90f4bda1b3b2908d2d8af58060"
     },
@@ -2683,7 +2735,7 @@
       "file": "assets/ui/controller_glyphs/xbox/dpad_up.png",
       "name": "Input Prompts - xbox_dpad_up.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2703,7 +2755,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "dc9f076144d7596fd25757d16bfb7cfceb8875c8a71b585c7641a1bc27770c45"
     },
@@ -2713,7 +2766,7 @@
       "file": "assets/ui/controller_glyphs/xbox/l3.png",
       "name": "Input Prompts - xbox_stick_l_press.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2733,7 +2786,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "8c772ed1203af9c4923dd1bb5a67f96814a08d9569130ae8435a49fc3b33ab4e"
     },
@@ -2743,7 +2797,7 @@
       "file": "assets/ui/controller_glyphs/xbox/lb.png",
       "name": "Input Prompts - xbox_lb.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2763,7 +2817,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "6ca8c3411823d389dd94c6fa7015299a93d58c7e67ad1831280b5901792b6755"
     },
@@ -2773,7 +2828,7 @@
       "file": "assets/ui/controller_glyphs/xbox/lstick.png",
       "name": "Input Prompts - xbox_stick_l.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2793,7 +2848,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "68edebe98e5efdbfc800154bcc523e67c6b6812df39ee45cf5a6362d6d670861"
     },
@@ -2803,7 +2859,7 @@
       "file": "assets/ui/controller_glyphs/xbox/lt.png",
       "name": "Input Prompts - xbox_lt.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2823,7 +2879,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "021e4d4a82eeb3f4e0af16f00c3889d18fec98c3fc4c9e71f2a56be180f4eb7a"
     },
@@ -2833,7 +2890,7 @@
       "file": "assets/ui/controller_glyphs/xbox/r3.png",
       "name": "Input Prompts - xbox_stick_r_press.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2853,7 +2910,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "f0e502e4868f6d21b4bfb03e544696bbc534649db8be808259096ceefb3968ee"
     },
@@ -2863,7 +2921,7 @@
       "file": "assets/ui/controller_glyphs/xbox/rb.png",
       "name": "Input Prompts - xbox_rb.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2883,7 +2941,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "2f3fa780da01cf7c48c91aaaa9a5d8da075c73a32cab32bb1497fd571ca134f8"
     },
@@ -2893,7 +2952,7 @@
       "file": "assets/ui/controller_glyphs/xbox/rstick.png",
       "name": "Input Prompts - xbox_stick_r.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2913,7 +2972,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "0b4b5433b6706aea900c26523b07ccf430a3d203407773552a1bda8c3d5ddfb7"
     },
@@ -2923,7 +2983,7 @@
       "file": "assets/ui/controller_glyphs/xbox/rt.png",
       "name": "Input Prompts - xbox_rt.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2943,7 +3003,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "ca6114d20903961f8cab4cfa33c8dec29056bc15b2ab45a0f92048b8e6eb23b2"
     },
@@ -2953,7 +3014,7 @@
       "file": "assets/ui/controller_glyphs/xbox/start.png",
       "name": "Input Prompts - xbox_button_start.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -2973,7 +3034,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "ba0f33042a654fbcd35c4bb896aba21ad48cb161f7359025baa948149dd074ed"
     },
@@ -2983,7 +3045,7 @@
       "file": "assets/ui/controller_glyphs/xbox/x.png",
       "name": "Input Prompts - xbox_button_x.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -3003,7 +3065,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "f7e01f4d530e4294fb3c79c51eaeb97229f03172678ca434465562245ff75c92"
     },
@@ -3013,7 +3076,7 @@
       "file": "assets/ui/controller_glyphs/xbox/y.png",
       "name": "Input Prompts - xbox_button_y.png",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/input-prompts",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:38Z",
@@ -3033,7 +3096,8 @@
           128
         ],
         "cohesion_note": "One Kenney Input Prompts set for xbox/ and nintendo/.",
-        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input."
+        "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-InputPrompts-CC0.txt) states 'License: (Creative Commons Zero, CC0)'. The OArt description states this version excludes PlayStation input.",
+        "source_page": "https://opengameart.org/content/input-prompts"
       },
       "sha256": "00d4b498e1aaa2c6712eaa0f350d7f1cf37a0423b1680e1e0e4f358dd777bd05"
     },
@@ -3413,7 +3477,7 @@
       "file": "assets/ui/panel_dark.png",
       "name": "UI Pack: Sci-fi - bar_shadow_square_large (2x)",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/ui-pack-sci-fi",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_ui-pack-scifi.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:25Z",
@@ -3434,7 +3498,8 @@
         "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-UIPack-SciFi-CC0.txt) states 'License: (Creative Commons Zero, CC0)'.",
         "width": 192,
         "height": 48,
-        "format": "PNG (palette with tRNS alpha), byte-identical zip member"
+        "format": "PNG (palette with tRNS alpha), byte-identical zip member",
+        "source_page": "https://opengameart.org/content/ui-pack-sci-fi"
       },
       "sha256": "8184daab69104d5db7e2c0fdf85c2957b70a9463dcab9ea6f117364f7435de2a"
     },
@@ -3444,7 +3509,7 @@
       "file": "assets/ui/panel_light.png",
       "name": "UI Pack: Sci-fi - panel_glass (2x)",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/ui-pack-sci-fi",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_ui-pack-scifi.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:25Z",
@@ -3465,7 +3530,8 @@
         "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-UIPack-SciFi-CC0.txt) states 'License: (Creative Commons Zero, CC0)'.",
         "width": 128,
         "height": 128,
-        "format": "PNG (palette with tRNS alpha), byte-identical zip member"
+        "format": "PNG (palette with tRNS alpha), byte-identical zip member",
+        "source_page": "https://opengameart.org/content/ui-pack-sci-fi"
       },
       "sha256": "967db98733c917e71fa9b6d178a311cd3e5f5ed6b44e778a3977359e262f19a4"
     },
@@ -3475,7 +3541,7 @@
       "file": "assets/ui/position_badge.png",
       "name": "UI Pack - button_round_depth_flat (Grey, 2x) used as position badge",
       "author": "Kenney (www.kenney.nl)",
-      "source_url": "https://opengameart.org/content/ui-pack",
+      "source_url": "https://opengameart.org/sites/default/files/kenney_ui-pack.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
       "downloaded_at": "2026-12-30T02:04:28Z",
@@ -3495,7 +3561,8 @@
         "license_evidence": "OArt content page lists CC0 (creativecommons.org/publicdomain/zero/1.0); bundled License.txt in the zip (copies in licenses/Kenney-UIPack-CC0.txt) states 'License: (Creative Commons Zero, CC0)'.",
         "width": 128,
         "height": 128,
-        "format": "PNG (palette with tRNS alpha), byte-identical zip member"
+        "format": "PNG (palette with tRNS alpha), byte-identical zip member",
+        "source_page": "https://opengameart.org/content/ui-pack"
       },
       "sha256": "8ddd58bcfb5e87fd213aebd685841519f946d313457797dcc4bff61dbced6624"
     }

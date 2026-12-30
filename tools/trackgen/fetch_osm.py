@@ -386,30 +386,26 @@ def process(t: dict, force: bool = False) -> dict:
     bbox = t["bbox"]
 
     rel = None
+    start_roles = {}
     if "relation_id" in t["osm"]:
         data, source = fetch_relation(t["osm"]["relation_id"], rdir)
-        if force and source.endswith("overpass.json"):
-            pass
         rel = next(e for e in data["elements"] if e["type"] == "relation")
         member_ways = [(m["ref"], m.get("role", "")) for m in rel["members"] if m["type"] == "way"]
         pit_ids = [ref for ref, role in member_ways if PIT_RE.search(role)]
         loop_ids = [ref for ref, role in member_ways if not PIT_RE.search(role)]
-    start_roles = {}
-    for m in rel["members"]:
-        if m["type"] == "node":
-            start_roles.setdefault(m["ref"], []).append(m.get("role", ""))
+        for m in rel["members"]:
+            if m["type"] == "node":
+                start_roles.setdefault(m["ref"], []).append(m.get("role", ""))
     else:
         data = fetch_discover(bbox, rdir / "overpass.json")
         loop_ids = None
         pit_ids = []
-        start_roles = {}
 
     nodes = {e["id"]: e for e in data["elements"] if e["type"] == "node"}
     ways = {e["id"]: e for e in data["elements"] if e["type"] == "way"}
     for w in ways.values():
         w.setdefault("tags", {})
-    if rel is not None:
-        pit_named_ids = [ref for ref in loop_ids if PIT_RE.search(ways[ref]["tags"].get("name", ""))]
+    pit_named_ids = [ref for ref in loop_ids if PIT_RE.search(ways[ref]["tags"].get("name", ""))] if rel is not None else []
 
     if loop_ids is None:
         # pit-lane-named ways and karting tracks never belong to the racing loop

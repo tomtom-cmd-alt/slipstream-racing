@@ -24,9 +24,12 @@ func _ready() -> void:
 	top_level = true
 
 
+var free_cam := false  ## when true, follow() does nothing (screenshot tour / cutscene cameras)
+
+
 func follow(car_ref: Car, dt: float) -> void:
 	car = car_ref
-	if car == null:
+	if car == null or free_cam:
 		return
 	var basis := car.global_transform.basis
 	var fwd := -basis.z

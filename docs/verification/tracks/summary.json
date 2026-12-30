@@ -1739,7 +1739,7 @@
    }
   }
  ],
- "generated_at": "2026-12-30T02:13:58Z",
+ "generated_at": "2026-12-30T02:19:38Z",
  "attribution": "\u00a9 OpenStreetMap contributors (ODbL 1.0); terrain: Mapzen Terrain Tiles (AWS Open Data) / Copernicus DEM",
  "notes": {
   "length_error_pct": "100 * (spline length - official length) / official length; official lengths are measured on the racing line",
