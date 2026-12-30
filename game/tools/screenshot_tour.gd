@@ -451,8 +451,8 @@ func _race() -> void:
 		if world.track.prop_fields.has("grandstand_seat")
 		else world.track.prop_fields.get("grandstand_bleachers", null)
 	)
-	if gs != null:
-		var mm: MultiMesh = gs.get_child(0).multimesh
+	if gs != null and gs is PropField and (gs as PropField).instance_count() > 0:
+		var mm: MultiMesh = gs.get_child(gs.get_child_count() - 1).multimesh
 		if mm.instance_count > 0:
 			var p := mm.get_instance_transform(0).origin
 			split.rigs[0].free_cam = true

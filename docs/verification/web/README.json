@@ -4,5 +4,10 @@
  "live_url": "https://tomtom-cmd-alt.github.io/slipstream-racing/",
  "threads": false,
  "crossOriginIsolated_required": false,
- "screenshot": "web_build_main_menu_headless_chromium.png"
+ "screenshot": "web_build_main_menu_headless_chromium.png",
+ "live_check": {
+  "result": "OK",
+  "evidence": "After the no-threads redeploy: GET index.pck = 205807096 bytes; headless Chromium opened the live URL, the start gate was clicked and became hidden (class 'hidden'), the engine canvas was 1280x577 and the console showed only compatibility-renderer warnings (occlusion culling disabled, screen-space AA unavailable) - no cross-origin-isolation or SharedArrayBuffer errors. A screenshot of the live page could not be captured (software WebGL renderer busy); the local screenshot above is the same export.",
+  "checked_at": "2026-12-30T22:20Z"
+ }
 }

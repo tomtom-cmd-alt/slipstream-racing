@@ -1,6 +1,6 @@
 {
   "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
-  "generated_at": "2026-12-30T13:58:25",
+  "generated_at": "2026-12-30T14:28:49",
   "godot": "4.7.2-stable (official)",
   "note": "Captured by game/tools/screenshot_tour.gd on the Forward+ renderer. This machine has no GPU: frames are rasterised in software (lavapipe).",
   "renderer": "forward_plus",
@@ -66,8 +66,8 @@
       "file": "car_city_hatchback_sports.png",
       "renderer": "forward_plus",
       "size": [
-        640,
-        360
+        640.0,
+        360.0
       ],
       "weather": "goldenhour"
     },
@@ -77,8 +77,206 @@
       "file": "car_city_hatchback_sports_front.png",
       "renderer": "forward_plus",
       "size": [
-        640,
-        360
+        640.0,
+        360.0
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "city_sedan_sports",
+      "class": "touring",
+      "file": "car_city_sedan_sports.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "weather": "goldenhour"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "city_sedan_sports",
+      "file": "car_city_sedan_sports_front.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "formula_red",
+      "class": "open_wheel",
+      "file": "car_formula_red.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "weather": "goldenhour"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "formula_red",
+      "file": "car_formula_red_front.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "rally_ametista",
+      "class": "rally",
+      "file": "car_rally_ametista.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "weather": "goldenhour"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "rally_ametista",
+      "file": "car_rally_ametista_front.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "rally_bonanca",
+      "class": "rally",
+      "file": "car_rally_bonanca.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "weather": "goldenhour"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "rally_bonanca",
+      "file": "car_rally_bonanca_front.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "rally_jararaca",
+      "class": "rally",
+      "file": "car_rally_jararaca.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "weather": "goldenhour"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "rally_jararaca",
+      "file": "car_rally_jararaca_front.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "rally_redemoinho",
+      "class": "rally",
+      "file": "car_rally_redemoinho.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "weather": "goldenhour"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "rally_redemoinho",
+      "file": "car_rally_redemoinho_front.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "rally_sertao",
+      "class": "rally",
+      "file": "car_rally_sertao.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "weather": "goldenhour"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "rally_sertao",
+      "file": "car_rally_sertao_front.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "rally_tufao",
+      "class": "rally",
+      "file": "car_rally_tufao.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "weather": "goldenhour"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "rally_tufao",
+      "file": "car_rally_tufao_front.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "toy_car",
+      "class": "touring",
+      "file": "car_toy_car.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "weather": "goldenhour"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "toy_car",
+      "file": "car_toy_car_front.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
       ]
     },
     {
@@ -177,6 +375,17 @@
       "size": [
         640.0,
         360.0
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "render_gi_sdfgi_grandstand.png",
+      "renderer": "forward_plus",
+      "sdfgi": true,
+      "shows": "SDFGI indirect light under seating",
+      "size": [
+        640,
+        360
       ]
     },
     {
