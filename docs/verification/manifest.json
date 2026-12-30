@@ -1,6 +1,6 @@
 {
   "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
-  "generated_at": "2026-12-30T12:59:26",
+  "generated_at": "2026-12-30T13:58:25",
   "godot": "4.7.2-stable (official)",
   "note": "Captured by game/tools/screenshot_tour.gd on the Forward+ renderer. This machine has no GPU: frames are rasterised in software (lavapipe).",
   "renderer": "forward_plus",
@@ -9,6 +9,72 @@
       "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
       "anti_aliasing": "none",
       "file": "antialiasing_none.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "car_concept",
+      "class": "gt",
+      "file": "car_car_concept.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "weather": "goldenhour"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "car_concept",
+      "file": "car_car_concept_front.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "city_coupe",
+      "class": "touring",
+      "file": "car_city_coupe.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "weather": "goldenhour"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "city_coupe",
+      "file": "car_city_coupe_front.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "city_hatchback_sports",
+      "class": "touring",
+      "file": "car_city_hatchback_sports.png",
+      "renderer": "forward_plus",
+      "size": [
+        640,
+        360
+      ],
+      "weather": "goldenhour"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "car": "city_hatchback_sports",
+      "file": "car_city_hatchback_sports_front.png",
       "renderer": "forward_plus",
       "size": [
         640,

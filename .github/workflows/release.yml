@@ -41,11 +41,17 @@ jobs:
         run: |
           mkdir -p build/windows
           godot --headless --path game --export-release "Windows Desktop" ../build/windows/Slipstream.exe
+      - name: re-stage web profile (1K car textures)
+        run: |
+          python3 tools/assets/stage_assets.py --profile web
+          godot --headless --path game --import || true
+          python3 tools/assets/fix_extracted_imports.py --max-cars 1024
+          godot --headless --path game --import
       - name: export Web
         run: |
           mkdir -p build/web
           godot --headless --path game --export-release "Web" ../build/web/index.html
-              - name: package
+      - name: package
         run: |
           cp CREDITS.md README.md AI_DISCLOSURE.md build/windows/
           cd build/windows && zip -qr ../Slipstream-${GITHUB_REF_NAME}-windows-x64.zip . && cd ../..
