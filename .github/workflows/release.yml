@@ -33,6 +33,7 @@ jobs:
         run: |
           python3 tools/assets/stage_assets.py
           godot --headless --path game --import || true
+          python3 tools/assets/fix_extracted_imports.py
           godot --headless --path game --import
       - name: tests
         run: godot --headless --path game res://tests/TestRunner.tscn

@@ -73,8 +73,10 @@ jobs:
         run: python3 tools/assets/stage_assets.py
       - name: import
         run: godot --headless --path game --import || true
-      - name: re-import (second pass resolves glTF → texture dependencies)
-        run: godot --headless --path game --import
+      - name: compress textures extracted from the GLBs, then re-import
+        run: |
+          python3 tools/assets/fix_extracted_imports.py
+          godot --headless --path game --import
       - name: unit + campaign playthrough tests
         run: godot --headless --path game res://tests/TestRunner.tscn
 
@@ -95,6 +97,7 @@ jobs:
         run: |
           python3 tools/assets/stage_assets.py
           godot --headless --path game --import || true
+          python3 tools/assets/fix_extracted_imports.py
           godot --headless --path game --import
       - name: export web
         run: |

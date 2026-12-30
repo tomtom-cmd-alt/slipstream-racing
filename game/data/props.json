@@ -90,10 +90,10 @@
   "lod1_file": "assets/models/props/grandstand_seat/grandstand_seat_lod1.glb",
   "footprint_m": [
    2.452,
-   0.66
+   0.67
   ],
-  "height_m": 0.862,
-  "triangles_lod0": 7488
+  "height_m": 0.867,
+  "triangles_lod0": 11646
  },
  "grass_medium_01": {
   "prop_id": "grass_medium_01",

@@ -27,6 +27,27 @@ for the explicit Decimate steps, which are standard game LOD operations):
                               MASK (alpha clip) with cutoff 0.5 — needed for
                               foliage in real-time rendering
   --hull-max-verts N          target vertex count for the hull (default 64)
+  --hull-out / --lod1-out P   write the hull / LOD1 to an explicit path (used by
+                              tools/assets/fetch_assets.py "blender_convert" entries)
+  --member PATH               --glb is a .zip: extract it and import this member; other
+                              path arguments may use the {zip_dir} placeholder
+  --resolve-flat              a .gltf whose relative buffers/textures were downloaded flat
+                              as NN_<basename> (fetch_assets.py layout): link them by basename
+  --instance-part NAME=dx,dy,dz  add a linked duplicate of one object (kit assembly)
+  --array N:dx,dy,dz          linked duplicates of every mesh (e.g. a stack of tyres)
+  --assign-material REGEX=albedo[,normal[,orm[,emissive]]]
+                              build a glTF-friendly material from image files for meshes
+                              matching REGEX (OBJ sources shipped without an .mtl); the orm
+                              field may be "pack:AO|none:ROUGH[:invert]" to pack R=AO, G=rough,
+                              B=0 in-tool from downloaded maps
+  --lod1-weld D               merge coincident vertices on the LOD1 copy before decimating
+                              (UV-seam vertex splits otherwise block collapse decimation)
+  --max-tris N                decimate LOD0 to at most N triangles (budget)
+  --no-tangents               do not store tangents (Godot generates them on import)
+
+The same argument list is recorded in every "blender_convert" manifest entry
+(fetch.args, with {in_dir}/{out} placeholders), so fetch_assets.py --rebuild reproduces
+the shipped file byte-for-byte (tools/assets/repro_check.py <id> verifies one entry).
 
 Usage:
   blender --background --python tools/assets/blender_validate.py -- --glb <path> [options]
@@ -64,6 +85,9 @@ def parse_args():
     p.add_argument("--member", default=None,
                    help="when --glb is a .zip: the archive member (model file) to import; the archive is extracted "
                         "next to it and other path arguments may use the placeholder {zip_dir}")
+    p.add_argument("--instance-part", default=None, action="append",
+                   help="NAME=dx,dy,dz — add one more instance of the named object offset by (dx,dy,dz) "
+                        "(kit assembly: a linked duplicate sharing the same mesh data, no new geometry)")
     p.add_argument("--resolve-flat", action="store_true",
                    help="a .gltf whose relative buffers/textures are missing: look for '<prefix>_<basename>' files "
                         "in the same directory (flat download layout) and link them to the expected relative paths")
@@ -281,8 +305,10 @@ def join_all(objs, name):
     bpy.ops.object.parent_clear(type="CLEAR_KEEP_TRANSFORM")
     bpy.context.view_layer.update()
     # bake every object's world matrix into its mesh (operator: correct for parented
-    # objects) so the join is exact and the result has an identity transform
+    # objects) so the join is exact and the result has an identity transform;
+    # linked duplicates (array / instance-part) share mesh data, which must be made single-user first
     select_only(meshes)
+    bpy.ops.object.make_single_user(object=True, obdata=True)
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     bpy.context.view_layer.update()
     select_only(meshes)
@@ -872,6 +898,19 @@ def main():
                 bpy.context.scene.collection.objects.link(c)
         imported = list(bpy.data.objects)
         log(f"array: {n} copies offset by {(dx, dy, dz)}")
+    for spec in args.instance_part or []:
+        name, _, offs = spec.partition("=")
+        dx, dy, dz = [float(v) for v in offs.split(",")]
+        src = next((o for o in bpy.data.objects if o.name == name), None)
+        if src is None:
+            sys.exit(f"--instance-part: object {name!r} not found")
+        c = src.copy()
+        c.data = src.data  # linked duplicate: identical mesh datablock
+        c.name = f"{name}_copy"
+        c.matrix_world = Matrix.Translation(Vector((dx, dy, dz))) @ src.matrix_world
+        bpy.context.scene.collection.objects.link(c)
+        imported = list(bpy.data.objects)
+        log(f"instance-part: {name} + ({dx}, {dy}, {dz})")
     if args.origin != "keep":
         set_origin(imported, args.origin)
 

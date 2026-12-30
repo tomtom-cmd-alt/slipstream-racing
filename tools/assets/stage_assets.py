@@ -35,10 +35,9 @@ dest_files=["res://.godot/imported/{base}-{hash}.ctex"]
 [params]
 
 compress/mode={mode}
-compress/high_quality=false
-compress/lossy_quality={quality}
+compress/high_quality=true
 compress/hdr_compression={hdr}
-compress/normal_map=0
+compress/normal_map={normal_map}
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
@@ -181,7 +180,9 @@ def main() -> int:
         shutil.rmtree(DST)
     shutil.copytree(SRC, DST, ignore=shutil.ignore_patterns("*.jsonl", "*.md"))
     # textures referenced by track GLBs live at a stable relative path
-    quality = 0.85 if args.profile == "desktop" else 0.75
+    # VRAM-compressed textures (BPTC/S3TC on desktop, ETC2/ASTC on web) keep the build
+    # small; normal maps use the two-channel RG format. Source scans under */source/ and
+    # the unused height maps stay in the repository for provenance but are not staged.
     count = 0
     for p in DST.rglob("*"):
         if not p.is_file() or p.name.endswith(".import"):
@@ -191,13 +192,16 @@ def main() -> int:
         base = p.name
         h = hashlib.md5(res.encode("utf-8")).hexdigest()
         suffix = p.suffix.lower()
+        if "/source/" in rel or p.stem.lower() in ("height", "disp", "displacement"):
+            p.unlink()
+            continue
         if suffix in (".jpg", ".jpeg", ".png", ".hdr", ".exr"):
             is_hdr = suffix in (".hdr", ".exr")
-            # albedo / emissive: lossy; data maps (normal/orm/mask): lossless to avoid banding
             stem = p.stem.lower()
-            is_data = any(k in stem for k in ("normal", "norgl", "orm", "rough", "ao", "height", "disp", "mask", "puddle"))
-            mode = 0 if is_data else 1
-            text = TEXTURE_IMPORT.format(src=res, base=base, hash=h, mode=mode, quality=quality,
+            is_normal = "normal" in stem or "nor_gl" in stem or "norgl" in stem
+            mode = 0 if is_hdr else 2
+            text = TEXTURE_IMPORT.format(src=res, base=base, hash=h, mode=mode,
+                                         normal_map=1 if is_normal else 0,
                                          hdr=1 if is_hdr else 0)
             (p.parent / (p.name + ".import")).write_text(text, encoding="utf-8")
         elif suffix == ".ogg":

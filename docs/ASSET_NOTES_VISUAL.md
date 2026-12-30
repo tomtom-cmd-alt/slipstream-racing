@@ -4,7 +4,7 @@ Per-source log and per-asset provenance for everything in `tools/assets/manifest
 
 ## Summary
 
-* 125 manifest entries: hdri=4, model=56, texture=64, ui=1; 277.5 MB in total.
+* 125 manifest entries: hdri=4, model=56, texture=64, ui=1; 277.7 MB in total.
 * Cars: 12 (`car_concept, toy_car, rally_tufao, rally_redemoinho, rally_bonanca, rally_jararaca, rally_ametista, rally_sertao, city_sedan_sports, city_coupe, city_hatchback_sports, formula_red`). Photoreal hero: `car_concept`. Textured toy-styled: `toy_car`. Low-poly fallbacks (flagged `extra.cohesion_note = "low-poly fallback"`): 10.
 * Props: 16 (15 canonical ids plus `grandstand_bleachers`, an extra CC-BY-SA stand). 13 of 16 have a normal map; low-poly fallbacks: marshal_post, sign_start.
 * Collision hulls: 12 (one per car). LOD1 files: 16 (one per prop).
@@ -74,7 +74,7 @@ Every prop: origin at the base centre (bottom at y = 0), metres, glTF Y-up. LOD1
 | `tree_pine_01` | tree | Pine Tree 01 — variant b (Poly Haven) (CC0-1.0) | 145,500 / 42,344 | 7.20 × 7.57 | 14.85 | yes / yes |
 | `tree_island_01` | tree | Island Tree 01 (Poly Haven) (CC0-1.0) | 145,500 / 41,467 | 4.75 × 4.82 | 5.03 | yes / yes |
 | `tree_island_02` | tree | Island Tree 02 (Poly Haven) (CC0-1.0) | 145,500 / 41,467 | 4.20 × 4.07 | 3.41 | yes / yes |
-| `grandstand_seat` | seat | Modular Street Seating — double bench with backrest (Poly Haven) (CC0-1.0) | 7,488 / 2,131 | 2.45 × 0.66 | 0.86 | yes / yes |
+| `grandstand_seat` | seat | Modular Street Seating — double bench with backrest (Poly Haven) (CC0-1.0) | 11,646 / 3,313 | 2.45 × 0.67 | 0.87 | yes / yes |
 | `flood_light` | light | Flood Lights — standing double A (Poly Haven) (CC0-1.0) | 11,758 / 3,348 | 0.78 × 1.28 | 1.79 | yes / yes |
 | `boulder_01` | rock | Boulder 01 (Poly Haven) (CC0-1.0) | 29,099 / 8,292 | 1.27 × 1.84 | 1.01 | yes / yes |
 | `grass_medium_01` | grass | Grass Medium 01 — mid tuft a (Poly Haven) (CC0-1.0) | 2,287 / 651 | 0.22 × 0.22 | 0.22 | yes / yes |
@@ -93,7 +93,7 @@ Conversion notes per prop:
 * **`tree_pine_01`** — kept node pine_tree_01_b_LOD0; foliage material switched from BLEND to alpha-clip; LOD0 collapse-decimated to a 150k-triangle budget (source has 1–4 M triangles); LOD1 decimated to <=30 % of LOD0.
 * **`tree_island_01`** — kept node island_tree_01_LOD0; foliage material switched from BLEND to alpha-clip; LOD0 collapse-decimated to a 150k-triangle budget (source has 1–4 M triangles); LOD1 decimated to <=30 % of LOD0.
 * **`tree_island_02`** — kept node island_tree_02_LOD0; foliage material switched from BLEND to alpha-clip; LOD0 collapse-decimated to a 150k-triangle budget (source has 1–4 M triangles); LOD1 decimated to <=30 % of LOD0.
-* **`grandstand_seat`** — bench assembled from the kit parts legs_single, legs_double, crossbar, seat, seat_back, arm_rest_01, arm_rest_02 at their authored positions (2.45 m); AO wired; LOD1 decimated.
+* **`grandstand_seat`** — bench assembled from the Poly Haven kit at the authored positions: seat, seat_back, back_support_l/r, suspended_support_01, crossbar, arm_rest_01/02 and legs_single; legs_single is instanced a second time (+2.32 m in x) so both armrests stand on the same leg part (the kit's 'legs_double' belongs to the backless bench). Instancing only — no new geometry; AO wired; LOD1 decimated.
 * **`flood_light`** — kept the 9 parts of 'flood_lights_standing_double_a_' (tripod twin work light, 1.79 m); AO wired; LOD1 decimated.
 * **`boulder_01`** — LOD0 collapse-decimated from 66,122 to a 30k-triangle budget; LOD1 decimated from a welded copy to <=30 % of LOD0.
 * **`grass_medium_01`** — kept tuft 'grass_medium_01_mid_a_LOD0' (2,287 triangles); alpha-clip; AO wired; LOD1 decimated.

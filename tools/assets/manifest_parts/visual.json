@@ -31,7 +31,6 @@
      "--origin",
      "base",
      "--wire-ao",
-     "--lod1",
      "--save",
      "{out}"
     ]
@@ -134,7 +133,6 @@
      "--origin",
      "base",
      "--wire-ao",
-     "--lod1",
      "--save",
      "{out}"
     ]
@@ -243,7 +241,6 @@
      "--origin",
      "base",
      "--wire-ao",
-     "--lod1",
      "--lod1-weld",
      "0.0005",
      "--save",
@@ -363,7 +360,6 @@
      "--origin",
      "base",
      "--wire-ao",
-     "--lod1",
      "--save",
      "{out}"
     ]
@@ -489,7 +485,6 @@
      "--origin",
      "base",
      "--wire-ao",
-     "--lod1",
      "--save",
      "{out}"
     ]
@@ -612,7 +607,6 @@
      "--origin",
      "base",
      "--wire-ao",
-     "--lod1",
      "--save",
      "{out}"
     ]
@@ -732,7 +726,6 @@
      "--origin",
      "base",
      "--wire-ao",
-     "--lod1",
      "--save",
      "{out}"
     ]
@@ -819,7 +812,7 @@
    "license": "CC0-1.0",
    "license_file": "licenses/PolyHaven-CC0.txt",
    "downloaded_at": "2026-12-30T01:27:00Z",
-   "sha256": "2551fe10faf474705ff3b6d135e245438a334ec5db96eb062db530006776da47",
+   "sha256": "ffd2ea8603e5b9ed7993b59773f1af20fee47af701bb6c53d825f9e1c3e2e3b7",
    "attribution_required": false,
    "fetch": {
     "method": "blender_convert",
@@ -840,19 +833,20 @@
      "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/modular_street_seating/modular_street_seating.bin"
     ],
     "script": "tools/assets/blender_validate.py",
-    "note": "bench assembled from the kit parts legs_single, legs_double, crossbar, seat, seat_back, arm_rest_01, arm_rest_02 at their authored positions (2.45 m); AO wired; LOD1 decimated",
+    "note": "bench assembled from the Poly Haven kit at the authored positions: seat, seat_back, back_support_l/r, suspended_support_01, crossbar, arm_rest_01/02 and legs_single; legs_single is instanced a second time (+2.32 m in x) so both armrests stand on the same leg part (the kit's 'legs_double' belongs to the backless bench). Instancing only — no new geometry; AO wired; LOD1 decimated",
     "args": [
      "--glb",
      "{in_dir}/00_modular_street_seating_1k.gltf",
      "--resolve-flat",
      "--keep",
-     "^(legs_single|legs_double|crossbar|seat|seat_back|arm_rest_01|arm_rest_02)$",
+     "^(legs_single|crossbar|seat|seat_back|arm_rest_01|arm_rest_02|back_support_l|back_support_r|suspended_support_01)$",
+     "--instance-part",
+     "legs_single=2.32,0,0",
      "--join-name",
      "grandstand_seat",
      "--origin",
      "base",
      "--wire-ao",
-     "--lod1",
      "--save",
      "{out}"
     ]
@@ -860,13 +854,13 @@
    "extra": {
     "category": "seat",
     "lod1_file": "assets/models/props/grandstand_seat/grandstand_seat_lod1.glb",
-    "triangles_lod0": 7488,
-    "triangles_lod1": 2131,
+    "triangles_lod0": 11646,
+    "triangles_lod1": 3313,
     "footprint_m": [
      2.452,
-     0.66
+     0.67
     ],
-    "height_m": 0.862,
+    "height_m": 0.867,
     "has_normal_map": true,
     "has_orm": true,
     "validation": "docs/verification/asset_validation/grandstand_seat.json",
@@ -883,7 +877,7 @@
    "license": "CC0-1.0",
    "license_file": "licenses/PolyHaven-CC0.txt",
    "downloaded_at": "2026-12-30T01:27:00Z",
-   "sha256": "44c09a8882aad796b01362cda1e93ddc96d52db1e7a1caa1e01850bb8662d9bf",
+   "sha256": "6577487dd55535fd00b5623c8ea28e0665a401d82e1f6cac62ddc12a6faef308",
    "attribution_required": false,
    "fetch": {
     "method": "blender_convert",
@@ -904,13 +898,15 @@
      "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/modular_street_seating/modular_street_seating.bin"
     ],
     "script": "tools/assets/blender_validate.py",
-    "note": "bench assembled from the kit parts legs_single, legs_double, crossbar, seat, seat_back, arm_rest_01, arm_rest_02 at their authored positions (2.45 m); AO wired; LOD1 decimated",
+    "note": "bench assembled from the Poly Haven kit at the authored positions: seat, seat_back, back_support_l/r, suspended_support_01, crossbar, arm_rest_01/02 and legs_single; legs_single is instanced a second time (+2.32 m in x) so both armrests stand on the same leg part (the kit's 'legs_double' belongs to the backless bench). Instancing only — no new geometry; AO wired; LOD1 decimated",
     "args": [
      "--glb",
      "{in_dir}/00_modular_street_seating_1k.gltf",
      "--resolve-flat",
      "--keep",
-     "^(legs_single|legs_double|crossbar|seat|seat_back|arm_rest_01|arm_rest_02)$",
+     "^(legs_single|crossbar|seat|seat_back|arm_rest_01|arm_rest_02|back_support_l|back_support_r|suspended_support_01)$",
+     "--instance-part",
+     "legs_single=2.32,0,0",
      "--join-name",
      "grandstand_seat",
      "--origin",
@@ -925,7 +921,7 @@
    "extra": {
     "generated_by": "tools/assets/blender_validate.py",
     "of": "grandstand_seat",
-    "triangles": 2131,
+    "triangles": 3313,
     "hull_verts": null
    }
   },
@@ -967,7 +963,6 @@
      "--origin",
      "base",
      "--wire-ao",
-     "--lod1",
      "--save",
      "{out}"
     ]
@@ -1071,7 +1066,6 @@
      "--wire-ao",
      "--max-tris",
      "30000",
-     "--lod1",
      "--lod1-weld",
      "0.0005",
      "--save",
@@ -1175,7 +1169,6 @@
      "--origin",
      "base",
      "--wire-ao",
-     "--lod1",
      "--save",
      "{out}"
     ]
@@ -1280,7 +1273,6 @@
      "--origin",
      "base",
      "--wire-ao",
-     "--lod1",
      "--save",
      "{out}"
     ]
@@ -1391,7 +1383,6 @@
      "cone_traffic",
      "--origin",
      "base",
-     "--lod1",
      "--save",
      "{out}"
     ]
@@ -1503,7 +1494,6 @@
      "marshal_post",
      "--origin",
      "base",
-     "--lod1",
      "--save",
      "{out}"
     ]
@@ -1615,7 +1605,6 @@
      "sign_start",
      "--origin",
      "base",
-     "--lod1",
      "--save",
      "{out}"
     ]
@@ -1727,7 +1716,6 @@
      "grandstand_bleachers",
      "--origin",
      "base",
-     "--lod1",
      "--save",
      "{out}"
     ]

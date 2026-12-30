@@ -165,7 +165,6 @@
           "--origin",
           "base",
           "--wire-ao",
-          "--lod1",
           "--save",
           "{out}"
         ]
@@ -183,7 +182,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/barrier_chainlink.json",
-        "converted_at": "2026-12-30T02:14:14Z"
+        "converted_at": "2026-12-30T02:43:14Z"
       }
     },
     {
@@ -248,7 +247,7 @@
       "license": "CC0-1.0",
       "license_file": "licenses/PolyHaven-CC0.txt",
       "downloaded_at": "2026-12-30T01:14:55Z",
-      "sha256": "89be76405f89057b7919ea12657cba1a1c2d193614098afa1636bf6ac6d713d3",
+      "sha256": "d60fa1227c45c0057d69b11144beede072a31f06d696670d6db22dc97f018857",
       "attribution_required": false,
       "fetch": {
         "method": "blender_convert",
@@ -268,7 +267,6 @@
           "--origin",
           "base",
           "--wire-ao",
-          "--lod1",
           "--save",
           "{out}"
         ]
@@ -286,7 +284,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/barrier_concrete.json",
-        "converted_at": "2026-12-30T02:14:11Z"
+        "converted_at": "2026-12-30T02:43:10Z"
       }
     },
     {
@@ -364,7 +362,6 @@
           "--wire-ao",
           "--max-tris",
           "30000",
-          "--lod1",
           "--lod1-weld",
           "0.0005",
           "--save",
@@ -384,7 +381,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/boulder_01.json",
-        "converted_at": "2026-12-30T02:25:35Z"
+        "converted_at": "2026-12-30T02:43:33Z"
       }
     },
     {
@@ -443,7 +440,7 @@
       "source_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb",
       "license": "CC-BY-4.0",
       "license_file": "licenses/CC-BY-4.0.txt",
-      "downloaded_at": "2026-12-30T02:26:13Z",
+      "downloaded_at": "2026-12-30T02:44:06Z",
       "sha256": "afc9a0b57adc848517063e73a14d9c0d36c6e8bbff1326e6e51f51750f30e4ef",
       "attribution_required": true,
       "fetch": {
@@ -512,7 +509,7 @@
         "has_uv": true,
         "materials": 23,
         "validation": "docs/verification/asset_validation/car_concept.json",
-        "converted_at": "2026-12-30T02:26:13Z"
+        "converted_at": "2026-12-30T02:44:06Z"
       }
     },
     {
@@ -524,7 +521,7 @@
       "source_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb",
       "license": "CC-BY-4.0",
       "license_file": "licenses/CC-BY-4.0.txt",
-      "downloaded_at": "2026-12-30T02:26:13Z",
+      "downloaded_at": "2026-12-30T02:44:06Z",
       "sha256": "ba8963e254e49becee31b481a123419f1ed1c69af0710a881f9ca21f64cc233d",
       "attribution_required": true,
       "fetch": {
@@ -570,7 +567,7 @@
       "source_url": "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/coupe.glb",
       "license": "CC-BY-4.0",
       "license_file": "licenses/mvb78-3dcity-assets-CC-BY-4.0.txt",
-      "downloaded_at": "2026-12-30T01:53:13Z",
+      "downloaded_at": "2026-12-30T02:45:45Z",
       "sha256": "4a57b6a50aae19318d0a8bda900f9f56b62bf3a10bd5f2e92d4bab072dbadb71",
       "attribution_required": true,
       "fetch": {
@@ -631,7 +628,7 @@
         "has_uv": false,
         "materials": 10,
         "validation": "docs/verification/asset_validation/city_coupe.json",
-        "converted_at": "2026-12-30T01:53:13Z"
+        "converted_at": "2026-12-30T02:45:45Z"
       }
     },
     {
@@ -643,7 +640,7 @@
       "source_url": "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/coupe.glb",
       "license": "CC-BY-4.0",
       "license_file": "licenses/mvb78-3dcity-assets-CC-BY-4.0.txt",
-      "downloaded_at": "2026-12-30T01:53:13Z",
+      "downloaded_at": "2026-12-30T02:45:45Z",
       "sha256": "407af4a9a7fcaa0e6f751b97497a8cfa7297d8de096b1c443d8ba3f41fc7e92b",
       "attribution_required": true,
       "fetch": {
@@ -680,22 +677,22 @@
       "file": "assets/models/cars/city_hatchback_sports/city_hatchback_sports.glb",
       "name": "Sportlicher Kompaktwagen (hatchback-sports) — Michael van Bonn, 3dcity-assets",
       "author": "Michael van Bonn (3dcity.live)",
-      "source_url": "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/hatchback_sports.glb",
+      "source_url": "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/hatchback-sports.glb",
       "license": "CC-BY-4.0",
       "license_file": "licenses/mvb78-3dcity-assets-CC-BY-4.0.txt",
-      "downloaded_at": "2026-12-30T01:53:18Z",
+      "downloaded_at": "2026-12-30T02:45:53Z",
       "sha256": "49583d3284182d6a275d7a22fd641ceec44baa7c79ac0c9436c9c5f1bfe05280",
       "attribution_required": true,
       "fetch": {
         "method": "blender_convert",
         "input_urls": [
-          "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/hatchback_sports.glb"
+          "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/hatchback-sports.glb"
         ],
         "script": "tools/assets/blender_validate.py",
         "note": "rotated 90° so the car faces -Z (source length axis is +X with the lamps at +X); parts joined into 'Body'; flat-colour materials without textures or UVs; wheels are part of the body mesh (wheel_nodes null); convex hull of the body",
         "args": [
           "--glb",
-          "{in_dir}/00_hatchback_sports.glb",
+          "{in_dir}/00_hatchback-sports.glb",
           "--rotate-z",
           "90",
           "--origin",
@@ -744,7 +741,7 @@
         "has_uv": false,
         "materials": 10,
         "validation": "docs/verification/asset_validation/city_hatchback_sports.json",
-        "converted_at": "2026-12-30T01:53:18Z"
+        "converted_at": "2026-12-30T02:45:53Z"
       }
     },
     {
@@ -753,22 +750,22 @@
       "file": "assets/models/cars/city_hatchback_sports/city_hatchback_sports_hull.glb",
       "name": "Sportlicher Kompaktwagen (hatchback-sports) — Michael van Bonn, 3dcity-assets — convex collision hull",
       "author": "Michael van Bonn (3dcity.live)",
-      "source_url": "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/hatchback_sports.glb",
+      "source_url": "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/hatchback-sports.glb",
       "license": "CC-BY-4.0",
       "license_file": "licenses/mvb78-3dcity-assets-CC-BY-4.0.txt",
-      "downloaded_at": "2026-12-30T01:53:18Z",
+      "downloaded_at": "2026-12-30T02:45:53Z",
       "sha256": "6b37ba003ea6e52552a93633893861165dd8a72dd42f0cb30528d20150020fd9",
       "attribution_required": true,
       "fetch": {
         "method": "blender_convert",
         "input_urls": [
-          "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/hatchback_sports.glb"
+          "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/hatchback-sports.glb"
         ],
         "script": "tools/assets/blender_validate.py",
         "note": "rotated 90° so the car faces -Z (source length axis is +X with the lamps at +X); parts joined into 'Body'; flat-colour materials without textures or UVs; wheels are part of the body mesh (wheel_nodes null); convex hull of the body",
         "args": [
           "--glb",
-          "{in_dir}/00_hatchback_sports.glb",
+          "{in_dir}/00_hatchback-sports.glb",
           "--rotate-z",
           "90",
           "--origin",
@@ -793,22 +790,22 @@
       "file": "assets/models/cars/city_sedan_sports/city_sedan_sports.glb",
       "name": "Sportlimousine (sedan-sports) — Michael van Bonn, 3dcity-assets",
       "author": "Michael van Bonn (3dcity.live)",
-      "source_url": "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/sedan_sports.glb",
+      "source_url": "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/sedan-sports.glb",
       "license": "CC-BY-4.0",
       "license_file": "licenses/mvb78-3dcity-assets-CC-BY-4.0.txt",
-      "downloaded_at": "2026-12-30T01:53:09Z",
+      "downloaded_at": "2026-12-30T02:45:38Z",
       "sha256": "e8fb855129b73fcf80138cf322dd239ef269663a6b26da7b34cff7cdbc857f05",
       "attribution_required": true,
       "fetch": {
         "method": "blender_convert",
         "input_urls": [
-          "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/sedan_sports.glb"
+          "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/sedan-sports.glb"
         ],
         "script": "tools/assets/blender_validate.py",
         "note": "rotated 90° so the car faces -Z (source length axis is +X with the lamps at +X); parts joined into 'Body'; flat-colour materials without textures or UVs; wheels are part of the body mesh (wheel_nodes null); convex hull of the body",
         "args": [
           "--glb",
-          "{in_dir}/00_sedan_sports.glb",
+          "{in_dir}/00_sedan-sports.glb",
           "--rotate-z",
           "90",
           "--origin",
@@ -857,7 +854,7 @@
         "has_uv": false,
         "materials": 10,
         "validation": "docs/verification/asset_validation/city_sedan_sports.json",
-        "converted_at": "2026-12-30T01:53:09Z"
+        "converted_at": "2026-12-30T02:45:38Z"
       }
     },
     {
@@ -866,22 +863,22 @@
       "file": "assets/models/cars/city_sedan_sports/city_sedan_sports_hull.glb",
       "name": "Sportlimousine (sedan-sports) — Michael van Bonn, 3dcity-assets — convex collision hull",
       "author": "Michael van Bonn (3dcity.live)",
-      "source_url": "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/sedan_sports.glb",
+      "source_url": "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/sedan-sports.glb",
       "license": "CC-BY-4.0",
       "license_file": "licenses/mvb78-3dcity-assets-CC-BY-4.0.txt",
-      "downloaded_at": "2026-12-30T01:53:09Z",
+      "downloaded_at": "2026-12-30T02:45:38Z",
       "sha256": "7ba167c8b8cabe251c383a00dc2f4b16daff660d88b26213707263443499e4c9",
       "attribution_required": true,
       "fetch": {
         "method": "blender_convert",
         "input_urls": [
-          "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/sedan_sports.glb"
+          "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/sedan-sports.glb"
         ],
         "script": "tools/assets/blender_validate.py",
         "note": "rotated 90° so the car faces -Z (source length axis is +X with the lamps at +X); parts joined into 'Body'; flat-colour materials without textures or UVs; wheels are part of the body mesh (wheel_nodes null); convex hull of the body",
         "args": [
           "--glb",
-          "{in_dir}/00_sedan_sports.glb",
+          "{in_dir}/00_sedan-sports.glb",
           "--rotate-z",
           "90",
           "--origin",
@@ -909,8 +906,8 @@
       "source_url": "https://opengameart.org/sites/default/files/cone01.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/Calinou-TrafficCone-CC0.md",
-      "downloaded_at": "2026-12-30T02:25:48Z",
-      "sha256": "372a11e4424ce910d643a1a8d8efcdb256b06a3f7dbc753938c8c3b1450d3ec2",
+      "downloaded_at": "2026-12-30T02:43:44Z",
+      "sha256": "091ecddca429e4158d11f4f4a18a2fa8ea29c0cf9a7c447a7a819606853ea456",
       "attribution_required": false,
       "fetch": {
         "method": "blender_convert",
@@ -940,7 +937,6 @@
           "cone_traffic",
           "--origin",
           "base",
-          "--lod1",
           "--save",
           "{out}"
         ]
@@ -958,7 +954,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/cone_traffic.json",
-        "converted_at": "2026-12-30T02:25:48Z",
+        "converted_at": "2026-12-30T02:43:44Z",
         "lod1_note": "LOD0 has 320 < 2000 triangles; LOD1 is a copy of LOD0",
         "license_evidence": "OpenGameArt page https://opengameart.org/content/traffic-cone lists License(s): CC0 (author Calinou); cone01.zip bundles cone01/LICENSE.md (CC0 1.0) and README.md 'Copyright (c) 2015 Calinou, CC0 1.0 Universal'."
       }
@@ -972,7 +968,7 @@
       "source_url": "https://opengameart.org/sites/default/files/cone01.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/Calinou-TrafficCone-CC0.md",
-      "downloaded_at": "2026-12-30T02:25:48Z",
+      "downloaded_at": "2026-12-30T02:43:44Z",
       "sha256": "7079ef72031f40d494e995c46400a5ba994ec51a6b0b2b90652c30a7266232df",
       "attribution_required": false,
       "fetch": {
@@ -1053,7 +1049,6 @@
           "--origin",
           "base",
           "--wire-ao",
-          "--lod1",
           "--save",
           "{out}"
         ]
@@ -1071,7 +1066,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/electricity_pole.json",
-        "converted_at": "2026-12-30T02:25:41Z"
+        "converted_at": "2026-12-30T02:45:31Z"
       }
     },
     {
@@ -1352,7 +1347,6 @@
           "--origin",
           "base",
           "--wire-ao",
-          "--lod1",
           "--save",
           "{out}"
         ]
@@ -1370,7 +1364,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/flood_light.json",
-        "converted_at": "2026-12-30T02:25:28Z"
+        "converted_at": "2026-12-30T02:43:26Z"
       }
     },
     {
@@ -1502,7 +1496,7 @@
       "source_url": "https://opengameart.org/sites/default/files/racing_assets_v1_oga.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/eracoon-RacingAssets-CC0.txt",
-      "downloaded_at": "2026-12-30T01:53:22Z",
+      "downloaded_at": "2026-12-30T02:45:58Z",
       "sha256": "587e8f46d4e43af5fa0549d33cedad16063016cccdbd4528cbc2b33dc7dec1b3",
       "attribution_required": false,
       "fetch": {
@@ -1573,7 +1567,7 @@
         "has_uv": false,
         "materials": 8,
         "validation": "docs/verification/asset_validation/formula_red.json",
-        "converted_at": "2026-12-30T01:53:22Z"
+        "converted_at": "2026-12-30T02:45:58Z"
       }
     },
     {
@@ -1585,7 +1579,7 @@
       "source_url": "https://opengameart.org/sites/default/files/racing_assets_v1_oga.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/eracoon-RacingAssets-CC0.txt",
-      "downloaded_at": "2026-12-30T01:53:22Z",
+      "downloaded_at": "2026-12-30T02:45:58Z",
       "sha256": "171c2ab2a9bfe1ffef1263beed2304f7ad764795e53c4312b21770059ea2eda7",
       "attribution_required": false,
       "fetch": {
@@ -1818,7 +1812,7 @@
       "source_url": "https://opengameart.org/sites/default/files/bleachers.zip",
       "license": "CC-BY-SA-4.0",
       "license_file": "licenses/CC-BY-SA-4.0.txt",
-      "downloaded_at": "2026-12-30T02:25:59Z",
+      "downloaded_at": "2026-12-30T02:43:54Z",
       "sha256": "bb857bc8b8716e7e4cce2d446635b76ac4ea38b02dd826a7a61c15c0e6157719",
       "attribution_required": true,
       "fetch": {
@@ -1845,7 +1839,6 @@
           "grandstand_bleachers",
           "--origin",
           "base",
-          "--lod1",
           "--save",
           "{out}"
         ]
@@ -1863,7 +1856,7 @@
         "has_normal_map": false,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/grandstand_bleachers.json",
-        "converted_at": "2026-12-30T02:25:59Z",
+        "converted_at": "2026-12-30T02:43:54Z",
         "sharealike": "This GLB is a derivative of a CC-BY-SA 4.0 work and is distributed under the same licence (CC-BY-SA 4.0); it is a separate asset and is not covered by the repository's MIT licence.",
         "license_evidence": "OpenGameArt page https://opengameart.org/content/bleachers lists License(s): CC-BY-SA 4.0, CC-BY-SA 3.0, GPL 3.0, GPL 2.0 (author flavio); CC-BY-SA 4.0 chosen. No licence file inside bleachers.zip."
       }
@@ -1877,7 +1870,7 @@
       "source_url": "https://opengameart.org/sites/default/files/bleachers.zip",
       "license": "CC-BY-SA-4.0",
       "license_file": "licenses/CC-BY-SA-4.0.txt",
-      "downloaded_at": "2026-12-30T02:25:59Z",
+      "downloaded_at": "2026-12-30T02:43:54Z",
       "sha256": "ca3502c80dc126bc29ad360a225131509b9678bcc4d51c6fc5a325ee4472d6d1",
       "attribution_required": true,
       "fetch": {
@@ -1927,7 +1920,7 @@
       "license": "CC0-1.0",
       "license_file": "licenses/PolyHaven-CC0.txt",
       "downloaded_at": "2026-12-30T01:27:00Z",
-      "sha256": "2551fe10faf474705ff3b6d135e245438a334ec5db96eb062db530006776da47",
+      "sha256": "ffd2ea8603e5b9ed7993b59773f1af20fee47af701bb6c53d825f9e1c3e2e3b7",
       "attribution_required": false,
       "fetch": {
         "method": "blender_convert",
@@ -1948,19 +1941,20 @@
           "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/modular_street_seating/modular_street_seating.bin"
         ],
         "script": "tools/assets/blender_validate.py",
-        "note": "bench assembled from the kit parts legs_single, legs_double, crossbar, seat, seat_back, arm_rest_01, arm_rest_02 at their authored positions (2.45 m); AO wired; LOD1 decimated",
+        "note": "bench assembled from the Poly Haven kit at the authored positions: seat, seat_back, back_support_l/r, suspended_support_01, crossbar, arm_rest_01/02 and legs_single; legs_single is instanced a second time (+2.32 m in x) so both armrests stand on the same leg part (the kit's 'legs_double' belongs to the backless bench). Instancing only — no new geometry; AO wired; LOD1 decimated",
         "args": [
           "--glb",
           "{in_dir}/00_modular_street_seating_1k.gltf",
           "--resolve-flat",
           "--keep",
-          "^(legs_single|legs_double|crossbar|seat|seat_back|arm_rest_01|arm_rest_02)$",
+          "^(legs_single|crossbar|seat|seat_back|arm_rest_01|arm_rest_02|back_support_l|back_support_r|suspended_support_01)$",
+          "--instance-part",
+          "legs_single=2.32,0,0",
           "--join-name",
           "grandstand_seat",
           "--origin",
           "base",
           "--wire-ao",
-          "--lod1",
           "--save",
           "{out}"
         ]
@@ -1968,17 +1962,17 @@
       "extra": {
         "category": "seat",
         "lod1_file": "assets/models/props/grandstand_seat/grandstand_seat_lod1.glb",
-        "triangles_lod0": 7488,
-        "triangles_lod1": 2131,
+        "triangles_lod0": 11646,
+        "triangles_lod1": 3313,
         "footprint_m": [
           2.452,
-          0.66
+          0.67
         ],
-        "height_m": 0.862,
+        "height_m": 0.867,
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/grandstand_seat.json",
-        "converted_at": "2026-12-30T02:25:24Z"
+        "converted_at": "2026-12-30T02:43:23Z"
       }
     },
     {
@@ -1991,7 +1985,7 @@
       "license": "CC0-1.0",
       "license_file": "licenses/PolyHaven-CC0.txt",
       "downloaded_at": "2026-12-30T01:27:00Z",
-      "sha256": "44c09a8882aad796b01362cda1e93ddc96d52db1e7a1caa1e01850bb8662d9bf",
+      "sha256": "6577487dd55535fd00b5623c8ea28e0665a401d82e1f6cac62ddc12a6faef308",
       "attribution_required": false,
       "fetch": {
         "method": "blender_convert",
@@ -2012,13 +2006,15 @@
           "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/modular_street_seating/modular_street_seating.bin"
         ],
         "script": "tools/assets/blender_validate.py",
-        "note": "bench assembled from the kit parts legs_single, legs_double, crossbar, seat, seat_back, arm_rest_01, arm_rest_02 at their authored positions (2.45 m); AO wired; LOD1 decimated",
+        "note": "bench assembled from the Poly Haven kit at the authored positions: seat, seat_back, back_support_l/r, suspended_support_01, crossbar, arm_rest_01/02 and legs_single; legs_single is instanced a second time (+2.32 m in x) so both armrests stand on the same leg part (the kit's 'legs_double' belongs to the backless bench). Instancing only — no new geometry; AO wired; LOD1 decimated",
         "args": [
           "--glb",
           "{in_dir}/00_modular_street_seating_1k.gltf",
           "--resolve-flat",
           "--keep",
-          "^(legs_single|legs_double|crossbar|seat|seat_back|arm_rest_01|arm_rest_02)$",
+          "^(legs_single|crossbar|seat|seat_back|arm_rest_01|arm_rest_02|back_support_l|back_support_r|suspended_support_01)$",
+          "--instance-part",
+          "legs_single=2.32,0,0",
           "--join-name",
           "grandstand_seat",
           "--origin",
@@ -2033,7 +2029,7 @@
       "extra": {
         "generated_by": "tools/assets/blender_validate.py",
         "of": "grandstand_seat",
-        "triangles": 2131,
+        "triangles": 3313,
         "hull_verts": null
       }
     },
@@ -2071,7 +2067,6 @@
           "--origin",
           "base",
           "--wire-ao",
-          "--lod1",
           "--save",
           "{out}"
         ]
@@ -2089,7 +2084,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/grass_medium_01.json",
-        "converted_at": "2026-12-30T02:25:37Z"
+        "converted_at": "2026-12-30T02:43:36Z"
       }
     },
     {
@@ -2455,7 +2450,7 @@
       "source_url": "https://opengameart.org/sites/default/files/Racing%20Kit%20%281.2%29.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/Kenney-RacingKit-CC0.txt",
-      "downloaded_at": "2026-12-30T02:25:51Z",
+      "downloaded_at": "2026-12-30T02:43:46Z",
       "sha256": "02b68ce63b3bfc21fa38b83c14dbf1e29c6237a8cdd14f9c0a9d780938ada96d",
       "attribution_required": false,
       "fetch": {
@@ -2482,7 +2477,6 @@
           "marshal_post",
           "--origin",
           "base",
-          "--lod1",
           "--save",
           "{out}"
         ]
@@ -2500,7 +2494,7 @@
         "has_normal_map": false,
         "has_orm": false,
         "validation": "docs/verification/asset_validation/marshal_post.json",
-        "converted_at": "2026-12-30T02:25:51Z",
+        "converted_at": "2026-12-30T02:43:46Z",
         "lod1_note": "LOD0 has 30 < 2000 triangles; LOD1 is a copy of LOD0",
         "cohesion_note": "low-poly fallback",
         "license_evidence": "OpenGameArt page https://opengameart.org/content/racing-kit lists License(s): CC0 (author Kenney); Racing Kit (1.2).zip bundles Kenney's own License.txt (CC0), stored as licenses/Kenney-RacingKit-CC0.txt."
@@ -2515,7 +2509,7 @@
       "source_url": "https://opengameart.org/sites/default/files/Racing%20Kit%20%281.2%29.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/Kenney-RacingKit-CC0.txt",
-      "downloaded_at": "2026-12-30T02:25:51Z",
+      "downloaded_at": "2026-12-30T02:43:46Z",
       "sha256": "df1b6ee7106f7ceb37ebe695268d3d7ea578ac9049e7e6e74fb9b1f809b8f69e",
       "attribution_required": false,
       "fetch": {
@@ -2852,7 +2846,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_hatchback_ametista.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T02:26:55Z",
+      "downloaded_at": "2026-12-30T02:44:32Z",
       "sha256": "0441f10039555a2b7bbf93f1f39d17e3652d12ce04da6444a8a8c4a361393667",
       "attribution_required": false,
       "fetch": {
@@ -2935,7 +2929,7 @@
         "has_uv": true,
         "materials": 13,
         "validation": "docs/verification/asset_validation/rally_ametista.json",
-        "converted_at": "2026-12-30T02:26:55Z"
+        "converted_at": "2026-12-30T02:44:32Z"
       }
     },
     {
@@ -2947,7 +2941,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_hatchback_ametista.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T02:26:55Z",
+      "downloaded_at": "2026-12-30T02:44:32Z",
       "sha256": "7f0e4964eb43f67ba74bc7a81e566166622d75b8742caabf2878b5510bc9264a",
       "attribution_required": false,
       "fetch": {
@@ -2993,7 +2987,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_wagon_bonanca.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T02:26:45Z",
+      "downloaded_at": "2026-12-30T02:44:25Z",
       "sha256": "ae61f45493ead426b8e12224d7cc8918aacdbeb41cdcd130408faa1a2f14c05c",
       "attribution_required": false,
       "fetch": {
@@ -3076,7 +3070,7 @@
         "has_uv": true,
         "materials": 11,
         "validation": "docs/verification/asset_validation/rally_bonanca.json",
-        "converted_at": "2026-12-30T02:26:45Z"
+        "converted_at": "2026-12-30T02:44:25Z"
       }
     },
     {
@@ -3088,7 +3082,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_wagon_bonanca.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T02:26:45Z",
+      "downloaded_at": "2026-12-30T02:44:25Z",
       "sha256": "dd30f334b7d93f0e0a90282e8796cb35caf197d65e779ce649e5e9ec9dfbfe97",
       "attribution_required": false,
       "fetch": {
@@ -3134,7 +3128,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_pickup_jararaca.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T02:26:50Z",
+      "downloaded_at": "2026-12-30T02:44:28Z",
       "sha256": "e9028adb03472940ae0efa71ea054b08f7959b0eb7b4f51bcf486014708e356a",
       "attribution_required": false,
       "fetch": {
@@ -3223,7 +3217,7 @@
         "has_uv": true,
         "materials": 13,
         "validation": "docs/verification/asset_validation/rally_jararaca.json",
-        "converted_at": "2026-12-30T02:26:50Z"
+        "converted_at": "2026-12-30T02:44:28Z"
       }
     },
     {
@@ -3235,7 +3229,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_pickup_jararaca.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T02:26:50Z",
+      "downloaded_at": "2026-12-30T02:44:28Z",
       "sha256": "46a85180483c3d3ea110b178116a0e7fc21b681e79352a02d1d505d281e52596",
       "attribution_required": false,
       "fetch": {
@@ -3281,7 +3275,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_coupe_redemoinho.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T02:26:40Z",
+      "downloaded_at": "2026-12-30T02:44:21Z",
       "sha256": "cd8d4f68670b1e32a9a2b5c7ac47da566240bb99711037b492c5d7a50148e692",
       "attribution_required": false,
       "fetch": {
@@ -3364,7 +3358,7 @@
         "has_uv": true,
         "materials": 13,
         "validation": "docs/verification/asset_validation/rally_redemoinho.json",
-        "converted_at": "2026-12-30T02:26:40Z"
+        "converted_at": "2026-12-30T02:44:21Z"
       }
     },
     {
@@ -3376,7 +3370,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_coupe_redemoinho.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T02:26:40Z",
+      "downloaded_at": "2026-12-30T02:44:21Z",
       "sha256": "012deb8495458e3cdd47b7d852df6913349249cef67132740ff3e56e68f4e7ad",
       "attribution_required": false,
       "fetch": {
@@ -3422,7 +3416,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_suv_sertao.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T02:27:00Z",
+      "downloaded_at": "2026-12-30T02:44:36Z",
       "sha256": "eb7e11b63fbb5d228d7369c4dabceb462644f9f9b19ccef7a3be297f3a86a96f",
       "attribution_required": false,
       "fetch": {
@@ -3511,7 +3505,7 @@
         "has_uv": true,
         "materials": 13,
         "validation": "docs/verification/asset_validation/rally_sertao.json",
-        "converted_at": "2026-12-30T02:27:00Z"
+        "converted_at": "2026-12-30T02:44:36Z"
       }
     },
     {
@@ -3523,7 +3517,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_suv_sertao.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T02:27:00Z",
+      "downloaded_at": "2026-12-30T02:44:36Z",
       "sha256": "f3481ef755de0821267ee918655c7d04579ec381a685b7c217d7dcb3c031ab6e",
       "attribution_required": false,
       "fetch": {
@@ -3569,7 +3563,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_hatchback_tufao.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T02:26:35Z",
+      "downloaded_at": "2026-12-30T02:44:17Z",
       "sha256": "ae221feafb98db95a7218d7e7ee92963cdeaa768190fc76aed46bc9d3ab3b786",
       "attribution_required": false,
       "fetch": {
@@ -3652,7 +3646,7 @@
         "has_uv": true,
         "materials": 13,
         "validation": "docs/verification/asset_validation/rally_tufao.json",
-        "converted_at": "2026-12-30T02:26:35Z"
+        "converted_at": "2026-12-30T02:44:17Z"
       }
     },
     {
@@ -3664,7 +3658,7 @@
       "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_hatchback_tufao.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/kayquer-RallyCars-CC0.txt",
-      "downloaded_at": "2026-12-30T02:26:35Z",
+      "downloaded_at": "2026-12-30T02:44:17Z",
       "sha256": "eb409879fc37af05001c750e7b555d0e0174563a38eef2e412203010f9a0fbd4",
       "attribution_required": false,
       "fetch": {
@@ -3710,7 +3704,7 @@
       "source_url": "https://opengameart.org/sites/default/files/billboard3d_v1.1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
-      "downloaded_at": "2026-12-30T02:25:54Z",
+      "downloaded_at": "2026-12-30T02:43:49Z",
       "sha256": "48f71940e9e4d706da680ec699e2a455d522eb19aa3de9651025c8d592a9a1d0",
       "attribution_required": false,
       "fetch": {
@@ -3740,7 +3734,6 @@
           "sign_start",
           "--origin",
           "base",
-          "--lod1",
           "--save",
           "{out}"
         ]
@@ -3758,7 +3751,7 @@
         "has_normal_map": false,
         "has_orm": false,
         "validation": "docs/verification/asset_validation/sign_start.json",
-        "converted_at": "2026-12-30T02:25:54Z",
+        "converted_at": "2026-12-30T02:43:49Z",
         "lod1_note": "LOD0 has 500 < 2000 triangles; LOD1 is a copy of LOD0",
         "cohesion_note": "low-poly fallback",
         "license_evidence": "OpenGameArt page https://opengameart.org/content/billboard-3d lists License(s): CC0 (author GGBotNet). No licence file inside billboard3d_v1.1.zip."
@@ -3773,7 +3766,7 @@
       "source_url": "https://opengameart.org/sites/default/files/billboard3d_v1.1.zip",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
-      "downloaded_at": "2026-12-30T02:25:54Z",
+      "downloaded_at": "2026-12-30T02:43:49Z",
       "sha256": "380e0826d6acff2138fbc0a38cc9376f4b9b70e094ab97cd2ecc3df1c60e1f33",
       "attribution_required": false,
       "fetch": {
@@ -5576,7 +5569,6 @@
           "--origin",
           "base",
           "--wire-ao",
-          "--lod1",
           "--lod1-weld",
           "0.0005",
           "--save",
@@ -5596,7 +5588,7 @@
         "has_normal_map": true,
         "has_orm": true,
         "validation": "docs/verification/asset_validation/tire_stack.json",
-        "converted_at": "2026-12-30T02:14:21Z"
+        "converted_at": "2026-12-30T02:43:18Z"
       }
     },
     {
@@ -5896,8 +5888,8 @@
       "source_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
-      "downloaded_at": "2026-12-30T02:26:28Z",
-      "sha256": "acc367e8db16f46ecd878bfa6d7c235ff8bf6021005dfd41bc980fecd1f01e02",
+      "downloaded_at": "2026-12-30T02:44:13Z",
+      "sha256": "0af303af752f7e2ae9409375f0461b4869e434c890f3e560e3bd73bf4200c35d",
       "attribution_required": false,
       "fetch": {
         "method": "blender_convert",
@@ -5960,7 +5952,7 @@
         "has_uv": true,
         "materials": 2,
         "validation": "docs/verification/asset_validation/toy_car.json",
-        "converted_at": "2026-12-30T02:26:28Z"
+        "converted_at": "2026-12-30T02:44:13Z"
       }
     },
     {
@@ -5972,7 +5964,7 @@
       "source_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb",
       "license": "CC0-1.0",
       "license_file": "licenses/CC0-1.0.txt",
-      "downloaded_at": "2026-12-30T02:26:28Z",
+      "downloaded_at": "2026-12-30T02:44:13Z",
       "sha256": "a9d5055e50c620568b5b1c6bc556366ac1460a7cdb57e23b0c13f2097efe0a54",
       "attribution_required": false,
       "fetch": {
@@ -6053,7 +6045,6 @@
           "--origin",
           "base",
           "--wire-ao",
-          "--lod1",
           "--save",
           "{out}"
         ]
@@ -6176,7 +6167,6 @@
           "--origin",
           "base",
           "--wire-ao",
-          "--lod1",
           "--save",
           "{out}"
         ]
@@ -6296,7 +6286,6 @@
           "--origin",
           "base",
           "--wire-ao",
-          "--lod1",
           "--save",
           "{out}"
         ]
@@ -6419,7 +6408,6 @@
           "--origin",
           "base",
           "--wire-ao",
-          "--lod1",
           "--save",
           "{out}"
         ]

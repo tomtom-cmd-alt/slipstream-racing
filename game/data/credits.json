@@ -1,0 +1,1665 @@
+{
+ "title": "Slipstream — Credits",
+ "ai_disclosure": "All code, shaders, tooling and documentation were written by AI. None of the assets were: every model, texture, sound, music track, font and track dataset was created by the humans credited below.",
+ "track_data": {
+  "text": "Circuit geometry © OpenStreetMap contributors, ODbL 1.0 — openstreetmap.org/copyright",
+  "url": "https://www.openstreetmap.org/copyright"
+ },
+ "authors": [
+  {
+   "name": "Amal Kumar",
+   "assets": [
+    {
+     "name": "Concrete Road Barrier 02 (Poly Haven)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/concrete_road_barrier_02/concrete_road_barrier_02_1k.gltf"
+    },
+    {
+     "name": "Concrete Road Barrier 02 (Poly Haven) — LOD1",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/concrete_road_barrier_02/concrete_road_barrier_02_1k.gltf"
+    }
+   ]
+  },
+  {
+   "name": "audible-edge (freesound)",
+   "assets": [
+    {
+     "name": "Chrysler LHS tire squeal 01 (04-25-2009).wav",
+     "type": "audio",
+     "license": "CC0-1.0",
+     "source_url": "https://freesound.org/people/audible-edge/sounds/71736/"
+    }
+   ]
+  },
+  {
+   "name": "BMacZero (OpenGameArt)",
+   "assets": [
+    {
+     "name": "Metal Impact Sounds (thud2.wav)",
+     "type": "audio",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/content/metal-impact-sounds"
+    }
+   ]
+  },
+  {
+   "name": "bsumusictech (freesound)",
+   "assets": [
+    {
+     "name": "rumble strip exit 41.wav",
+     "type": "audio",
+     "license": "CC0-1.0",
+     "source_url": "https://freesound.org/people/bsumusictech/sounds/62652/"
+    }
+   ]
+  },
+  {
+   "name": "Calinou",
+   "assets": [
+    {
+     "name": "Traffic Cone (Calinou, OpenGameArt)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/cone01.zip"
+    },
+    {
+     "name": "Traffic Cone (Calinou, OpenGameArt) — LOD1",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/cone01.zip"
+    }
+   ]
+  },
+  {
+   "name": "Dario Barresi",
+   "assets": [
+    {
+     "name": "Gravelly Sand — albedo.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravelly_sand/gravelly_sand_diff_1k.jpg"
+    },
+    {
+     "name": "Gravelly Sand — height.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravelly_sand/gravelly_sand_disp_1k.jpg"
+    },
+    {
+     "name": "Gravelly Sand — normal.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravelly_sand/gravelly_sand_nor_gl_1k.jpg"
+    },
+    {
+     "name": "Gravelly Sand — ORM (AO/Roughness/Metal packed)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravelly_sand/gravelly_sand_rough_1k.jpg"
+    },
+    {
+     "name": "Gravelly Sand — AO (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravelly_sand/gravelly_sand_ao_1k.jpg"
+    },
+    {
+     "name": "Gravelly Sand — Diffuse (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravelly_sand/gravelly_sand_diff_1k.jpg"
+    },
+    {
+     "name": "Gravelly Sand — Displacement (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravelly_sand/gravelly_sand_disp_1k.jpg"
+    },
+    {
+     "name": "Gravelly Sand — nor_gl (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravelly_sand/gravelly_sand_nor_gl_1k.jpg"
+    },
+    {
+     "name": "Gravelly Sand — Rough (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravelly_sand/gravelly_sand_rough_1k.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Dario Barresi, Charlotte Baglioni",
+   "assets": [
+    {
+     "name": "Gravel Concrete — albedo.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_concrete/gravel_concrete_diff_1k.jpg"
+    },
+    {
+     "name": "Gravel Concrete — height.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_concrete/gravel_concrete_disp_1k.jpg"
+    },
+    {
+     "name": "Gravel Concrete — normal.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_concrete/gravel_concrete_nor_gl_1k.jpg"
+    },
+    {
+     "name": "Gravel Concrete — ORM (AO/Roughness/Metal packed)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_concrete/gravel_concrete_rough_1k.jpg"
+    },
+    {
+     "name": "Gravel Concrete — AO (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_concrete/gravel_concrete_ao_1k.jpg"
+    },
+    {
+     "name": "Gravel Concrete — Diffuse (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_concrete/gravel_concrete_diff_1k.jpg"
+    },
+    {
+     "name": "Gravel Concrete — Displacement (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_concrete/gravel_concrete_disp_1k.jpg"
+    },
+    {
+     "name": "Gravel Concrete — nor_gl (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_concrete/gravel_concrete_nor_gl_1k.jpg"
+    },
+    {
+     "name": "Gravel Concrete — Rough (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_concrete/gravel_concrete_rough_1k.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Dario Barresi, Rico Cilliers, Charlotte Baglioni",
+   "assets": [
+    {
+     "name": "Concrete Wall 007 — albedo.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_007/concrete_wall_007_diff_1k.jpg"
+    },
+    {
+     "name": "Concrete Wall 007 — height.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_007/concrete_wall_007_disp_1k.jpg"
+    },
+    {
+     "name": "Concrete Wall 007 — normal.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_007/concrete_wall_007_nor_gl_1k.jpg"
+    },
+    {
+     "name": "Concrete Wall 007 — ORM (AO/Roughness/Metal packed)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_007/concrete_wall_007_rough_1k.jpg"
+    },
+    {
+     "name": "Concrete Wall 007 — AO (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_007/concrete_wall_007_ao_1k.jpg"
+    },
+    {
+     "name": "Concrete Wall 007 — Diffuse (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_007/concrete_wall_007_diff_1k.jpg"
+    },
+    {
+     "name": "Concrete Wall 007 — Displacement (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_007/concrete_wall_007_disp_1k.jpg"
+    },
+    {
+     "name": "Concrete Wall 007 — nor_gl (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_007/concrete_wall_007_nor_gl_1k.jpg"
+    },
+    {
+     "name": "Concrete Wall 007 — Rough (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_007/concrete_wall_007_rough_1k.jpg"
+    }
+   ]
+  },
+  {
+   "name": "davididev",
+   "assets": [
+    {
+     "name": "Confetti Particle spritesheet — single paper piece (cropped from the sheet, tinted per particle in-engine)",
+     "type": "texture",
+     "license": "CC-BY-3.0",
+     "source_url": "https://opengameart.org/content/confetti-particle"
+    }
+   ]
+  },
+  {
+   "name": "deleted_user_7146007 (freesound)",
+   "assets": [
+    {
+     "name": "Large Crowd Ambience",
+     "type": "audio",
+     "license": "CC0-1.0",
+     "source_url": "https://freesound.org/people/deleted_user_7146007/sounds/383768/"
+    }
+   ]
+  },
+  {
+   "name": "Dimitrios Savva",
+   "assets": [
+    {
+     "name": "Asphalt Pit Lane — albedo.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_pit_lane/asphalt_pit_lane_diff_1k.jpg"
+    },
+    {
+     "name": "Asphalt Pit Lane — height.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_pit_lane/asphalt_pit_lane_disp_1k.jpg"
+    },
+    {
+     "name": "Asphalt Pit Lane — normal.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_pit_lane/asphalt_pit_lane_nor_gl_1k.jpg"
+    },
+    {
+     "name": "Asphalt Pit Lane — ORM (AO/Roughness/Metal packed)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_pit_lane/asphalt_pit_lane_rough_1k.jpg"
+    },
+    {
+     "name": "Asphalt Pit Lane — AO (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_pit_lane/asphalt_pit_lane_ao_1k.jpg"
+    },
+    {
+     "name": "Asphalt Pit Lane — Diffuse (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_pit_lane/asphalt_pit_lane_diff_1k.jpg"
+    },
+    {
+     "name": "Asphalt Pit Lane — Displacement (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_pit_lane/asphalt_pit_lane_disp_1k.jpg"
+    },
+    {
+     "name": "Asphalt Pit Lane — nor_gl (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_pit_lane/asphalt_pit_lane_nor_gl_1k.jpg"
+    },
+    {
+     "name": "Asphalt Pit Lane — Rough (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_pit_lane/asphalt_pit_lane_rough_1k.jpg"
+    }
+   ]
+  },
+  {
+   "name": "domasx2 (OpenGameArt)",
+   "assets": [
+    {
+     "name": "racing car engine sound loops (loop_5.wav)",
+     "type": "audio",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/content/racing-car-engine-sound-loops"
+    }
+   ]
+  },
+  {
+   "name": "eracoon (racoon-media.nl)",
+   "assets": [
+    {
+     "name": "Formula Car, red (eracoon Racing Assets v1)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/racing_assets_v1_oga.zip"
+    },
+    {
+     "name": "Formula Car, red (eracoon Racing Assets v1) — convex collision hull",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/racing_assets_v1_oga.zip"
+    }
+   ]
+  },
+  {
+   "name": "Eric Chadwick / Darmstadt Graphics Group GmbH (© 2024, CC-BY-4.0); started from a public-domain model by Unity Fan",
+   "assets": [
+    {
+     "name": "Khronos Car Concept (Eric Chadwick, DGG)",
+     "type": "model",
+     "license": "CC-BY-4.0",
+     "source_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb"
+    },
+    {
+     "name": "Khronos Car Concept (Eric Chadwick, DGG) — convex collision hull",
+     "type": "model",
+     "license": "CC-BY-4.0",
+     "source_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/CarConcept/glTF-Binary/CarConcept.glb"
+    }
+   ]
+  },
+  {
+   "name": "flavio",
+   "assets": [
+    {
+     "name": "Bleachers (flavio, OpenGameArt)",
+     "type": "model",
+     "license": "CC-BY-SA-4.0",
+     "source_url": "https://opengameart.org/sites/default/files/bleachers.zip"
+    },
+    {
+     "name": "Bleachers (flavio, OpenGameArt) — LOD1",
+     "type": "model",
+     "license": "CC-BY-SA-4.0",
+     "source_url": "https://opengameart.org/sites/default/files/bleachers.zip"
+    }
+   ]
+  },
+  {
+   "name": "GGBotNet",
+   "assets": [
+    {
+     "name": "Billboard 3D (GGBotNet, OpenGameArt)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/billboard3d_v1.1.zip"
+    },
+    {
+     "name": "Billboard 3D (GGBotNet, OpenGameArt) — LOD1",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/billboard3d_v1.1.zip"
+    }
+   ]
+  },
+  {
+   "name": "Greg Zaal",
+   "assets": [
+    {
+     "name": "Kloofendal Overcast (Pure Sky) — Poly Haven HDRI 1k",
+     "type": "hdri",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_overcast_puresky_1k.hdr"
+    }
+   ]
+  },
+  {
+   "name": "Greg Zaal, Jarod Guest",
+   "assets": [
+    {
+     "name": "Kloofendal 48d Partly Cloudy (Pure Sky) — Poly Haven HDRI 1k",
+     "type": "hdri",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloofendal_48d_partly_cloudy_puresky_1k.hdr"
+    },
+    {
+     "name": "Kloppenheim 06 (Pure Sky) — Poly Haven HDRI 1k",
+     "type": "hdri",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloppenheim_06_puresky_1k.hdr"
+    },
+    {
+     "name": "Kloppenheim 02 (Pure Sky) — Poly Haven HDRI 1k",
+     "type": "hdri",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/kloppenheim_02_puresky_1k.hdr"
+    }
+   ]
+  },
+  {
+   "name": "Guido Odendahl (initial car model); Eric Chadwick (extensions and scene composition)",
+   "assets": [
+    {
+     "name": "Khronos Toy Car (Guido Odendahl, Eric Chadwick)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb"
+    },
+    {
+     "name": "Khronos Toy Car (Guido Odendahl, Eric Chadwick) — convex collision hull",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/ToyCar/glTF-Binary/ToyCar.glb"
+    }
+   ]
+  },
+  {
+   "name": "Halleck (freesound)",
+   "assets": [
+    {
+     "name": "metal hits medium 1.wav",
+     "type": "audio",
+     "license": "CC-BY-4.0",
+     "source_url": "https://freesound.org/people/Halleck/sounds/121665/"
+    },
+    {
+     "name": "big metal side impact 1.wav",
+     "type": "audio",
+     "license": "CC-BY-4.0",
+     "source_url": "https://freesound.org/people/Halleck/sounds/121621/"
+    }
+   ]
+  },
+  {
+   "name": "InspectorJ (original recording); looped by AntumDeluge (OpenGameArt)",
+   "assets": [
+    {
+     "name": "Wind Loop",
+     "type": "audio",
+     "license": "CC-BY-3.0",
+     "source_url": "https://opengameart.org/content/wind-loop"
+    }
+   ]
+  },
+  {
+   "name": "Iridiuss (freesound)",
+   "assets": [
+    {
+     "name": "Car engine idle",
+     "type": "audio",
+     "license": "CC0-1.0",
+     "source_url": "https://freesound.org/people/Iridiuss/sounds/349170/"
+    }
+   ]
+  },
+  {
+   "name": "James Ray Cock",
+   "assets": [
+    {
+     "name": "Modular Electricity Poles — preset 01 (Poly Haven)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_electricity_poles/modular_electricity_poles_1k.gltf"
+    },
+    {
+     "name": "Modular Electricity Poles — preset 01 (Poly Haven) — LOD1",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_electricity_poles/modular_electricity_poles_1k.gltf"
+    },
+    {
+     "name": "Flood Lights — standing double A (Poly Haven)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/flood_lights/flood_lights_1k.gltf"
+    },
+    {
+     "name": "Flood Lights — standing double A (Poly Haven) — LOD1",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/flood_lights/flood_lights_1k.gltf"
+    }
+   ]
+  },
+  {
+   "name": "James Ray Cock, Amal Kumar (Fence Wire Material)",
+   "assets": [
+    {
+     "name": "Modular Chainlink Fence — double panel (Poly Haven)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_chainlink_fence/modular_chainlink_fence_1k.gltf"
+    },
+    {
+     "name": "Modular Chainlink Fence — double panel (Poly Haven) — LOD1",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_chainlink_fence/modular_chainlink_fence_1k.gltf"
+    }
+   ]
+  },
+  {
+   "name": "Jeremy Tribby / The Barlow Project Authors",
+   "assets": [
+    {
+     "name": "Barlow Regular",
+     "type": "font",
+     "license": "OFL-1.1",
+     "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/barlow/Barlow-Regular.ttf"
+    },
+    {
+     "name": "Barlow Bold",
+     "type": "font",
+     "license": "OFL-1.1",
+     "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/barlow/Barlow-Bold.ttf"
+    },
+    {
+     "name": "Barlow Condensed SemiBold",
+     "type": "font",
+     "license": "OFL-1.1",
+     "source_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/barlowcondensed/BarlowCondensed-SemiBold.ttf"
+    }
+   ]
+  },
+  {
+   "name": "Kayque Rotondo (kayquer)",
+   "assets": [
+    {
+     "name": "Ametista 16 (2009 hatchback) — Kayque Rotondo, Rally Cars Low Poly 3D Models",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_hatchback_ametista.glb"
+    },
+    {
+     "name": "Ametista 16 (2009 hatchback) — Kayque Rotondo, Rally Cars Low Poly 3D Models — convex collision hull",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_hatchback_ametista.glb"
+    },
+    {
+     "name": "Bonança (2000 wagon) — Kayque Rotondo, Rally Cars Low Poly 3D Models",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_wagon_bonanca.glb"
+    },
+    {
+     "name": "Bonança (2000 wagon) — Kayque Rotondo, Rally Cars Low Poly 3D Models — convex collision hull",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_wagon_bonanca.glb"
+    },
+    {
+     "name": "Jararaca 30 (1995 cross-country pickup) — Kayque Rotondo, Rally Cars Low Poly 3D Models",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_pickup_jararaca.glb"
+    },
+    {
+     "name": "Jararaca 30 (1995 cross-country pickup) — Kayque Rotondo, Rally Cars Low Poly 3D Models — convex collision hull",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_pickup_jararaca.glb"
+    },
+    {
+     "name": "Redemoinho 22 (1994 coupe) — Kayque Rotondo, Rally Cars Low Poly 3D Models",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_coupe_redemoinho.glb"
+    },
+    {
+     "name": "Redemoinho 22 (1994 coupe) — Kayque Rotondo, Rally Cars Low Poly 3D Models — convex collision hull",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_coupe_redemoinho.glb"
+    },
+    {
+     "name": "Sertão (1982 cross-country SUV) — Kayque Rotondo, Rally Cars Low Poly 3D Models",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_suv_sertao.glb"
+    },
+    {
+     "name": "Sertão (1982 cross-country SUV) — Kayque Rotondo, Rally Cars Low Poly 3D Models — convex collision hull",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_suv_sertao.glb"
+    },
+    {
+     "name": "Tufão (1986 hatchback) — Kayque Rotondo, Rally Cars Low Poly 3D Models",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_hatchback_tufao.glb"
+    },
+    {
+     "name": "Tufão (1986 hatchback) — Kayque Rotondo, Rally Cars Low Poly 3D Models — convex collision hull",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://raw.githubusercontent.com/kayquer/rally-cars-low-poly-3d-models/main/models/rally_hatchback_tufao.glb"
+    }
+   ]
+  },
+  {
+   "name": "Keith333",
+   "assets": [
+    {
+     "name": "Spark particles set — Spark1 (impact sparks, additive blend)",
+     "type": "texture",
+     "license": "CC-BY-3.0",
+     "source_url": "https://opengameart.org/sites/default/files/Spark1_I.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Kenney",
+   "assets": [
+    {
+     "name": "Checkered Flag on Pole (Kenney Racing Kit)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/Racing%20Kit%20%281.2%29.zip"
+    },
+    {
+     "name": "Checkered Flag on Pole (Kenney Racing Kit) — LOD1",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/Racing%20Kit%20%281.2%29.zip"
+    }
+   ]
+  },
+  {
+   "name": "Kenney (OpenGameArt)",
+   "assets": [
+    {
+     "name": "Interface Sounds (back_001.ogg)",
+     "type": "audio",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip"
+    },
+    {
+     "name": "Interface Sounds (click_001.ogg)",
+     "type": "audio",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip"
+    },
+    {
+     "name": "Interface Sounds (confirmation_002.ogg)",
+     "type": "audio",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip"
+    },
+    {
+     "name": "85 Short music jingles (jingles_STEEL06.ogg)",
+     "type": "audio",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/jingleSounds_Kenney.zip"
+    },
+    {
+     "name": "Interface Sounds (select_001.ogg)",
+     "type": "audio",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_interfaceSounds.zip"
+    },
+    {
+     "name": "85 Short music jingles (jingles_STEEL00.ogg)",
+     "type": "audio",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/jingleSounds_Kenney.zip"
+    }
+   ]
+  },
+  {
+   "name": "Kenney (www.kenney.nl)",
+   "assets": [
+    {
+     "name": "UI Pack - button_rectangle_depth_gloss (Grey, 2x)",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_ui-pack.zip"
+    },
+    {
+     "name": "UI Pack - button_rectangle_depth_flat (Grey, 2x)",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_ui-pack.zip"
+    },
+    {
+     "name": "UI Pack - button_rectangle_flat (Grey, 2x)",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_ui-pack.zip"
+    },
+    {
+     "name": "Input Prompts - switch_button_a.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - switch_button_b.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - switch_button_minus.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - switch_dpad_down.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - switch_dpad_left.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - switch_dpad_right.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - switch_dpad_up.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - switch_stick_l_press.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - switch_button_l.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - switch_stick_l.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - switch_button_zl.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - switch_stick_r_press.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - switch_button_r.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - switch_stick_r.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - switch_button_zr.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - switch_button_plus.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - switch_button_x.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - switch_button_y.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - generic_button_circle_fill.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - generic_button_square_fill.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_button_back.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_dpad_down.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_dpad_left.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_dpad_right.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_dpad_up.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - generic_stick_press.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - generic_button_trigger_b.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - generic_stick.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - generic_button_trigger_a.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - generic_stick_press.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - generic_button_trigger_b.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - generic_stick.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - generic_button_trigger_a.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_button_start.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - generic_button_circle_outline.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - generic_button_square_outline.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_button_a.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_button_b.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_button_back.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_dpad_down.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_dpad_left.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_dpad_right.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_dpad_up.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_stick_l_press.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_lb.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_stick_l.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_lt.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_stick_r_press.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_rb.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_stick_r.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_rt.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_button_start.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_button_x.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "Input Prompts - xbox_button_y.png",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_input-prompts_1.zip"
+    },
+    {
+     "name": "UI Pack: Sci-fi - bar_shadow_square_large (2x)",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_ui-pack-scifi.zip"
+    },
+    {
+     "name": "UI Pack: Sci-fi - panel_glass (2x)",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_ui-pack-scifi.zip"
+    },
+    {
+     "name": "UI Pack - button_round_depth_flat (Grey, 2x) used as position badge",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_ui-pack.zip"
+    }
+   ]
+  },
+  {
+   "name": "Kenney Vleugels (Kenney.nl)",
+   "assets": [
+    {
+     "name": "Smoke particle assets — whitePuff24 (dust sprite, tinted in-engine)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/smokeParticleAssets.zip"
+    },
+    {
+     "name": "Particle Pack — smoke_03 (exhaust puff sprite)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_particlePack.zip"
+    },
+    {
+     "name": "Particle Pack — light_02 (light glare cookie for headlights/floodlights)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_particlePack.zip"
+    },
+    {
+     "name": "Particle Pack — trace_06 (rain streak sprite)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_particlePack.zip"
+    },
+    {
+     "name": "Smoke particle assets — whitePuff12 (water spray sprite)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/smokeParticleAssets.zip"
+    }
+   ]
+  },
+  {
+   "name": "Kenney Vleugels (Kenney.nl); filter templates by Indigo Ray, Craig Nisbet, Zoltan Erdokovy, Heliagon, ThreeDee, Killst4r, Tim2501",
+   "assets": [
+    {
+     "name": "Particle Pack — smoke_08 (tyre smoke sprite)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/kenney_particlePack.zip"
+    }
+   ]
+  },
+  {
+   "name": "Kevin MacLeod (incompetech.com)",
+   "assets": [
+    {
+     "name": "Dreamer (Kevin MacLeod)",
+     "type": "music",
+     "license": "CC-BY-4.0",
+     "source_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dreamer.mp3"
+    },
+    {
+     "name": "Jerry Five (Kevin MacLeod)",
+     "type": "music",
+     "license": "CC-BY-4.0",
+     "source_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Jerry%20Five.mp3"
+    },
+    {
+     "name": "Eternity (Kevin MacLeod)",
+     "type": "music",
+     "license": "CC-BY-4.0",
+     "source_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Eternity.mp3"
+    },
+    {
+     "name": "Laserpack (Kevin MacLeod)",
+     "type": "music",
+     "license": "CC-BY-4.0",
+     "source_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Laserpack.mp3"
+    },
+    {
+     "name": "Raving Energy (faster) (Kevin MacLeod)",
+     "type": "music",
+     "license": "CC-BY-4.0",
+     "source_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Raving%20Energy%20%28faster%29.mp3"
+    },
+    {
+     "name": "Nowhere Land (Kevin MacLeod)",
+     "type": "music",
+     "license": "CC-BY-4.0",
+     "source_url": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Nowhere%20Land.mp3"
+    }
+   ]
+  },
+  {
+   "name": "Michael van Bonn (3dcity.live)",
+   "assets": [
+    {
+     "name": "Coupé — Michael van Bonn, 3dcity-assets",
+     "type": "model",
+     "license": "CC-BY-4.0",
+     "source_url": "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/coupe.glb"
+    },
+    {
+     "name": "Coupé — Michael van Bonn, 3dcity-assets — convex collision hull",
+     "type": "model",
+     "license": "CC-BY-4.0",
+     "source_url": "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/coupe.glb"
+    },
+    {
+     "name": "Sportlicher Kompaktwagen (hatchback-sports) — Michael van Bonn, 3dcity-assets",
+     "type": "model",
+     "license": "CC-BY-4.0",
+     "source_url": "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/hatchback-sports.glb"
+    },
+    {
+     "name": "Sportlicher Kompaktwagen (hatchback-sports) — Michael van Bonn, 3dcity-assets — convex collision hull",
+     "type": "model",
+     "license": "CC-BY-4.0",
+     "source_url": "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/hatchback-sports.glb"
+    },
+    {
+     "name": "Sportlimousine (sedan-sports) — Michael van Bonn, 3dcity-assets",
+     "type": "model",
+     "license": "CC-BY-4.0",
+     "source_url": "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/sedan-sports.glb"
+    },
+    {
+     "name": "Sportlimousine (sedan-sports) — Michael van Bonn, 3dcity-assets — convex collision hull",
+     "type": "model",
+     "license": "CC-BY-4.0",
+     "source_url": "https://raw.githubusercontent.com/mvb78/3dcity-assets/main/models/vehicles/sedan-sports.glb"
+    }
+   ]
+  },
+  {
+   "name": "MP",
+   "assets": [
+    {
+     "name": "Tyre Stack — four stacked Old Tyre instances (Poly Haven)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/old_tyre/old_tyre_1k.gltf"
+    },
+    {
+     "name": "Tyre Stack — four stacked Old Tyre instances (Poly Haven) — LOD1",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/old_tyre/old_tyre_1k.gltf"
+    },
+    {
+     "name": "App icon — Poly Haven 'Old Tyre' render (512x512)",
+     "type": "ui",
+     "license": "CC0-1.0",
+     "source_url": "https://cdn.polyhaven.com/asset_img/thumbs/old_tyre.png?width=512&height=512&format=png"
+    }
+   ]
+  },
+  {
+   "name": "myeclecticself (freesound)",
+   "assets": [
+    {
+     "name": "Car Engine: Maserati GranTurismo Switch to Sport Mode and Launch",
+     "type": "audio",
+     "license": "CC0-1.0",
+     "source_url": "https://freesound.org/people/myeclecticself/sounds/585215/"
+    }
+   ]
+  },
+  {
+   "name": "OBXJohn (freesound)",
+   "assets": [
+    {
+     "name": "Tires on Gravel Road 1",
+     "type": "audio",
+     "license": "CC0-1.0",
+     "source_url": "https://freesound.org/people/OBXJohn/sounds/251661/"
+    }
+   ]
+  },
+  {
+   "name": "Panayiotis Lipiridis & flag-icons contributors",
+   "assets": [
+    {
+     "name": "flag-icons AU (4x3) rasterised 256 px",
+     "type": "ui",
+     "license": "MIT",
+     "source_url": "https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/au.svg"
+    },
+    {
+     "name": "flag-icons BE (4x3) rasterised 256 px",
+     "type": "ui",
+     "license": "MIT",
+     "source_url": "https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/be.svg"
+    },
+    {
+     "name": "flag-icons BR (4x3) rasterised 256 px",
+     "type": "ui",
+     "license": "MIT",
+     "source_url": "https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/br.svg"
+    },
+    {
+     "name": "flag-icons DE (4x3) rasterised 256 px",
+     "type": "ui",
+     "license": "MIT",
+     "source_url": "https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/de.svg"
+    },
+    {
+     "name": "flag-icons GB (4x3) rasterised 256 px",
+     "type": "ui",
+     "license": "MIT",
+     "source_url": "https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/gb.svg"
+    },
+    {
+     "name": "flag-icons IM (4x3) rasterised 256 px",
+     "type": "ui",
+     "license": "MIT",
+     "source_url": "https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/im.svg"
+    },
+    {
+     "name": "flag-icons IT (4x3) rasterised 256 px",
+     "type": "ui",
+     "license": "MIT",
+     "source_url": "https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/it.svg"
+    },
+    {
+     "name": "flag-icons JP (4x3) rasterised 256 px",
+     "type": "ui",
+     "license": "MIT",
+     "source_url": "https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/jp.svg"
+    },
+    {
+     "name": "flag-icons MC (4x3) rasterised 256 px",
+     "type": "ui",
+     "license": "MIT",
+     "source_url": "https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/mc.svg"
+    },
+    {
+     "name": "flag-icons US (4x3) rasterised 256 px",
+     "type": "ui",
+     "license": "MIT",
+     "source_url": "https://raw.githubusercontent.com/lipis/flag-icons/main/flags/4x3/us.svg"
+    }
+   ]
+  },
+  {
+   "name": "Pól (freesound)",
+   "assets": [
+    {
+     "name": "S001_Countdown_Signal.wav",
+     "type": "audio",
+     "license": "CC0-1.0",
+     "source_url": "https://freesound.org/people/P%C3%B3l/sounds/385928/"
+    },
+    {
+     "name": "S001_Countdown_Signal.wav",
+     "type": "audio",
+     "license": "CC0-1.0",
+     "source_url": "https://freesound.org/people/P%C3%B3l/sounds/385928/"
+    }
+   ]
+  },
+  {
+   "name": "qubodup (Ulrich Metzner)",
+   "assets": [
+    {
+     "name": "Car tire squeal skid loop",
+     "type": "audio",
+     "license": "CC-BY-3.0",
+     "source_url": "https://opengameart.org/content/car-tire-squeal-skid-loop"
+    }
+   ]
+  },
+  {
+   "name": "Rico Cilliers",
+   "assets": [
+    {
+     "name": "Boulder 01 (Poly Haven)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/boulder_01/boulder_01_1k.gltf"
+    },
+    {
+     "name": "Boulder 01 (Poly Haven) — LOD1",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/boulder_01/boulder_01_1k.gltf"
+    }
+   ]
+  },
+  {
+   "name": "Rob Tuytel",
+   "assets": [
+    {
+     "name": "Asphalt 02 — albedo.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg"
+    },
+    {
+     "name": "Asphalt 02 — height.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_disp_1k.jpg"
+    },
+    {
+     "name": "Asphalt 02 — normal.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg"
+    },
+    {
+     "name": "Asphalt 02 — ORM (AO/Roughness/Metal packed)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_rough_1k.jpg"
+    },
+    {
+     "name": "Asphalt 02 — AO (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_ao_1k.jpg"
+    },
+    {
+     "name": "Asphalt 02 — Diffuse (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg"
+    },
+    {
+     "name": "Asphalt 02 — Displacement (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_disp_1k.jpg"
+    },
+    {
+     "name": "Asphalt 02 — nor_gl (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg"
+    },
+    {
+     "name": "Asphalt 02 — Rough (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_rough_1k.jpg"
+    },
+    {
+     "name": "Brown Mud Leaves 01 — albedo.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_leaves_01/brown_mud_leaves_01_diff_1k.jpg"
+    },
+    {
+     "name": "Brown Mud Leaves 01 — height.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_leaves_01/brown_mud_leaves_01_disp_1k.jpg"
+    },
+    {
+     "name": "Brown Mud Leaves 01 — normal.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_leaves_01/brown_mud_leaves_01_nor_gl_1k.jpg"
+    },
+    {
+     "name": "Brown Mud Leaves 01 — ORM (AO/Roughness/Metal packed)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_leaves_01/brown_mud_leaves_01_rough_1k.jpg"
+    },
+    {
+     "name": "Brown Mud Leaves 01 — AO (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_leaves_01/brown_mud_leaves_01_ao_1k.jpg"
+    },
+    {
+     "name": "Brown Mud Leaves 01 — Diffuse (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_leaves_01/brown_mud_leaves_01_diff_1k.jpg"
+    },
+    {
+     "name": "Brown Mud Leaves 01 — Displacement (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_leaves_01/brown_mud_leaves_01_disp_1k.jpg"
+    },
+    {
+     "name": "Brown Mud Leaves 01 — nor_gl (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_leaves_01/brown_mud_leaves_01_nor_gl_1k.jpg"
+    },
+    {
+     "name": "Brown Mud Leaves 01 — Rough (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_leaves_01/brown_mud_leaves_01_rough_1k.jpg"
+    },
+    {
+     "name": "Gravel Ground 01 — albedo.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_ground_01/gravel_ground_01_diff_1k.jpg"
+    },
+    {
+     "name": "Gravel Ground 01 — height.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_ground_01/gravel_ground_01_disp_1k.jpg"
+    },
+    {
+     "name": "Gravel Ground 01 — normal.jpg",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_ground_01/gravel_ground_01_nor_gl_1k.jpg"
+    },
+    {
+     "name": "Gravel Ground 01 — ORM (AO/Roughness/Metal packed)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_ground_01/gravel_ground_01_rough_1k.jpg"
+    },
+    {
+     "name": "Gravel Ground 01 — AO (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_ground_01/gravel_ground_01_ao_1k.jpg"
+    },
+    {
+     "name": "Gravel Ground 01 — Diffuse (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_ground_01/gravel_ground_01_diff_1k.jpg"
+    },
+    {
+     "name": "Gravel Ground 01 — Displacement (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_ground_01/gravel_ground_01_disp_1k.jpg"
+    },
+    {
+     "name": "Gravel Ground 01 — nor_gl (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_ground_01/gravel_ground_01_nor_gl_1k.jpg"
+    },
+    {
+     "name": "Gravel Ground 01 — Rough (Poly Haven source map)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel_ground_01/gravel_ground_01_rough_1k.jpg"
+    },
+    {
+     "name": "Puddle mask — Brown Mud 02 roughness (Poly Haven)",
+     "type": "texture",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_mud_02/brown_mud_02_rough_1k.jpg"
+    }
+   ]
+  },
+  {
+   "name": "Rob Tuytel (Photography), Rico Cilliers (Modeling)",
+   "assets": [
+    {
+     "name": "Grass Medium 01 — mid tuft a (Poly Haven)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/grass_medium_01/grass_medium_01_1k.gltf"
+    },
+    {
+     "name": "Grass Medium 01 — mid tuft a (Poly Haven) — LOD1",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/grass_medium_01/grass_medium_01_1k.gltf"
+    }
+   ]
+  },
+  {
+   "name": "Rob Tuytel (photography), Rico Cilliers (modeling)",
+   "assets": [
+    {
+     "name": "Fir Tree 01 — variant a (Poly Haven)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fir_tree_01/fir_tree_01_1k.gltf"
+    },
+    {
+     "name": "Fir Tree 01 — variant a (Poly Haven) — LOD1",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/fir_tree_01/fir_tree_01_1k.gltf"
+    },
+    {
+     "name": "Pine Tree 01 — variant b (Poly Haven)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/pine_tree_01/pine_tree_01_1k.gltf"
+    },
+    {
+     "name": "Pine Tree 01 — variant b (Poly Haven) — LOD1",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/pine_tree_01/pine_tree_01_1k.gltf"
+    }
+   ]
+  },
+  {
+   "name": "Rob Tuytel (scanning, processing), Rico Cilliers (cleanup, processing)",
+   "assets": [
+    {
+     "name": "Island Tree 01 (Poly Haven)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/island_tree_01/island_tree_01_1k.gltf"
+    },
+    {
+     "name": "Island Tree 01 (Poly Haven) — LOD1",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/island_tree_01/island_tree_01_1k.gltf"
+    },
+    {
+     "name": "Island Tree 02 (Poly Haven)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/island_tree_02/island_tree_02_1k.gltf"
+    },
+    {
+     "name": "Island Tree 02 (Poly Haven) — LOD1",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/island_tree_02/island_tree_02_1k.gltf"
+    }
+   ]
+  },
+  {
+   "name": "Stuart Attenborrow",
+   "assets": [
+    {
+     "name": "Modular Street Seating — double bench with backrest (Poly Haven)",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_street_seating/modular_street_seating_1k.gltf"
+    },
+    {
+     "name": "Modular Street Seating — double bench with backrest (Poly Haven) — LOD1",
+     "type": "model",
+     "license": "CC0-1.0",
+     "source_url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_street_seating/modular_street_seating_1k.gltf"
+    }
+   ]
+  },
+  {
+   "name": "TheLittleCrow (freesound)",
+   "assets": [
+    {
+     "name": "Car Engine Contact Recording - Mini Cooper S 2019 - Gear Shift",
+     "type": "audio",
+     "license": "CC0-1.0",
+     "source_url": "https://freesound.org/people/TheLittleCrow/sounds/669623/"
+    }
+   ]
+  },
+  {
+   "name": "ViveleVent (freesound)",
+   "assets": [
+    {
+     "name": "Tire noise on the highway / Bruit des pneus sur l'autoroute",
+     "type": "audio",
+     "license": "CC0-1.0",
+     "source_url": "https://freesound.org/people/ViveleVent/sounds/817389/"
+    }
+   ]
+  },
+  {
+   "name": "Ylmir (OpenGameArt)",
+   "assets": [
+    {
+     "name": "Rain (loopable) - 1.ogg",
+     "type": "audio",
+     "license": "CC0-1.0",
+     "source_url": "https://opengameart.org/sites/default/files/Rain%20OGG.zip"
+    }
+   ]
+  }
+ ]
+}
