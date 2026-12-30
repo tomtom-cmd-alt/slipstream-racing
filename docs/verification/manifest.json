@@ -1,14 +1,14 @@
 {
   "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
-  "generated_at": "2026-12-30T09:20:37",
+  "generated_at": "2026-12-30T12:59:26",
   "godot": "4.7.2-stable (official)",
   "note": "Captured by game/tools/screenshot_tour.gd on the Forward+ renderer. This machine has no GPU: frames are rasterised in software (lavapipe).",
   "renderer": "forward_plus",
   "screenshots": [
     {
       "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
-      "effect": "finish confetti",
-      "file": "particles_confetti.png",
+      "anti_aliasing": "none",
+      "file": "antialiasing_none.png",
       "renderer": "forward_plus",
       "size": [
         640,
@@ -17,12 +17,22 @@
     },
     {
       "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "effect": "finish confetti",
+      "file": "particles_confetti.png",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
       "effect": "dust (off-road)",
       "file": "particles_dust.png",
       "renderer": "forward_plus",
       "size": [
-        640,
-        360
+        640.0,
+        360.0
       ],
       "surface": "road"
     },
@@ -32,8 +42,8 @@
       "file": "particles_exhaust_brake_dust.png",
       "renderer": "forward_plus",
       "size": [
-        640,
-        360
+        640.0,
+        360.0
       ]
     },
     {
@@ -42,8 +52,8 @@
       "file": "particles_sparks.png",
       "renderer": "forward_plus",
       "size": [
-        640,
-        360
+        640.0,
+        360.0
       ]
     },
     {
@@ -52,8 +62,8 @@
       "file": "particles_spray_rain.png",
       "renderer": "forward_plus",
       "size": [
-        640,
-        360
+        640.0,
+        360.0
       ],
       "wetness": 0.85
     },
@@ -63,8 +73,8 @@
       "file": "particles_tire_smoke.png",
       "renderer": "forward_plus",
       "size": [
-        640,
-        360
+        640.0,
+        360.0
       ],
       "skid": 0.413711369037628,
       "surface": "road"
@@ -204,8 +214,8 @@
       "renderer": "forward_plus",
       "shared_physics_world": true,
       "size": [
-        1280.0,
-        720.0
+        640.0,
+        360.0
       ]
     },
     {
@@ -230,8 +240,8 @@
       "renderer": "forward_plus",
       "shared_physics_world": true,
       "size": [
-        1280.0,
-        720.0
+        640.0,
+        360.0
       ]
     },
     {
@@ -243,9 +253,178 @@
       "renderer": "forward_plus",
       "shared_physics_world": true,
       "size": [
-        1280.0,
-        720.0
+        640.0,
+        360.0
       ]
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "track_brands_hatch_ingame.png",
+      "length_m": 3901.2,
+      "name": "Brands Hatch Grand Prix Circuit",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "track": "brands_hatch",
+      "view": "aerial over the start straight"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "track_cota_ingame.png",
+      "length_m": 5509.1,
+      "name": "Circuit of the Americas",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "track": "cota",
+      "view": "aerial over the start straight"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "track_imola_ingame.png",
+      "length_m": 4910.6,
+      "name": "Autodromo Internazionale Enzo e Dino Ferrari (Imola)",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "track": "imola",
+      "view": "aerial over the start straight"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "track_indianapolis_ingame.png",
+      "length_m": 3916.9,
+      "name": "Indianapolis Motor Speedway Road Course",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "track": "indianapolis",
+      "view": "aerial over the start straight"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "track_interlagos_ingame.png",
+      "length_m": 4314.0,
+      "name": "Autódromo José Carlos Pace (Interlagos)",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "track": "interlagos",
+      "view": "aerial over the start straight"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "track_laguna_seca_ingame.png",
+      "length_m": 3605.9,
+      "name": "WeatherTech Raceway Laguna Seca",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "track": "laguna_seca",
+      "view": "aerial over the start straight"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "track_monza_ingame.png",
+      "length_m": 5801.1,
+      "name": "Autodromo Nazionale Monza",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "track": "monza",
+      "view": "aerial over the start straight"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "track_nurburgring_ingame.png",
+      "length_m": 5122.1,
+      "name": "Nürburgring Grand Prix Strecke",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "track": "nurburgring",
+      "view": "aerial over the start straight"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "track_road_america_ingame.png",
+      "length_m": 6446.5,
+      "name": "Road America",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "track": "road_america",
+      "view": "aerial over the start straight"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "track_silverstone_ingame.png",
+      "length_m": 5887.9,
+      "name": "Silverstone Circuit",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "track": "silverstone",
+      "view": "aerial over the start straight"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "track_spa_ingame.png",
+      "length_m": 7003.9,
+      "name": "Circuit de Spa-Francorchamps",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "track": "spa",
+      "view": "aerial over the start straight"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "track_suzuka_ingame.png",
+      "length_m": 5815.1,
+      "name": "Suzuka International Racing Course",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "track": "suzuka",
+      "view": "aerial over the start straight"
+    },
+    {
+      "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",
+      "file": "track_zandvoort_ingame.png",
+      "length_m": 4259.4,
+      "name": "Circuit Zandvoort",
+      "renderer": "forward_plus",
+      "size": [
+        640.0,
+        360.0
+      ],
+      "track": "zandvoort",
+      "view": "aerial over the start straight"
     },
     {
       "adapter": "llvmpipe (LLVM 19.1.7, 256 bits)",

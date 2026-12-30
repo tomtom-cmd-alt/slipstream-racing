@@ -32,7 +32,8 @@ func build(p_prop_id: String, spec: Dictionary, instances: Array) -> bool:
 		far_path = String(spec.get("lod1_file", ""))
 	_lod_far = null
 	if not far_path.is_empty():
-		var res_path := "res://" + far_path.trim_prefix("assets/")
+		# staged tree mirrors assets/ under res://assets/ — do not strip the prefix
+		var res_path := "res://" + far_path if not far_path.begins_with("res://") else far_path
 		if ResourceLoader.exists(res_path):
 			_lod_far = _merged_mesh(res_path)
 	if _lod_far == null:

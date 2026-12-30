@@ -48,6 +48,8 @@ func _ready() -> void:
 
 
 func _run() -> void:
+	# survive the scene change below: stop being the current scene
+	get_tree().current_scene = null
 	var cars := AssetDB.cars
 	var car_id := String(cars[0].get("car_id", "")) if not cars.is_empty() else ""
 	var players_list: Array = []

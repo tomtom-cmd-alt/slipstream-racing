@@ -19,6 +19,7 @@ var only_shot := ""
 var only_layout := ""
 var only_track := ""
 var only_car := ""
+var only_aa := ""
 var manifest: Array = []
 var _rng := RandomNumberGenerator.new()
 var _shot_index := 0
@@ -38,6 +39,8 @@ func _ready() -> void:
 			settle = int(a.trim_prefix("--settle="))
 		elif a.begins_with("--only="):
 			only = a.trim_prefix("--only=")
+		elif a.begins_with("--aavar="):
+			only_aa = a.trim_prefix("--aavar=")
 		elif a.begins_with("--car="):
 			only_car = a.trim_prefix("--car=")
 		elif a.begins_with("--track="):
@@ -549,7 +552,9 @@ func _antialiasing_only() -> void:
 	if world == null or world.get("weather") == null:
 		return
 	var vp: Viewport = world.split.viewports[0]
-	for aa in ["msaa_fxaa", "none"]:
+	# MSAA 4x multiplies every render target in software and exceeds the sandbox memory; the
+	# variants can be selected (--aavar=none) so the affordable ones are still captured
+	for aa in only_aa.split(",") if only_aa != "" else ["msaa_fxaa", "none"]:
 		if "use_taa_3d" in vp:
 			vp.set("use_taa_3d", false)
 		vp.msaa_3d = Viewport.MSAA_4X if aa == "msaa_fxaa" else Viewport.MSAA_DISABLED
