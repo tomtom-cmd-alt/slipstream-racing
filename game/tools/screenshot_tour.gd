@@ -21,6 +21,9 @@ var _shot_index := 0
 
 
 func _ready() -> void:
+	# stay alive across scene changes: stop being the "current scene" so change_scene_to_file
+	# never frees the tour itself
+	get_tree().current_scene = null
 	var args := OS.get_cmdline_user_args()
 	var i := 0
 	while i < args.size():

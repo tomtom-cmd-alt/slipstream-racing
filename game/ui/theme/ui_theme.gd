@@ -3,19 +3,9 @@ class_name UITheme
 ## assets/ (manifest-driven). Falls back to the engine's default font only if a font
 ## file is genuinely absent, and warns when it does.
 
-const DISPLAY_CANDIDATES := [
-	"BarlowCondensed-SemiBold.ttf",
-	"Barlow-SemiBold.ttf",
-	"Barlow-Bold.ttf",
-	"Rajdhani-Bold.ttf",
-	"Rajdhani-SemiBold.ttf"
-]
-const BODY_CANDIDATES := [
-	"Barlow-Regular.ttf", "Barlow-Medium.ttf", "Inter-Regular.ttf", "Rajdhani-Regular.ttf"
-]
-const BOLD_CANDIDATES := [
-	"Barlow-Bold.ttf", "BarlowCondensed-Bold.ttf", "Inter-Bold.ttf", "Rajdhani-Bold.ttf"
-]
+const DISPLAY_CANDIDATES := ["font_display.ttf", "BarlowCondensed-SemiBold.ttf", "Barlow-SemiBold.ttf"]
+const BODY_CANDIDATES := ["font_body.ttf", "Barlow-Regular.ttf", "Inter-Regular.ttf"]
+const BOLD_CANDIDATES := ["font_body_bold.ttf", "Barlow-Bold.ttf", "Inter-Bold.ttf"]
 
 static var _cached: Theme = null
 

@@ -171,8 +171,8 @@ func _emitter(
 	pm.direction = Vector3(0, 1, 0)
 	pm.spread = spread
 	pm.gravity = gravity
-	pm.initial_linear_velocity_min = vel_min
-	pm.initial_linear_velocity_max = vel_max
+	pm.initial_velocity_min = vel_min
+	pm.initial_velocity_max = vel_max
 	pm.damping_min = 0.4
 	pm.damping_max = 1.2
 	pm.scale_min = scale_min

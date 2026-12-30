@@ -63,10 +63,8 @@ func apply_display_settings() -> void:
 	var fs := bool(s.get("fullscreen", false))
 	win.mode = Window.MODE_FULLSCREEN if fs else Window.MODE_WINDOWED
 	if DisplayServer.get_name() != "headless":
-		win.vsync_mode = (
-			DisplayServer.VSYNC_ENABLED
-			if bool(s.get("vsync", true))
-			else DisplayServer.VSYNC_DISABLED
+		DisplayServer.window_set_vsync_mode(
+			DisplayServer.VSYNC_ENABLED if bool(s.get("vsync", true)) else DisplayServer.VSYNC_DISABLED
 		)
 
 

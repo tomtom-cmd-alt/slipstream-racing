@@ -37,12 +37,13 @@ jobs:
         run: |
           python3 tools/assets/stage_assets.py --profile web
           godot --headless --path game --import || true
-          python3 tools/assets/fix_extracted_imports.py
+          python3 tools/assets/fix_extracted_imports.py --max-cars 1024
           godot --headless --path game --import
       - name: export web
         run: |
           mkdir -p build/web
           godot --headless --path game --export-release "Web" ../build/web/index.html
+          cp game/export/coi-serviceworker.js build/web/
           ls -la build/web
       - name: add COOP/COEP headers file for hosts that support _headers (Netlify/Cloudflare style)
         run: |

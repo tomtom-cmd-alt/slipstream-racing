@@ -283,8 +283,8 @@ func _build_rain() -> void:
 		pm.direction = Vector3(0.08, -1, 0.03)
 		pm.spread = 2.0
 		pm.gravity = Vector3(0, -3.0, 0)
-		pm.initial_linear_velocity_min = 18.0
-		pm.initial_linear_velocity_max = 26.0
+		pm.initial_velocity_min = 18.0
+		pm.initial_velocity_max = 26.0
 		pm.scale_min = 0.35
 		pm.scale_max = 0.6
 		pm.color = Color(0.85, 0.88, 0.95, 0.45)

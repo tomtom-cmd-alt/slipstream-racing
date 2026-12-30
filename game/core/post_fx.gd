@@ -33,7 +33,7 @@ func build(settings: Dictionary) -> WorldEnvironment:
 	var sky_mat := ShaderMaterial.new()
 	sky_mat.shader = load("res://shaders/sky_clouds.gdshader")
 	environment.sky.sky_material = sky_mat
-	environment.sky_process_mode = Sky.PROCESS_MODE_REALTIME
+	environment.sky.process_mode = Sky.PROCESS_MODE_REALTIME
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	environment.ambient_light_sky_contribution = 1.0
 	environment.ambient_light_energy = 1.0
@@ -81,7 +81,6 @@ func build(settings: Dictionary) -> WorldEnvironment:
 	environment.ssr_fade_in = 0.2
 	environment.ssr_fade_out = 2.5
 	environment.ssr_depth_tolerance = 0.2
-	environment.ssr_roughness = 0.45
 
 	# --- SDFGI ----------------------------------------------------------------------------
 	environment.sdfgi_enabled = bool(settings.get("sdfgi", true)) and high and not web

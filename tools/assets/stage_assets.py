@@ -35,7 +35,8 @@ dest_files=["res://.godot/imported/{base}-{hash}.ctex"]
 [params]
 
 compress/mode={mode}
-compress/high_quality=true
+compress/high_quality=false
+compress/lossy_quality=0.85
 compress/hdr_compression={hdr}
 compress/normal_map={normal_map}
 compress/channel_pack=0
@@ -180,9 +181,9 @@ def main() -> int:
         shutil.rmtree(DST)
     shutil.copytree(SRC, DST, ignore=shutil.ignore_patterns("*.jsonl", "*.md"))
     # textures referenced by track GLBs live at a stable relative path
-    # VRAM-compressed textures (BPTC/S3TC on desktop, ETC2/ASTC on web) keep the build
-    # small; normal maps use the two-channel RG format. Source scans under */source/ and
-    # the unused height maps stay in the repository for provenance but are not staged.
+    # Textures import as lossy WebP (q 0.85) with mipmaps; HDRIs stay lossless. Source scans
+    # under */source/ and the unused height maps stay in the repository for provenance but
+    # are not staged.
     count = 0
     for p in DST.rglob("*"):
         if not p.is_file() or p.name.endswith(".import"):
@@ -199,7 +200,7 @@ def main() -> int:
             is_hdr = suffix in (".hdr", ".exr")
             stem = p.stem.lower()
             is_normal = "normal" in stem or "nor_gl" in stem or "norgl" in stem
-            mode = 0 if is_hdr else 2
+            mode = 0 if is_hdr else 1
             text = TEXTURE_IMPORT.format(src=res, base=base, hash=h, mode=mode,
                                          normal_map=1 if is_normal else 0,
                                          hdr=1 if is_hdr else 0)

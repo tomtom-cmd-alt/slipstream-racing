@@ -12,14 +12,18 @@ uniform float fade_out = 0.55;
 uniform float alpha_boost = 1.0;
 uniform float soft_depth = 0.0;
 
+varying float life_phase;
+
 void vertex() {
 	// camera-facing billboard, keeping per-instance scale and position
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3]);
+	// particle phase (0 → 1 over the lifetime) is only exposed in vertex()
+	life_phase = INSTANCE_CUSTOM.w;
 }
 
 void fragment() {
 	vec4 tex = texture(albedo_tex, UV);
-	float life = INSTANCE_CUSTOM.w;
+	float life = life_phase;
 	float a = smoothstep(0.0, max(fade_in, 0.001), life) * (1.0 - smoothstep(1.0 - fade_out, 1.0, life));
 	ALBEDO = tex.rgb * tint.rgb * COLOR.rgb;
 	ALPHA = clamp(tex.a * COLOR.a * a * alpha_boost * tint.a, 0.0, 1.0);

@@ -42,8 +42,8 @@ func build(p_prop_id: String, spec: Dictionary, instances: Array) -> bool:
 		_transforms.append(Transform3D(Basis(quat).scaled(Vector3(s, s, s)), pos))
 	_near = _make_mm(_lod_near)
 	_far = _make_mm(_lod_far)
-	_near.visible_instance_count = 0
-	_far.visible_instance_count = 0
+	_near.multimesh.visible_instance_count = 0
+	_far.multimesh.visible_instance_count = 0
 	custom_aabb = _bounds()
 	return true
 
